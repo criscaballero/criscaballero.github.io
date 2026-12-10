@@ -1,538 +1,1904 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="es">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Cristina Caballero Rivas | Data Science & Engineering</title>
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-    <style>
-        :root {
-            --primary: #0f172a; /* Slate 900 */
-            --accent: #2563eb; /* Royal Blue */
-            --text: #334155;
-            --bg: #f8fafc;
-            --card-bg: #ffffff;
-        }
-        body {
-            font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
-            line-height: 1.6;
-            color: var(--text);
-            margin: 0;
-            background: var(--bg);
-            overflow-x: hidden; /* Prevents horizontal scroll on the main body */
-        }
-        .container {
-            max-width: 1024px;
-            margin: 0 auto;
-            padding: 0 20px;
-        }
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>Cristina Caballero Rivas | Data Science & Engineering</title>
+<meta name="description" content="Cristina Caballero Rivas — Telecommunication Engineering & Data Science (UC3M). Software Engineering Intern at The Trade Desk. Projects, experience and contact.">
+<style>
+:root{
+  --ui: Tahoma, "Segoe UI", Verdana, "DejaVu Sans", sans-serif;
+  --title: "Trebuchet MS", Tahoma, "Segoe UI", sans-serif;
+  --beige:#ece9d8; --sel:#316ac5; --link:#0c32ad; --tb:30px;
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;height:100%;overflow:hidden;font-family:var(--ui);font-size:11px;color:#000;background:#004e98}
+button{font:inherit;color:inherit}
+a{color:var(--link)}
+.ico{display:block;flex:none}
+[hidden]{display:none!important}
 
-        /* Hero Section */
-        header {
-            background: var(--card-bg);
-            padding: 5rem 0;
-            border-bottom: 1px solid #e2e8f0;
-            margin-bottom: 3rem;
-        }
-        .hero-content {
-            text-align: center;
-        }
-        h1 {
-            color: var(--primary);
-            font-size: 3rem;
-            margin-bottom: 0.5rem;
-            letter-spacing: -1px;
-        }
-        .role {
-            font-size: 1.25rem;
-            color: var(--accent);
-            font-weight: 600;
-            margin-bottom: 1.5rem;
-        }
-        .bio {
-            max-width: 700px;
-            margin: 0 auto 2rem;
-            font-size: 1.1rem;
-            color: #64748b;
-        }
-        .social-links a {
-            color: var(--primary);
-            font-size: 1.8rem;
-            margin: 0 12px;
-            transition: all 0.2s;
-        }
-        .social-links a:hover {
-            color: var(--accent);
-            transform: translateY(-2px);
-        }
+/* ================= Escritorio ================= */
+#desktop{position:fixed;inset:0 0 var(--tb) 0;overflow:hidden;transition:filter 1s}
+#desktop{background:linear-gradient(180deg,#0a45bb,#2a73df 30%,#6aaef2 55%,#c9e5fd 68%,#7ec43e 68.5%,#2f7415)}
+#wallLayer{position:absolute;inset:0;pointer-events:none;overflow:hidden}
+.wl-sky{position:absolute;inset:0;width:100%;height:100%}
+.wl-draw{position:absolute;right:6%;bottom:2%;width:min(28vw,360px);height:auto}
+@media (max-width:720px){.wl-draw{right:4%;width:62%}}
+#desktop.wp-blue{background:#3a6ea5!important}
+#desktop.wp-sunset{background:radial-gradient(ellipse 80% 40% at 60% 75%,#ffd27a,transparent 60%),linear-gradient(180deg,#2b2a6e 0%,#7a3b84 35%,#e0606a 62%,#f7a95b 78%,#3b2a4a 78.2%,#1c1630 100%)!important}
+body.dim #desktop,body.dim #taskbar{filter:grayscale(1) brightness(.8)}
+#icons{position:absolute;top:8px;left:6px;bottom:8px;display:flex;flex-direction:column;flex-wrap:wrap;align-content:flex-start;gap:2px}
+.dicon{width:78px;padding:4px 2px 8px;display:flex;flex-direction:column;align-items:center;gap:3px;background:none;border:0;color:#fff;cursor:pointer;text-align:center;text-decoration:none}
+.dicon svg{width:34px;height:34px;filter:drop-shadow(2px 2px 1.5px rgba(0,0,0,.45))}
+.dicon span{font-size:11px;line-height:1.25;text-shadow:1px 1px 1px #000,1px 1px 2px #000;padding:1px 2px;border:1px dotted transparent}
+.dicon:focus{outline:none}
+.dicon:focus-visible span,.dicon.sel span{background:#0b61ff;text-shadow:none;border-color:#ffd}
+.dicon.sel svg,.dicon:focus-visible svg{filter:drop-shadow(2px 2px 1.5px rgba(0,0,0,.45)) brightness(.75) sepia(1) hue-rotate(185deg) saturate(3)}
+#bin{position:absolute;right:10px;bottom:8px}
+#desktop.refresh #icons,#desktop.refresh #bin{opacity:0}
 
-        /* Section Styling */
-        section {
-            margin-bottom: 4rem;
-        }
-        h2 {
-            font-size: 1.8rem;
-            color: var(--primary);
-            margin-bottom: 2rem;
-            display: flex;
-            align-items: center;
-            gap: 10px;
-        }
-        h2::after {
-            content: "";
-            flex: 1;
-            height: 2px;
-            background: #e2e8f0;
-            margin-left: 15px;
-        }
+/* ================= Ventanas ================= */
+.win{position:absolute;display:flex;flex-direction:column;min-width:280px;min-height:150px;padding:0 3px 3px;outline:none;
+  background:linear-gradient(90deg,#0019cf,#0831d9 1px,#0831d9 calc(100% - 1px),#001ea0);border-radius:8px 8px 0 0;
+  box-shadow:1px 2px 10px rgba(0,0,0,.4);resize:both;overflow:hidden;animation:pop .14s ease-out}
+@keyframes pop{from{transform:scale(.95);opacity:.2}to{transform:none;opacity:1}}
+.win.hidden{display:none}
+.win.dialog{resize:none}
+.win:not(.active){background:#7b97e0}
+.win.max{inset:0!important;width:auto!important;height:auto!important;border-radius:0;resize:none}
+.titlebar{height:29px;flex:none;display:flex;align-items:center;gap:5px;margin:0 -3px;padding:0 5px 0 7px;color:#fff;
+  font:bold 13px var(--title);text-shadow:1px 1px #0f1089;border-radius:7px 7px 0 0;cursor:default;touch-action:none;user-select:none;
+  background:linear-gradient(180deg,#0997ff 0%,#0053ee 8%,#0050ee 40%,#06f 88%,#06f 93%,#005bff 95%,#003dd7 96%,#003dd7 100%);
+  box-shadow:inset 0 1px #4aa1ff,inset 1px 0 #0a5bff}
+.win:not(.active) .titlebar{background:linear-gradient(180deg,#a6c3f5 0%,#7d9ee8 10%,#7a9be6 50%,#86a6ee 90%,#6c8bdd 100%);color:#d8e4f8;text-shadow:none;box-shadow:none}
+.titlebar .t{flex:1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;letter-spacing:.1px}
+.titlebar svg.ico{width:16px;height:16px}
+.wb{width:21px;height:21px;padding:0;border:1px solid #fff;border-radius:3px;display:grid;place-items:center;cursor:pointer;flex:none;
+  background:radial-gradient(circle at 90% 90%,#0054e9 0%,#2263d5 55%,#4479e4 70%,#a3bbec 90%,#fff 100%);box-shadow:0 0 0 .5px rgba(0,0,0,.2)}
+.wb:hover{filter:brightness(1.15)} .wb:active{filter:brightness(.8)}
+.wb.close{background:radial-gradient(circle at 90% 90%,#cc4600 0%,#dc6527 55%,#cd7546 70%,#ffccb2 90%,#fff 100%)}
+.wb.help{font:bold 13px var(--ui);color:#fff}
+.win:not(.active) .wb{opacity:.7}
+.frame{flex:1;min-height:0;display:flex;flex-direction:column;background:var(--beige)}
 
-        /* Experience & Education Cards */
-        .timeline-item {
-            background: var(--card-bg);
-            border-radius: 12px;
-            padding: 2rem;
-            margin-bottom: 1.5rem;
-            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05);
-            border: 1px solid #f1f5f9;
-            transition: transform 0.2s;
-        }
-        .timeline-item:hover {
-            transform: translateY(-3px);
-            box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.05);
-        }
-        .job-header {
-            display: flex;
-            justify-content: space-between;
-            align-items: baseline;
-            flex-wrap: wrap;
-            margin-bottom: 1rem;
-        }
-        .job-title {
-            font-size: 1.25rem;
-            font-weight: 700;
-            color: var(--primary);
-        }
-        .job-company {
-            color: var(--accent);
-            font-weight: 600;
-        }
-        .job-date {
-            color: #94a3b8;
-            font-size: 0.9rem;
-            font-family: monospace;
-        }
-        ul.tech-list {
-            margin: 0;
-            padding-left: 1.2rem;
-        }
-        li { margin-bottom: 0.5rem; }
+/* barra de menús y desplegables */
+.menubar{flex:none;display:flex;align-items:center;padding:1px 2px;border-bottom:1px solid #fff;box-shadow:0 1px #d0cdb8;user-select:none;position:relative}
+.menubar .mbi{padding:2px 7px;background:none;border:0;cursor:default}
+.menubar .mbi:hover,.menubar .mbi.open{background:var(--sel);color:#fff}
+.menubar .flag{margin-left:auto;height:22px;width:38px;display:grid;place-items:center;border-left:1px solid #d0cdb8}
+.dd{position:fixed;z-index:12000;min-width:170px;padding:2px;background:#fff;border:1px solid #aca899;box-shadow:2px 2px 3px rgba(0,0,0,.35);user-select:none;animation:fade .08s}
+@keyframes fade{from{opacity:0}to{opacity:1}}
+.ddi{display:flex;align-items:center;width:100%;padding:3px 18px 3px 4px;border:0;background:none;text-align:left;cursor:default;white-space:nowrap;text-decoration:none;color:#000}
+.ddi .ck{width:20px;text-align:center;flex:none}
+.ddi svg{width:16px;height:16px;margin:0 4px 0 2px}
+.ddi:hover:not(:disabled),.ddi:focus-visible{background:var(--sel);color:#fff;outline:none}
+.ddi:disabled{color:#aca899}
+.ddi b{font-weight:bold}
+.ddsep{height:1px;background:#aca899;margin:3px 1px}
+.ddh{padding:3px 8px 3px 24px;color:#808080;font-size:11px}
 
-        /* Tech Stack Grid */
-        .skills-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
-            gap: 1.5rem;
-        }
-        .skill-card {
-            background: var(--card-bg);
-            padding: 1.5rem;
-            border-radius: 12px;
-            border: 1px solid #e2e8f0;
-        }
-        .skill-card h3 {
-            margin-top: 0;
-            font-size: 1.1rem;
-            color: var(--primary);
-        }
-        .tech-tags {
-            display: flex;
-            flex-wrap: wrap;
-            gap: 0.5rem;
-        }
-        .tag {
-            background: #eff6ff;
-            color: var(--accent);
-            padding: 4px 12px;
-            border-radius: 6px;
-            font-size: 0.85rem;
-            font-weight: 500;
-            border: 1px solid #dbeafe;
-        }
+/* barra de herramientas del Explorador */
+.toolbar{flex:none;display:flex;align-items:center;gap:1px;padding:2px 4px;border-bottom:1px solid #fff;box-shadow:0 1px #d0cdb8;overflow:hidden}
+.tbb{display:flex;align-items:center;gap:4px;height:34px;padding:0 6px;border:1px solid transparent;border-radius:3px;background:none;cursor:pointer;white-space:nowrap}
+.tbb svg{width:24px;height:24px}
+.tbb:hover:not(:disabled){border-color:#cecbbb #b3ae9b #b3ae9b #cecbbb;background:linear-gradient(#fff,#f2f1ea)}
+.tbb:active:not(:disabled),.tbb.on{background:#e3e2da;border-color:#9d9d92 #fff #fff #9d9d92}
+.tbb:disabled{cursor:default;color:#aca899}
+.tbb:disabled svg{filter:grayscale(1);opacity:.45}
+.tsep{width:1px;height:26px;background:#d0cdb8;box-shadow:1px 0 #fff;margin:0 4px}
+.addr{flex:none;display:flex;align-items:center;gap:6px;padding:3px 6px;border-bottom:1px solid #fff;box-shadow:0 1px #d0cdb8;color:#7a7a7a}
+.addr .box{flex:1;min-width:0;display:flex;align-items:center;gap:5px;height:22px;background:#fff;border:1px solid #7f9db9;padding:0 4px;color:#000;white-space:nowrap;overflow:hidden}
+.addr .box svg{width:16px;height:16px}
+.addr .box span{overflow:hidden;text-overflow:ellipsis}
+.addr .go{display:flex;align-items:center;gap:3px;color:#000;background:none;border:0;cursor:pointer;padding:0 2px}
+.addr .go svg{width:20px;height:20px}
 
-        /* --- PROJECTS SLIDER (NUEVO) --- */
-        .project-slider-container {
-            /* Wrapper to handle padding and shadows for the scroll area */
-            margin: 0 -20px; /* Negative margin to align with container padding */
-            padding: 20px; /* Padding for the scroll snap area and shadows */
-            overflow: hidden;
-        }
+.content{flex:1;min-height:0;overflow:auto;background:#fff;container-type:inline-size;user-select:text;border-top:1px solid #fff}
+.content.beige{background:var(--beige)}
+.status{flex:none;height:21px;display:flex;align-items:stretch;gap:2px;padding:2px 16px 1px 2px;font-size:11px;color:#000;position:relative;white-space:nowrap;overflow:hidden;border-top:1px solid #fff;box-shadow:0 -1px #c9c5b0}
+.status span{display:flex;align-items:center;padding:0 6px;border:1px solid;border-color:#c9c5b0 #fff #fff #c9c5b0;overflow:hidden;text-overflow:ellipsis}
+.status span:first-child{flex:1}
+.status::after{content:"";position:absolute;right:2px;bottom:2px;width:12px;height:12px;
+  background:radial-gradient(circle,#a09d8c 1.2px,transparent 1.6px) 0 0/4px 4px;clip-path:polygon(100% 0,100% 100%,0 100%)}
+.win.dialog .status::after{display:none}
 
-        .project-slider {
-            display: flex;
-            gap: 2rem;
-            overflow-x: auto;
-            padding-bottom: 1.5rem; /* Space for scrollbar */
-            scroll-snap-type: x mandatory; /* Makes scrolling snap to items */
-            -webkit-overflow-scrolling: touch; /* Smooth scrolling on iOS */
-            
-            /* Styling the scrollbar */
-            scrollbar-width: thin;
-            scrollbar-color: #cbd5e1 #f1f5f9;
-        }
+/* ================= Controles ================= */
+.xbtn{display:inline-flex;align-items:center;justify-content:center;gap:5px;min-width:75px;min-height:23px;padding:2px 10px;border:1px solid #003c74;border-radius:3px;
+  background:linear-gradient(180deg,#fff,#ecebe6 86%,#d6d0c5);color:#000!important;text-decoration:none;cursor:pointer;white-space:nowrap}
+.xbtn:hover{box-shadow:inset -1px 1px #fff0cf,inset 1px 2px #fdd889,inset -2px 2px #fbc761,inset 2px -2px #e5a01a}
+.xbtn:focus-visible,.xbtn.def{box-shadow:inset -1px 1px #cee7ff,inset 1px 2px #98b8ea,inset -2px 2px #bcd4f6,inset 1px -1px #89ade4,inset 2px -2px #89ade4;outline:none}
+.xbtn:active{background:linear-gradient(180deg,#cdcac3,#e3e3db 8%,#e5e5de 94%,#f2f2f1)}
+.xbtn:disabled{color:#aca899!important;border-color:#c9c7ba;cursor:default;box-shadow:none}
+.xbtn svg{width:16px;height:16px}
+fieldset{border:1px solid #d0d0bf;border-radius:4px;margin:12px 0 4px;padding:8px 12px 12px}
+legend{color:#0046d5;padding:0 4px}
+.chip{display:inline-flex;align-items:center;gap:5px;margin:2px 4px 2px 0;padding:2px 7px;font-size:11px;border:1px solid #aca899;border-radius:3px;background:linear-gradient(#fff,#f0efe8)}
+.chip.gold{background:linear-gradient(#fffbe0,#ffefa0);border-color:#d6b400}
+.chip svg{width:14px;height:14px}
+.muted{color:#6d6d6d}
+.xin{font:inherit;height:22px;border:1px solid #7f9db9;padding:0 4px;background:#fff;width:100%}
+.xin:focus{outline:none;border-color:#316ac5}
+.hint{display:flex;align-items:center;gap:6px;color:#555;font-size:11px;margin:10px 0 0}
+.hint svg{width:16px;height:16px}
 
-        /* Webkit scrollbar styling */
-        .project-slider::-webkit-scrollbar {
-            height: 8px;
-        }
-        .project-slider::-webkit-scrollbar-track {
-            background: #f1f5f9;
-            border-radius: 4px;
-        }
-        .project-slider::-webkit-scrollbar-thumb {
-            background: #cbd5e1;
-            border-radius: 4px;
-            border: 2px solid #f1f5f9;
-        }
-        .project-slider::-webkit-scrollbar-thumb:hover {
-            background: #94a3b8;
-        }
+/* ================= Panel de tareas (izquierda) ================= */
+.ex{display:grid;grid-template-columns:200px 1fr;min-height:100%}
+.tpane{background:linear-gradient(180deg,#7ba2e7,#6375d6);padding:12px 12px 20px}
+.tp{margin-bottom:12px}
+.tp .ph2{display:flex;align-items:center;justify-content:space-between;width:100%;height:25px;padding:0 3px 0 11px;border:0;border-radius:4px 4px 0 0;cursor:pointer;text-align:left;
+  font-weight:bold;font-size:11px;color:#215dc6;background:linear-gradient(90deg,#fff 0%,#fff 35%,#c6d3f7 100%)}
+.tp .ph2:hover{color:#428eff}
+.tp.main .ph2{color:#fff;background:linear-gradient(90deg,#0055e5,#2a70e8 60%,#3d84ef)}
+.tp.main .ph2:hover{color:#c6d9ff}
+.chev{width:19px;height:19px;border-radius:50%;display:grid;place-items:center;flex:none;background:linear-gradient(135deg,#fff,#c0cffa);border:1px solid #c6d3f7;box-shadow:0 1px 1px rgba(0,0,0,.2)}
+.chev svg{width:11px;height:11px;transition:transform .2s}
+.tp.closed .chev svg{transform:rotate(180deg)}
+.tp .tbody{background:#d6dff7;border:1px solid #fff;border-top:0;padding:9px 11px;font-size:11px;line-height:1.4}
+.tp.main .tbody{background:#eff3ff}
+.tp.closed .tbody{display:none}
+.lnk{display:flex;align-items:center;gap:6px;width:100%;padding:3px 0;background:none;border:0;color:#0c32ad;cursor:pointer;text-align:left;text-decoration:none;font-size:11px}
+.lnk:hover{color:#2b72ff;text-decoration:underline}
+.lnk.on{font-weight:bold}
+.lnk svg{width:16px;height:16px}
+.mainp{padding:12px 14px;min-width:0}
+.narrow{display:none;gap:4px;flex-wrap:wrap;margin-bottom:10px}
+@container (max-width:560px){ .ex{grid-template-columns:1fr} .tpane{display:none} .narrow{display:flex} }
 
-        .project-card {
-            /* Flex properties for slider */
-            flex: 0 0 auto; /* Don't shrink, keep width */
-            width: 340px;   /* Fixed width for consistency in slider */
-            scroll-snap-align: start; /* Where the item snaps to */
+/* archivos */
+.files{display:grid;grid-template-columns:repeat(auto-fill,minmax(104px,1fr));gap:2px 4px}
+.file{position:relative;display:flex;flex-direction:column;align-items:center;gap:4px;padding:6px 2px;background:none;border:0;cursor:pointer;text-align:center}
+.file .main{width:48px;height:48px}
+.file .badge{position:absolute;top:2px;left:calc(50% + 10px);width:20px;height:20px;filter:drop-shadow(0 1px 1px rgba(0,0,0,.35))}
+.file span{font-size:11px;line-height:1.25;padding:1px 2px;border:1px dotted transparent}
+.file:hover span{color:#0c32ad;text-decoration:underline}
+.file:focus{outline:none}
+.file:focus span,.file.sel span{background:var(--sel);color:#fff;text-decoration:none}
+.file:focus .main,.file.sel .main{filter:brightness(.8) sepia(.6) hue-rotate(185deg) saturate(2.5)}
+.dt{width:100%;border-collapse:collapse;font-size:11px}
+.dt th{text-align:left;font-weight:normal;padding:3px 6px;background:linear-gradient(#fff,#ebeadb);border-right:1px solid #d0cdb8;border-bottom:1px solid #d0cdb8;white-space:nowrap}
+.dt td{padding:2px 6px;white-space:nowrap}
+.dt tr.row{cursor:pointer}
+.dt tr.row:hover td:first-child span{text-decoration:underline;color:#0c32ad}
+.dt tr.row:focus{outline:none}
+.dt tr.row:focus td{background:var(--sel);color:#fff}
+.dt td .nm{display:flex;align-items:center;gap:5px}
+.dt td svg{width:16px;height:16px}
+.empty{display:grid;place-items:center;height:100%;min-height:160px;color:#808080;text-align:center;padding:20px}
 
-            /* Existing styles */
-            background: var(--card-bg);
-            border-radius: 12px;
-            padding: 2rem;
-            border: 1px solid #e2e8f0;
-            display: flex;
-            flex-direction: column;
-            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05);
-            transition: transform 0.2s, box-shadow 0.2s;
-        }
+/* página de proyecto */
+.doc{max-width:620px}
+.doc .dh{display:flex;gap:14px;align-items:center;margin-bottom:10px}
+.doc .dh svg{width:64px;height:64px}
+.doc h2{margin:0;font:bold 20px var(--title);color:#0b3fa8}
+.doc p{font-size:12.5px;line-height:1.6;margin:8px 0 12px}
+.kv{display:grid;grid-template-columns:auto 1fr;gap:5px 14px;margin:10px 0 14px;font-size:12px}
+.kv dt{color:#6d6d6d} .kv dd{margin:0}
+.btnrow{display:flex;flex-wrap:wrap;gap:6px}
 
-        .project-card:hover {
-             transform: translateY(-3px);
-             box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.08);
-        }
+/* bienvenida */
+.wband{display:flex;align-items:center;gap:16px;padding:16px 20px;color:#fff;background:linear-gradient(180deg,#5a8bf0 0%,#2160d8 45%,#1a50c0);border-bottom:2px solid #f0a040;position:relative;overflow:hidden}
+.wband::after{content:"";position:absolute;right:-40px;top:-60px;width:260px;height:200px;border-radius:50%;background:radial-gradient(rgba(255,255,255,.25),transparent 65%)}
+.wband .av{width:68px;height:68px;border:2px solid #fff;border-radius:5px;background:#fff;box-shadow:0 2px 6px rgba(0,0,0,.35)}
+.wband h1{margin:0;font:bold 22px var(--title);text-shadow:1px 1px 2px rgba(0,0,0,.4)}
+.wband p{margin:2px 0 0;font-size:12.5px}
+.wbody{padding:14px 20px 16px}
+.lead{margin:0 0 12px;line-height:1.6;font-size:12.5px}
+.hl{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:14px}
+.hlt{display:flex;flex-direction:column;align-items:flex-start;gap:2px;padding:9px 11px;text-align:left;cursor:pointer;background:linear-gradient(#fbfdff,#e4edfc);border:1px solid #9fb9e8;border-radius:4px}
+.hlt:hover{border-color:#e5a01a;box-shadow:0 0 0 1px #fbc761}
+.hlt svg{width:32px;height:32px;margin-bottom:3px}
+.hlt b{font-size:12.5px;color:#0b3fa8}
+.hlt span{font-size:11px;color:#444;line-height:1.35}
+.actions{display:flex;flex-wrap:wrap;gap:6px}
+@container (max-width:520px){.hl{grid-template-columns:1fr}.wband h1{font-size:18px}}
 
-        a.project-title {
-            color: var(--primary);
-            text-decoration: none;
-        }
-        a.project-title:hover {
-            color: var(--accent);
-        }
-        .project-title {
-            font-size: 1.25rem;
-            font-weight: 700;
-            color: var(--primary);
-            margin-bottom: 0.5rem;
-            display: block;
-        }
-        .project-desc {
-            font-size: 0.95rem;
-            color: #475569;
-            margin-bottom: 1.5rem;
-            flex-grow: 1; /* Ensures tech tags are pushed to bottom */
-        }
+/* experiencia */
+.job{border:1px solid #d8d6c8;border-radius:4px;padding:11px 13px;margin-bottom:10px;background:#fdfdfb;scroll-margin-top:8px;transition:box-shadow .3s}
+.job.flash{box-shadow:0 0 0 2px #fbc761}
+.jh{display:flex;gap:11px;align-items:flex-start}
+.logo{width:36px;height:36px;border-radius:4px;display:grid;place-items:center;color:#fff;font:bold 12px var(--title);flex:none;box-shadow:inset 0 -2px rgba(0,0,0,.2),inset 0 1px rgba(255,255,255,.3)}
+.jh h3{margin:0;font:bold 13px var(--title);color:#0b3fa8}
+.jh .org{font-weight:bold;font-size:11.5px}
+.jh .when{margin-left:auto;font-size:11px;color:#6d6d6d;text-align:right;white-space:nowrap}
+.job ul{margin:7px 0 0;padding-left:18px;line-height:1.5}
+.job li{margin-bottom:3px}
+.job p{margin:7px 0 0;line-height:1.5}
+@container (max-width:480px){.jh{flex-wrap:wrap}.jh .when{margin-left:47px;text-align:left}}
 
-        a.demo-link {
-            display: inline-flex;
-            align-items: center;
-            gap: 6px;
-            margin-top: 0.75rem;
-            color: var(--accent);
-            text-decoration: none;
-            font-weight: 600;
-            font-size: 0.95rem;
-        }
-        a.demo-link:hover {
-            text-decoration: underline;
-        }
+/* panel de control */
+.cph{display:flex;align-items:center;gap:10px;font:bold 17px var(--title);color:#0b3fa8;margin:2px 0 14px;padding-bottom:8px;border-bottom:1px solid #e4e4e4}
+.cph svg{width:32px;height:32px}
+.cats{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:12px 18px}
+.cat{display:flex;gap:10px;align-items:flex-start;padding:6px;border:0;background:none;text-align:left;cursor:pointer;border-radius:3px}
+.cat svg{width:40px;height:40px}
+.cat b{display:block;color:#0c32ad;font-size:12.5px;margin-top:3px}
+.cat small{color:#6d6d6d;font-size:11px;line-height:1.35}
+.cat:hover b{text-decoration:underline;color:#2b72ff}
+.applets{display:grid;grid-template-columns:repeat(auto-fill,minmax(96px,1fr));gap:6px}
+.applet{display:flex;flex-direction:column;align-items:center;gap:4px;padding:6px 2px;text-align:center;font-size:11px}
+.applet svg{width:32px;height:32px}
+.cgroup{font-weight:bold;color:#0b3fa8;margin:12px 0 4px;padding-bottom:3px;border-bottom:1px solid #e4e4e4}
 
-        @media (max-width: 768px) {
-            h1 { font-size: 2.2rem; }
-            .job-header { flex-direction: column; gap: 5px; }
-            .project-card { width: 280px; } /* Slightly narrower on mobile */
-        }
-    </style>
+/* correo */
+.mtool{display:flex;gap:2px;padding:3px 4px;border-bottom:1px solid #fff;box-shadow:0 1px #d0cdb8;flex-wrap:wrap}
+.mform{display:grid;grid-template-columns:auto 1fr;gap:5px 8px;padding:8px;align-items:center;border-bottom:1px solid #d0cdb8}
+.mform label{display:flex;align-items:center;gap:4px;justify-content:flex-end}
+.mform label svg{width:16px;height:16px}
+.mbody{flex:1;display:flex;padding:0}
+.mbody textarea{flex:1;font:13px Arial,sans-serif;border:0;border-top:1px solid #7f9db9;padding:8px;resize:none;outline:none;min-height:160px}
+
+/* bloc de notas */
+.np{width:100%;height:100%;border:0;resize:none;outline:none;padding:4px 6px;font:13px "Lucida Console",Consolas,"DejaVu Sans Mono",monospace;line-height:1.35;white-space:pre-wrap;overflow:auto}
+.np.nowrap{white-space:pre;overflow-wrap:normal}
+
+/* diálogos */
+.dlg{padding:14px 14px 12px}
+.dlg .row{display:flex;gap:14px;align-items:flex-start}
+.dlg .row>svg{width:32px;height:32px}
+.dlg .btns{display:flex;justify-content:flex-end;gap:6px;margin-top:14px;flex-wrap:wrap}
+.tabs{display:flex;gap:1px;padding:0 4px;position:relative;z-index:1}
+.tab{padding:3px 10px 2px;border:1px solid #919b9c;border-bottom:0;border-radius:3px 3px 0 0;background:linear-gradient(#fff,#ecebe5);cursor:pointer;margin-top:2px}
+.tab[aria-selected=true]{background:#fcfcfe;border-top:2px solid #e68b2c;margin-top:0;padding-bottom:4px;margin-bottom:-1px}
+.tabpanel{border:1px solid #919b9c;background:#fcfcfe;padding:12px;min-height:200px;line-height:1.5}
+.monitor{width:190px;margin:4px auto 12px;padding:10px 10px 22px;background:linear-gradient(#e9e9e9,#bdbdbd);border:1px solid #777;border-radius:6px;position:relative}
+.monitor::after{content:"";position:absolute;left:50%;bottom:-14px;width:70px;height:14px;transform:translateX(-50%);background:linear-gradient(#bdbdbd,#8e8e8e);clip-path:polygon(15% 0,85% 0,100% 100%,0 100%)}
+.monitor .scr{height:110px;border:1px solid #333;overflow:hidden;background:#3a6ea5}
+.monitor .scr svg{width:100%;height:100%;display:block}
+.lb{border:1px solid #7f9db9;background:#fff;height:96px;overflow:auto}
+.lb button{display:flex;align-items:center;gap:6px;width:100%;border:0;background:none;padding:2px 4px;text-align:left;cursor:pointer}
+.lb button[aria-selected=true]{background:var(--sel);color:#fff}
+.lb svg{width:16px;height:16px}
+
+
+img.ico.photo,img.av.photo{object-fit:cover;background:#fff}
+/* miniaturas */
+.thumbs{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px 8px}
+.thumb{display:flex;flex-direction:column;align-items:center;gap:5px;padding:4px;background:none;border:0;cursor:pointer;text-align:center}
+.thumb .tf{position:relative;width:138px;height:104px;padding:3px;background:#fff;border:1px solid #c5c2b2;box-shadow:1px 1px 0 #e8e6dc;display:grid;place-items:center;overflow:hidden}
+.thumb .tf img{width:100%;height:100%;object-fit:cover;display:block}
+.thumb .tf .play{position:absolute;left:50%;top:50%;width:34px;height:24px;margin:-12px 0 0 -17px;border-radius:6px;background:rgba(0,0,0,.65);display:grid;place-items:center}
+.thumb .tf .play::after{content:"";border-style:solid;border-width:6px 0 6px 10px;border-color:transparent transparent transparent #fff;margin-left:2px}
+.thumb .tf .badge{position:absolute;top:4px;right:4px;width:22px;height:22px;filter:drop-shadow(0 1px 1px rgba(0,0,0,.5))}
+.thumb span{font-size:11px;line-height:1.25;padding:1px 2px;border:1px dotted transparent}
+.thumb:hover .tf{border-color:#316ac5}
+.thumb:focus{outline:none}
+.thumb:focus .tf,.thumb.sel .tf{border:2px solid #316ac5;padding:2px}
+.thumb:focus span{background:var(--sel);color:#fff}
+.gen{width:100%;height:100%;display:grid;place-items:center;position:relative;overflow:hidden}
+.gen svg{width:54px;height:54px;filter:drop-shadow(0 3px 4px rgba(0,0,0,.35));position:relative}
+.gen::before{content:"";position:absolute;inset:0;background:radial-gradient(circle at 30% 20%,rgba(255,255,255,.55),transparent 55%)}
+.gen small{position:absolute;left:6px;bottom:4px;font-size:9px;color:rgba(255,255,255,.85);font-family:"Lucida Console",monospace}
+.hero{position:relative;display:block;width:100%;max-width:520px;aspect-ratio:16/9;border:1px solid #9d9d92;background:#000;cursor:pointer;margin:4px 0 12px;padding:0;overflow:hidden}
+.hero img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .3s}
+.hero:hover img{transform:scale(1.03)}
+.hero .bigplay{position:absolute;left:50%;top:50%;width:68px;height:48px;margin:-24px 0 0 -34px;border-radius:12px;background:rgba(200,0,0,.9);display:grid;place-items:center;box-shadow:0 2px 8px rgba(0,0,0,.5)}
+.hero .bigplay::after{content:"";border-style:solid;border-width:11px 0 11px 18px;border-color:transparent transparent transparent #fff;margin-left:4px}
+.hero .cap{position:absolute;left:0;right:0;bottom:0;padding:16px 10px 6px;color:#fff;font-size:11px;text-align:left;background:linear-gradient(transparent,rgba(0,0,0,.75))}
+.hero.gen-hero{cursor:default;background:none}
+
+/* reproductor */
+.player{display:flex;flex-direction:column;height:100%;background:linear-gradient(#2d3e66,#141c33)}
+.player iframe{flex:1;border:0;width:100%;background:#000}
+.pctl{display:flex;align-items:center;gap:8px;padding:6px 10px;color:#cfe0ff;font-size:11px;background:linear-gradient(#4a5f94,#26355e);border-top:1px solid #7d93c9}
+.pctl .pb{width:28px;height:28px;border-radius:50%;display:grid;place-items:center;background:radial-gradient(circle at 35% 30%,#9fd0ff,#2a62c4 70%);border:1px solid #0d2a66;box-shadow:inset 0 1px rgba(255,255,255,.5)}
+.pctl .pb::after{content:"";border-style:solid;border-width:6px 0 6px 9px;border-color:transparent transparent transparent #fff;margin-left:2px}
+.pctl a{color:#fff;margin-left:auto}
+
+/* minijuego de tiro */
+.range{position:relative;height:100%;min-height:300px;overflow:hidden;cursor:none;touch-action:none;user-select:none;
+  background:radial-gradient(ellipse at 50% 45%,#3b3f45,#1b1d21 75%)}
+.range .tgt{position:absolute;left:50%;top:46%;width:240px;height:240px;margin:-120px 0 0 -120px;pointer-events:none}
+.range .hole{position:absolute;width:7px;height:7px;margin:-3.5px 0 0 -3.5px;border-radius:50%;background:#111;box-shadow:0 0 0 1.5px #fff,0 0 3px #000;pointer-events:none}
+.range .hole.last{box-shadow:0 0 0 2px #ffd400,0 0 4px #000}
+.range .cross{position:absolute;width:44px;height:44px;margin:-22px 0 0 -22px;pointer-events:none;display:none}
+.range .hud{position:absolute;left:8px;right:8px;top:8px;display:flex;justify-content:space-between;gap:8px;color:#e8f0ff;font:12px "Lucida Console",monospace;pointer-events:none;text-shadow:0 1px 2px #000}
+.range .hud b{color:#ffd400}
+.range .pop{position:absolute;color:#ffd400;font:bold 16px var(--title);pointer-events:none;text-shadow:0 1px 3px #000;animation:rise .8s forwards}
+@keyframes rise{to{transform:translateY(-26px);opacity:0}}
+.range .over{position:absolute;inset:0;z-index:3;display:grid;place-items:center;background:rgba(0,0,0,.45);cursor:default}
+.range .over .box{background:var(--beige);border:3px solid #0831d9;border-radius:6px 6px 0 0;padding:14px 18px;text-align:center;max-width:300px;box-shadow:0 6px 20px rgba(0,0,0,.5)}
+.range .over h3{margin:0 0 6px;font:bold 15px var(--title);color:#0b3fa8}
+.range .over p{margin:0 0 10px;line-height:1.45}
+.series{display:flex;gap:3px;justify-content:center;flex-wrap:wrap;margin-bottom:10px}
+.series span{min-width:34px;padding:1px 3px;background:#fff;border:1px solid #aca899;font:11px "Lucida Console",monospace}
+
+/* aficiones */
+.facts{display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:8px;margin:10px 0 14px}
+.fact{border:1px solid #d8d6c8;border-radius:4px;padding:8px 10px;background:#fdfdfb}
+.fact b{display:block;color:#0b3fa8;font-size:12px}
+.fact span{font-size:11px;color:#555}
+
+/* arranque */
+#boot{background:#000;color:#fff;flex-direction:column;align-items:center;justify-content:center;cursor:pointer;z-index:21000}
+#boot .bl{display:flex;flex-direction:column;align-items:center}
+#boot .orb{width:110px;height:110px;margin-bottom:14px;filter:drop-shadow(0 4px 10px rgba(80,200,80,.35))}
+#boot .word{font:bold 54px/1 "Franklin Gothic Medium","Arial Narrow",Arial,sans-serif;letter-spacing:-2px;position:relative}
+#boot .word sup{font:bold 30px Arial,sans-serif;color:#f05a28;position:absolute;top:-14px;right:-46px;letter-spacing:0}
+#boot .sub{align-self:flex-start;margin:4px 0 0 4px;font:italic 19px Arial,sans-serif;color:#fff}
+#boot .bar{margin-top:56px;width:180px;height:16px;border:2px solid #b2b2b2;border-radius:5px;overflow:hidden;position:relative}
+#boot .bar span{position:absolute;top:2px;left:-40px;width:34px;height:8px;background:repeating-linear-gradient(90deg,#2a4fe0 0 9px,transparent 9px 12px);box-shadow:0 0 6px #3d6cff;animation:bootbar 1.6s linear infinite;border-radius:1px}
+@keyframes bootbar{to{left:184px}}
+#boot .foot{position:absolute;left:6vw;right:6vw;bottom:5vh;display:flex;justify-content:space-between;font:13px var(--ui);color:#ddd;gap:20px}
+#boot .foot b{font:italic bold 22px Arial,sans-serif;color:#fff}
+
+/* efecto de pantalla antigua */
+body.crt::after{content:"";position:fixed;inset:0;pointer-events:none;z-index:30000;background:repeating-linear-gradient(0deg,rgba(0,0,0,.05) 0 1px,transparent 1px 3px),radial-gradient(ellipse at center,transparent 65%,rgba(0,0,0,.18))}
+#wallLayer{transform:translateZ(0)}
+
+/* Sobre mí estilo MitchIvin */
+.aboutx{min-height:100%;color:#fff;background:linear-gradient(160deg,#6a86ea 0%,#4563d6 45%,#3a55c9 100%);position:relative;overflow:hidden}
+.aboutx::before{content:"";position:absolute;right:-60px;top:80px;width:320px;height:320px;border-radius:50%;background:radial-gradient(rgba(255,255,255,.18),transparent 65%)}
+.aboutx h1{margin:0 0 12px;font:bold 26px var(--title);text-shadow:2px 2px 3px rgba(0,0,0,.45)}
+.aboutx .row{display:flex;gap:18px;align-items:flex-start;margin-bottom:16px;position:relative}
+.aboutx .row>svg,.aboutx .row>img{width:44px;height:44px;flex:none;filter:drop-shadow(1px 2px 2px rgba(0,0,0,.35))}
+.aboutx .row p{margin:0;font-size:12px;line-height:1.55;text-shadow:1px 1px 2px rgba(0,0,0,.45)}
+.aboutx .hlt{background:rgba(255,255,255,.92)}
+.aboutx .hint{color:#e6ecff}
+.aboutx .tpane{background:linear-gradient(180deg,#7d98ee,#5a74dc);color:#000}
+.aboutx .chip{color:#000}
+
+/* CV */
+.cvbg{background:#7f8590;min-height:100%;padding:18px 12px}
+.cvpage{max-width:640px;margin:0 auto;background:#fff;box-shadow:2px 3px 8px rgba(0,0,0,.45);padding:34px 40px;font-family:Arial,sans-serif;font-size:12.5px;line-height:1.5;color:#222}
+.cvpage h1{margin:0;font-size:24px;color:#0b3fa8}
+.cvpage .r{color:#555;margin:2px 0 6px}
+.cvpage .c{font-size:11.5px;margin-bottom:6px}
+.cvpage h2{font-size:13px;letter-spacing:1px;text-transform:uppercase;color:#0b3fa8;border-bottom:2px solid #0b3fa8;padding-bottom:2px;margin:18px 0 8px}
+.cvpage h3{font-size:13px;margin:10px 0 0}
+.cvpage .m{color:#666;font-size:11.5px}
+.cvpage ul{margin:4px 0 0;padding-left:18px}
+
+/* Messenger */
+#msn{position:fixed;right:10px;bottom:calc(var(--tb) + 8px);width:270px;z-index:9550;background:linear-gradient(#fff,#e9eef9);border:1px solid #6b86c9;border-radius:6px 6px 0 0;box-shadow:2px 3px 10px rgba(0,0,0,.4);display:none;cursor:pointer;animation:slideup .35s ease-out}
+#msn.on{display:block}
+@keyframes slideup{from{transform:translateY(30px);opacity:0}to{transform:none;opacity:1}}
+#msn .h{display:flex;align-items:center;gap:6px;padding:4px 6px;font:bold 11px var(--ui);color:#1b3f8f;background:linear-gradient(#dfe8fb,#c3d4f5);border-bottom:1px solid #9fb4e3;border-radius:6px 6px 0 0}
+#msn .h svg{width:16px;height:16px}
+#msn .h button{margin-left:auto;border:0;background:none;cursor:pointer;font-size:11px;color:#555}
+#msn .b{display:flex;gap:9px;padding:9px 9px 6px;font-size:11px;line-height:1.4}
+#msn .b .av{width:48px;height:48px;padding:2px;border:1px solid #8aa3d6;border-radius:4px;background:#fff;flex:none}
+#msn .b .av svg,#msn .b .av img{width:100%;height:100%}
+#msn .f{padding:0 9px 7px;text-align:right;font-size:10.5px}
+#msn .f a{color:#0c32ad;cursor:pointer}
+
+/* ================= Barra de tareas ================= */
+#taskbar{position:fixed;left:0;right:0;bottom:0;height:var(--tb);display:flex;align-items:center;z-index:9000;transition:filter 1s;
+  background:linear-gradient(180deg,#1f2f86 0,#3165c4 3%,#3682e5 6%,#4490e6 10%,#3883e5 12%,#2b71e0 15%,#2663da 18%,#235bd6 20%,#2258d5 23%,#2157d6 38%,#245ddb 54%,#2562df 86%,#245fdc 89%,#2158d4 92%,#1d4ec0 95%,#1941a5 98%)}
+#start{height:100%;display:flex;align-items:center;gap:5px;padding:0 20px 2px 9px;border:0;border-radius:0 10px 10px 0;cursor:pointer;color:#fff;
+  font:italic bold 18px var(--title);text-shadow:1px 1px 1px rgba(0,0,0,.6);
+  background:radial-gradient(circle at 15% 15%,rgba(255,255,255,.3),transparent 40%),linear-gradient(180deg,#5eac56 0%,#3c9a35 12%,#3c9a35 50%,#30882c 85%,#296f23 100%);
+  box-shadow:inset -2px 0 3px rgba(0,0,0,.35),inset 0 2px 1px rgba(255,255,255,.35),2px 0 3px rgba(0,0,0,.3)}
+#start:hover{filter:brightness(1.08)} #start.on{filter:brightness(.82)}
+#start svg{width:20px;height:20px;filter:drop-shadow(1px 1px 1px rgba(0,0,0,.4))}
+.ql{display:flex;align-items:center;gap:1px;padding:0 6px 0 8px;height:100%;border-right:1px solid rgba(0,0,0,.25);box-shadow:1px 0 rgba(255,255,255,.2)}
+.ql button,.ql a{width:24px;height:24px;display:grid;place-items:center;border:1px solid transparent;border-radius:3px;background:none;cursor:pointer}
+.ql button:hover,.ql a:hover{border-color:rgba(255,255,255,.4);background:rgba(255,255,255,.12)}
+.ql svg{width:18px;height:18px}
+#tasks{flex:1;min-width:0;display:flex;gap:3px;padding:0 5px}
+.task{flex:0 1 160px;min-width:36px;height:24px;display:flex;align-items:center;gap:5px;padding:0 7px;border:0;border-radius:3px;color:#fff;cursor:pointer;font-size:11px;
+  background:linear-gradient(180deg,#5aa0ff,#3c81f3 12%,#3477ee 85%,#2c6ce0);box-shadow:inset 0 1px rgba(255,255,255,.35),inset -1px -1px rgba(0,0,0,.25),0 0 0 1px rgba(0,0,0,.25);white-space:nowrap;overflow:hidden;text-align:left}
+.task span{overflow:hidden;text-overflow:ellipsis}
+.task svg{width:16px;height:16px}
+.task:hover{filter:brightness(1.1)}
+.task.active{background:linear-gradient(180deg,#1b48ad,#1e52b7);box-shadow:inset 1px 1px 2px rgba(0,0,0,.6),0 0 0 1px rgba(0,0,0,.25)}
+#tray{height:100%;display:flex;align-items:center;gap:6px;padding:0 10px 0 8px;color:#fff;border-left:1px solid #092e51;box-shadow:inset 1px 0 1px #18bbff;font-size:11px;
+  background:linear-gradient(180deg,#0c59b9 1%,#139ee9 6%,#18b5f2 10%,#139beb 14%,#1290e8 19%,#0d8dea 63%,#0d9ff1 81%,#0f9eed 88%,#119be9 91%,#1392e2 94%,#137ed7 97%,#095bc9 100%)}
+#tray svg{width:16px;height:16px}
+#tray button{background:none;border:0;padding:0;cursor:pointer;display:grid}
+#langBtn{height:20px;padding:0 4px!important;display:flex!important;align-items:center;gap:3px;border:1px solid rgba(255,255,255,.35)!important;border-radius:2px;
+  background:linear-gradient(#2f73d8,#1d58c0)!important;color:#fff;font:bold 10px var(--ui);letter-spacing:.5px}
+#langBtn:hover{background:linear-gradient(#4088ee,#2565d0)!important}
+#clock{min-width:44px;text-align:center;cursor:default}
+
+#balloon{position:fixed;right:10px;bottom:calc(var(--tb) + 14px);width:300px;padding:9px 26px 10px 11px;background:#ffffe1;border:1px solid #000;border-radius:7px;z-index:9500;
+  box-shadow:3px 4px 6px rgba(0,0,0,.35);font-size:11px;line-height:1.45;cursor:pointer;display:none;animation:fade .25s}
+#balloon.on{display:block}
+#balloon::after{content:"";position:absolute;right:52px;bottom:-14px;border-style:solid;border-width:14px 0 0 14px;border-color:#000 transparent transparent transparent}
+#balloon::before{content:"";position:absolute;right:53px;bottom:-12px;border-style:solid;border-width:13px 0 0 12px;border-color:#ffffe1 transparent transparent transparent;z-index:1}
+#balloon b{display:flex;align-items:center;gap:6px;margin-bottom:3px}
+#balloon b svg{width:16px;height:16px}
+#balloon .x{position:absolute;top:5px;right:5px;width:15px;height:15px;border:1px solid #aaa;border-radius:3px;background:#fff;font-size:9px;line-height:11px;padding:0;cursor:pointer}
+#balloon .x:hover{background:#e95a2c;color:#fff;border-color:#a33}
+
+/* ================= Menú inicio ================= */
+#menu{position:fixed;left:0;bottom:var(--tb);width:380px;max-width:100vw;z-index:9600;display:none;border-radius:7px 7px 0 0;
+  border:1px solid #0b3fa8;border-bottom:0;box-shadow:3px -2px 10px rgba(0,0,0,.45);background:#fff}
+#menu.on{display:block}
+.mh{display:flex;align-items:center;gap:8px;padding:6px 8px;height:56px;color:#fff;font:bold 14px var(--title);text-shadow:1px 1px 2px rgba(0,0,0,.5);border-radius:6px 6px 0 0;
+  background:linear-gradient(180deg,#1868ce 0%,#0e60cb 12%,#1164cf 32%,#1b6cd3 47%,#2476dc 60%,#3482e3 77%,#428ee9 90%,#4791eb 100%)}
+.mh img,.mh svg{width:44px;height:44px;border:2px solid #fff;border-radius:4px;background:#fff;box-shadow:0 1px 3px rgba(0,0,0,.4)}
+.msep{height:2px;background:linear-gradient(90deg,transparent,#da884a 25%,#da884a 75%,transparent)}
+.mb{display:grid;grid-template-columns:1fr 1fr}
+.ml{padding:6px 0 0;display:flex;flex-direction:column}
+.mr{padding:6px 4px;background:#d3e5fa;border-left:1px solid #95bdee}
+.mi{display:flex;align-items:center;gap:6px;width:100%;padding:3px 6px;border:0;background:none;cursor:pointer;text-align:left;text-decoration:none;color:#000;font-size:11px}
+.ml .mi{margin:0 4px;width:calc(100% - 8px)}
+.mi svg{width:32px;height:32px}
+.mi b{display:block;font-size:11px}
+.mi small{display:block;color:#7a7a7a;font-size:10.5px}
+.mr .mi{color:#0a246a;font-weight:bold}
+.mr .mi svg{width:24px;height:24px}
+.mi:hover,.mi:focus-visible,.mi.open{background:var(--sel);color:#fff;outline:none}
+.mi:hover small,.mi:focus-visible small{color:#dbe6ff}
+.mline{height:1px;margin:4px 8px;background:linear-gradient(90deg,transparent,#c5c2b2 20%,#c5c2b2 80%,transparent)}
+.mr .mline{background:linear-gradient(90deg,transparent,#8db2e3 20%,#8db2e3 80%,transparent)}
+.allp{margin-top:auto;display:flex;justify-content:center;padding:4px 0 6px}
+.allp .mi{justify-content:center;font-weight:bold;width:auto;padding:3px 12px}
+.allp .gr{width:18px;height:18px;border-radius:3px;display:grid;place-items:center;background:linear-gradient(#5eac56,#2f8a1c);box-shadow:inset 0 1px rgba(255,255,255,.5)}
+.allp .gr svg{width:10px;height:10px}
+.mf{display:flex;justify-content:flex-end;gap:4px;padding:5px 8px;background:linear-gradient(180deg,#4282d6,#3b85e0 30%,#418ae3 60%,#3a7fd6 90%,#1e5bb8)}
+.mf button{display:flex;align-items:center;gap:5px;padding:3px 6px;border:0;border-radius:3px;background:none;color:#fff;cursor:pointer;font-size:11px}
+.mf button:hover{background:rgba(255,255,255,.2)}
+.mf svg{width:22px;height:22px}
+#allprog{position:fixed;z-index:9700;min-width:210px;padding:2px;background:#fff;border:1px solid #6b8ed6;box-shadow:2px 2px 6px rgba(0,0,0,.35);display:none}
+#allprog.on{display:block}
+#allprog .mi svg{width:16px;height:16px}
+
+/* ================= Pantallas especiales ================= */
+.overlay{position:fixed;inset:0;z-index:20000;display:none}
+.overlay.on{display:flex}
+#shutdown{align-items:center;justify-content:center}
+.sd{width:312px;border-radius:5px;overflow:hidden;box-shadow:0 8px 30px rgba(0,0,0,.5);animation:pop .2s}
+.sd .h{height:46px;padding:0 14px;display:flex;align-items:center;justify-content:space-between;background:#00309c;color:#fff;font:15px var(--title)}
+.sd .b{background:linear-gradient(180deg,#9db1f2,#6c8be8 35%,#4f74e0);padding:24px 8px 20px;display:flex;justify-content:space-around;border-top:2px solid #bccaf7;border-bottom:2px solid #f0a040}
+.sd .opt{display:flex;flex-direction:column;align-items:center;gap:6px;color:#fff;background:none;border:0;cursor:pointer;font-size:11px}
+.sd .opt svg{width:34px;height:34px;transition:filter .15s}
+.sd .opt:hover svg{filter:brightness(1.2) drop-shadow(0 0 4px rgba(255,255,255,.6))}
+.sd .f{background:#00309c;padding:7px 12px;text-align:right}
+#black{background:#000;color:#f0a040;align-items:center;justify-content:center;flex-direction:column;gap:12px;cursor:pointer;font:16px var(--title);text-align:center;padding:20px}
+#black small{color:#999;font:11px var(--ui)}
+#welcome{flex-direction:column;background:#5a7edc;color:#fff;font-family:var(--title)}
+#welcome .band{height:12%;min-height:56px;background:#00309c;display:flex;align-items:center;justify-content:space-between;padding:0 4vw}
+#welcome .band.t{border-bottom:2px solid #c8d6f8}
+#welcome .band.b{border-top:2px solid #f0a040}
+#welcome .mid{flex:1;display:grid;grid-template-columns:1fr 2px 1fr;align-items:center;gap:30px;padding:0 6vw;background:radial-gradient(circle at 12% 18%,#9bb8f2,transparent 40%),#5a7edc}
+#welcome .sep{height:60%;background:linear-gradient(transparent,#c8d6f8,transparent)}
+#welcome .left{text-align:right;font-size:clamp(14px,1.8vw,19px)}
+#welcome .left big{display:block;font-size:clamp(32px,5.2vw,56px);font-style:italic;font-weight:bold;margin-bottom:8px;letter-spacing:-.5px}
+#welcome .user{display:flex;align-items:center;gap:14px;padding:8px 40px 8px 8px;border-radius:6px;background:none;border:0;color:#fff;cursor:pointer;text-align:left;font:20px var(--title)}
+#welcome .user:hover,#welcome .user:focus-visible{background:linear-gradient(90deg,#00309c,transparent);outline:none}
+#welcome .user img,#welcome .user svg{width:64px;height:64px;border:2px solid #fff;border-radius:5px;background:#fff}
+#welcome .user small{display:block;font-size:13px;color:#c8d6f8;margin-top:4px}
+#welcome .lng{display:flex;gap:6px}
+#welcome .lng button{background:none;border:1px solid #c8d6f8;color:#fff;border-radius:3px;padding:3px 8px;cursor:pointer;font:12px var(--ui)}
+#welcome .lng button.on{background:#fff;color:#00309c}
+@media (max-width:640px){#welcome .mid{grid-template-columns:1fr;text-align:center}#welcome .left{text-align:center}#welcome .sep{display:none}#welcome .user{margin:auto;padding-right:16px}}
+
+/* ================= Versión simple ================= */
+#simple{position:fixed;inset:0;z-index:15000;overflow:auto;background:#fff;display:none;font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;font-size:16px;line-height:1.6;color:#1c2333}
+#simple.on{display:block}
+#simple .bar{position:sticky;top:0;display:flex;justify-content:space-between;align-items:center;gap:8px;padding:8px 16px;background:#245edb;color:#fff;font:12px var(--ui);z-index:2}
+#simple .bar div{display:flex;gap:6px}
+#simple .wrap{max-width:760px;margin:0 auto;padding:34px 22px 60px}
+#simple h1{font-size:34px;margin:0;line-height:1.15}
+#simple h2{font-size:20px;margin:38px 0 10px;padding-bottom:6px;border-bottom:2px solid #e5e9f2}
+#simple h3{font-size:16px;margin:16px 0 2px}
+#simple .sub{color:#2563eb;font-weight:600;margin:6px 0 14px}
+#simple .meta{color:#6b7280;font-size:14px}
+#simple .links a{margin-right:14px}
+
+/* ================= Móvil ================= */
+@media (max-width:720px){
+  :root{--tb:42px}
+  .dicon svg{width:44px;height:44px}
+  #icons{flex-direction:row;flex-wrap:wrap;right:6px;bottom:auto}
+  .dicon{width:calc(25% - 2px)} .dicon span{font-size:11.5px}
+  #bin{display:none}
+  .win{resize:none}
+  .titlebar{height:36px} .wb{width:28px;height:28px}
+  .tbb .lbl{display:none} .menubar .mbi{padding:4px 8px}
+  #start span{display:none} #start{padding:0 14px 0 10px}
+  .ql{display:none}
+  .task span{display:none} .task{flex:0 0 40px;justify-content:center;height:32px}
+  #menu{width:100vw} .mb{grid-template-columns:1fr} .mr{border-left:0;border-top:1px solid #95bdee}
+  #balloon{left:10px;right:10px;width:auto}
+  #clock{min-width:36px}
+}
+@media print{body{overflow:visible;height:auto}body>*:not(#simple){display:none!important}#simple{display:block!important;position:static;overflow:visible}#simple .bar{display:none}body.crt::after{display:none}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
 </head>
 <body>
 
-    <header>
-        <div class="container hero-content">
-            <h1>Cristina Caballero Rivas</h1>
-            <div class="role">Telecommunication Engineering & Data Science</div>
-            <p class="bio">
-                Dual-degree student in Telecommunication Engineering &amp; Data Science at UC3M (graduating 2027).
-                Recently Software Engineering Intern on the High Performance Computing team at The Trade Desk,
-                building observability for large-scale data systems.
-            </p>
-            <div class="social-links">
-                <a href="mailto:cristina.caballero.rivas@gmail.com" title="Email"><i class="fas fa-envelope"></i></a>
-                <a href="https://linkedin.com/in/cristina-caballero-rivas" target="_blank" title="LinkedIn"><i class="fab fa-linkedin"></i></a>
-                <a href="https://github.com/criscaballero" target="_blank" title="GitHub"><i class="fab fa-github"></i></a>
-            </div>
-        </div>
-    </header>
+<!-- ================= Iconos SVG ================= -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+<defs>
+  <linearGradient id="gBlue" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#b5d8ff"/><stop offset="1" stop-color="#2a6fd8"/></linearGradient>
+  <linearGradient id="gFb" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f3c85c"/><stop offset="1" stop-color="#c88d1c"/></linearGradient>
+  <linearGradient id="gFf" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff4c4"/><stop offset=".45" stop-color="#ffdd72"/><stop offset="1" stop-color="#eeb42c"/></linearGradient>
+  <linearGradient id="gGold" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff6b0"/><stop offset=".45" stop-color="#f7c843"/><stop offset="1" stop-color="#c98a0a"/></linearGradient>
+  <linearGradient id="gBrown" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#dba063"/><stop offset="1" stop-color="#7a4518"/></linearGradient>
+  <linearGradient id="gGreen" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#a5e889"/><stop offset="1" stop-color="#2d8a1c"/></linearGradient>
+  <linearGradient id="gRed" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffa184"/><stop offset="1" stop-color="#c8341a"/></linearGradient>
+  <linearGradient id="gPaper" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff"/><stop offset="1" stop-color="#e1e5ee"/></linearGradient>
+  <linearGradient id="gGrey" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f6f6f6"/><stop offset="1" stop-color="#9aa0aa"/></linearGradient>
+  <linearGradient id="gChip" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#5a6270"/><stop offset="1" stop-color="#22272f"/></linearGradient>
+  <linearGradient id="gPcb" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#55b865"/><stop offset="1" stop-color="#1d6a2c"/></linearGradient>
+  <linearGradient id="gScreen" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#5aa9ff"/><stop offset="1" stop-color="#0c3f9e"/></linearGradient>
+  <linearGradient id="gGlass" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#e8f4ff"/><stop offset="1" stop-color="#9cc6ef"/></linearGradient>
+  <radialGradient id="gGlobe" cx=".35" cy=".3" r=".8"><stop offset="0" stop-color="#d8f0ff"/><stop offset=".5" stop-color="#4b9cf0"/><stop offset="1" stop-color="#11489f"/></radialGradient>
+  <radialGradient id="gGreenBall" cx=".35" cy=".3" r=".8"><stop offset="0" stop-color="#c9f5a8"/><stop offset=".5" stop-color="#4cb02e"/><stop offset="1" stop-color="#1d6a10"/></radialGradient>
+  <radialGradient id="gOrb" cx=".35" cy=".3" r=".75"><stop offset="0" stop-color="#fff"/><stop offset=".55" stop-color="#e6f3e0"/><stop offset="1" stop-color="#9fcf90"/></radialGradient>
+  <radialGradient id="gSkin" cx=".4" cy=".35" r=".7"><stop offset="0" stop-color="#ffeedd"/><stop offset="1" stop-color="#e8b38a"/></radialGradient>
+  <radialGradient id="gErr" cx=".35" cy=".3" r=".8"><stop offset="0" stop-color="#ffb3a0"/><stop offset=".5" stop-color="#e0412a"/><stop offset="1" stop-color="#9a1a0a"/></radialGradient>
+  <linearGradient id="gFb2" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f8d678"/><stop offset="1" stop-color="#d28f22"/></linearGradient>
+  <linearGradient id="gFf2" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff7cc"/><stop offset=".3" stop-color="#ffe37c"/><stop offset=".75" stop-color="#f6c13e"/><stop offset="1" stop-color="#e4a01e"/></linearGradient>
+  <linearGradient id="gBin" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#a9c8e6"/><stop offset=".32" stop-color="#f4f9ff"/><stop offset=".6" stop-color="#d2e4f5"/><stop offset="1" stop-color="#86a9cb"/></linearGradient>
+  <linearGradient id="gEnv" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffffff"/><stop offset=".6" stop-color="#eef1f6"/><stop offset="1" stop-color="#c9d0dc"/></linearGradient>
+  <linearGradient id="gCase" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#e7ad6c"/><stop offset=".45" stop-color="#b4702f"/><stop offset="1" stop-color="#6e3d12"/></linearGradient>
+  <pattern id="pCheck" width="6" height="6" patternUnits="userSpaceOnUse"><rect width="6" height="6" fill="#fff"/><rect width="3" height="3" fill="#111"/><rect x="3" y="3" width="3" height="3" fill="#111"/></pattern>
 
-    <div class="container">
+  <symbol id="i-user" viewBox="0 0 48 48">
+    <rect x="3" y="3" width="42" height="42" rx="6" fill="url(#gBlue)" stroke="#1a4fb0"/>
+    <path d="M14 44c0-9 4.5-14 10-14s10 5 10 14z" fill="#3a5ec2" stroke="#1d3a8a"/>
+    <path d="M15 22c-1 7 1 11 3 13h12c2-2 4-6 3-13z" fill="#6b3b1f"/>
+    <circle cx="24" cy="20" r="8" fill="url(#gSkin)" stroke="#b98060" stroke-width=".7"/>
+    <path d="M15.5 21c0-7 4-10.5 8.5-10.5S32.5 14 32.5 21c-2-4-6-5.5-8.5-5.5s-6.5 1.5-8.5 5.5z" fill="#7a4524"/>
+    <path d="M6 6h36" stroke="#fff" stroke-opacity=".55" stroke-width="2" stroke-linecap="round"/>
+  </symbol>
+  <symbol id="i-folder" viewBox="0 0 48 48"><path d="M6 9.5h13.5l3.5 3.5H40a2.5 2.5 0 0 1 2.5 2.5V37H6z" fill="url(#gFb2)" stroke="#a66f12"/>
+    <path d="M9.5 13.5h27v20h-27z" fill="#fff" stroke="#c4c4c4" stroke-width=".8"/><path d="M12.5 17.5h21M12.5 20.5h21M12.5 23.5h15" stroke="#d3d9e4"/>
+    <path d="M10.6 19.5h35.6a1.6 1.6 0 0 1 1.6 1.9l-3.7 19.4a2.6 2.6 0 0 1-2.6 2.2H5.4a1.6 1.6 0 0 1-1.6-1.9l4.2-19.6a2.6 2.6 0 0 1 2.6-2z" fill="url(#gFf2)" stroke="#b07614"/>
+    <path d="M11 21.6h34.4" stroke="#fffbe8" stroke-width="1.5" stroke-linecap="round"/>
+    <path d="M6.5 40.5h35" stroke="#c88a1a" stroke-opacity=".5"/></symbol>
+  <symbol id="i-folderopen" viewBox="0 0 48 48">
+    <path d="M4 13a3 3 0 0 1 3-3h11l4 4h19a3 3 0 0 1 3 3v6H4z" fill="url(#gFb)" stroke="#a8741a"/>
+    <rect x="9" y="15" width="28" height="16" fill="#fff" stroke="#bbb"/>
+    <path d="M8 22h39l-5 19a3 3 0 0 1-3 2H7a3 3 0 0 1-3-2.6L2 25a3 3 0 0 1 3-3z" fill="url(#gFf)" stroke="#b8861f"/>
+  </symbol>
+  <symbol id="i-briefcase" viewBox="0 0 48 48"><path d="M17 13v-3.2a2.3 2.3 0 0 1 2.3-2.3h9.4a2.3 2.3 0 0 1 2.3 2.3V13" fill="none" stroke="#4e2a0b" stroke-width="2.8"/>
+    <rect x="3.5" y="13" width="41" height="28.5" rx="4" fill="url(#gCase)" stroke="#4e2a0b"/>
+    <path d="M3.5 23.5c10 3 31 3 41 0" fill="none" stroke="#4e2a0b" stroke-opacity=".7"/>
+    <path d="M7 15.6h34" stroke="#ffe2bd" stroke-opacity=".7" stroke-width="2" stroke-linecap="round"/>
+    <rect x="19.5" y="22" width="9" height="6.5" rx="1.2" fill="url(#gGold)" stroke="#7a4f06"/><path d="M22 25.2h4" stroke="#7a4f06"/>
+    <path d="M9 41.5v-3M39 41.5v-3" stroke="#4e2a0b" stroke-width="2"/></symbol>
+  <symbol id="i-cpl" viewBox="0 0 48 48">
+    <rect x="4" y="6" width="40" height="28" rx="2" fill="#d9dde6" stroke="#5a6270"/>
+    <rect x="7" y="9" width="34" height="22" fill="url(#gScreen)"/>
+    <path d="M18 34h12l2 6H16z" fill="#b9bec9" stroke="#5a6270"/>
+    <rect x="12" y="40" width="24" height="3" rx="1" fill="#9aa0aa" stroke="#5a6270"/>
+    <circle cx="33" cy="27" r="9" fill="url(#gGrey)" stroke="#4a5568"/>
+    <circle cx="33" cy="27" r="3.5" fill="#4a5568"/>
+    <g stroke="#4a5568" stroke-width="3" stroke-linecap="round"><path d="M33 16.5v2M33 35.5v2M22.5 27h2M41.5 27h2M25.6 19.6l1.4 1.4M39 33l1.4 1.4M25.6 34.4l1.4-1.4M39 21l1.4-1.4"/></g>
+    <path d="M10 26l5-6 4 3 5-7" fill="none" stroke="#bfe3ff" stroke-width="1.5"/>
+  </symbol>
+  <symbol id="i-chip" viewBox="0 0 48 48">
+    <rect x="4" y="4" width="40" height="40" rx="4" fill="url(#gPcb)" stroke="#13501f"/>
+    <g stroke="#e2c27a" stroke-width="2"><path d="M19 9v6M24 9v6M29 9v6M19 33v6M24 33v6M29 33v6M9 19h6M9 24h6M9 29h6M33 19h6M33 24h6M33 29h6"/></g>
+    <rect x="14" y="14" width="20" height="20" rx="2" fill="url(#gChip)" stroke="#111"/>
+    <path d="M21 21l-3 3 3 3M27 21l3 3-3 3" stroke="#7fd3ff" stroke-width="1.6" fill="none"/>
+  </symbol>
+  <symbol id="i-code" viewBox="0 0 48 48">
+    <path d="M9 4h21l9 9v31H9z" fill="url(#gPaper)" stroke="#5a6270"/><path d="M30 4v9h9" fill="#dfe3ea" stroke="#5a6270"/>
+    <rect x="13" y="18" width="22" height="20" rx="2" fill="#1e2a44"/>
+    <path d="M20 23l-4 5 4 5M28 23l4 5-4 5" stroke="#6fe0ff" stroke-width="2" fill="none" stroke-linecap="round"/><path d="M25 22l-2 12" stroke="#ffd54a" stroke-width="1.6"/>
+  </symbol>
+  <symbol id="i-monitor" viewBox="0 0 48 48">
+    <rect x="3" y="7" width="42" height="28" rx="2" fill="#d9dde6" stroke="#5a6270"/>
+    <rect x="6" y="10" width="36" height="22" fill="#0e1a2e"/>
+    <path d="M8 26l6-4 5 3 6-9 5 6 4-3 6 4" fill="none" stroke="#4be37a" stroke-width="1.8"/>
+    <path d="M8 30h32" stroke="#2a3b5a"/>
+    <path d="M19 35h10l2 5H17z" fill="#b9bec9" stroke="#5a6270"/><rect x="13" y="40" width="22" height="3" rx="1" fill="#9aa0aa" stroke="#5a6270"/>
+  </symbol>
+  <symbol id="i-ai" viewBox="0 0 48 48">
+    <rect x="6" y="10" width="36" height="30" rx="6" fill="url(#gGlass)" stroke="#3b6aa8"/>
+    <circle cx="18" cy="24" r="4" fill="#1e4fa8"/><circle cx="30" cy="24" r="4" fill="#1e4fa8"/>
+    <circle cx="19.3" cy="22.7" r="1.3" fill="#fff"/><circle cx="31.3" cy="22.7" r="1.3" fill="#fff"/>
+    <path d="M18 33c4 2.5 8 2.5 12 0" stroke="#1e4fa8" stroke-width="2" fill="none" stroke-linecap="round"/>
+    <path d="M24 10V5" stroke="#3b6aa8" stroke-width="2"/><circle cx="24" cy="4" r="2.5" fill="url(#gGold)"/>
+    <path d="M40 4l1.5 3.5L45 9l-3.5 1.5L40 14l-1.5-3.5L35 9l3.5-1.5z" fill="#ffcc33" stroke="#b8860b" stroke-width=".6"/>
+  </symbol>
+  <symbol id="i-trophy" viewBox="0 0 48 48">
+    <path d="M14 9c-7 0-9 3-8 7 1 5 6 8 10 8M34 9c7 0 9 3 8 7-1 5-6 8-10 8" fill="none" stroke="#c98a0a" stroke-width="2.5"/>
+    <path d="M13 6h22v9c0 8-5 13-11 13S13 23 13 15z" fill="url(#gGold)" stroke="#9a6a06"/>
+    <path d="M21 28h6v6h-6z" fill="#e2a823" stroke="#9a6a06"/>
+    <rect x="14" y="34" width="20" height="8" rx="1.5" fill="url(#gBrown)" stroke="#5a3210"/>
+    <path d="M24 10l1.6 3.4 3.7.4-2.8 2.5.8 3.7-3.3-1.9-3.3 1.9.8-3.7-2.8-2.5 3.7-.4z" fill="#fffbe0"/>
+  </symbol>
+  <symbol id="i-cap" viewBox="0 0 48 48">
+    <path d="M12 24v8c0 3 6 6 12 6s12-3 12-6v-8" fill="#2c3550" stroke="#141a2a"/>
+    <path d="M2 18L24 9l22 9-22 9z" fill="#3b4668" stroke="#141a2a"/>
+    <path d="M24 18l14 5v10" stroke="#f7c843" stroke-width="1.6" fill="none"/>
+    <circle cx="38" cy="35" r="2.2" fill="url(#gGold)"/>
+  </symbol>
+  <symbol id="i-mail" viewBox="0 0 48 48"><path d="M3.5 16.5l33.5-7.5 7.5 23.5-33.5 7.5z" fill="url(#gEnv)" stroke="#6f7a8e"/>
+    <path d="M10.2 40.2l12-13.4M44.3 32.4l-17-4.2" stroke="#a7b0c0"/>
+    <path d="M3.8 16.8l21.4 12.6 11.7-20.2" fill="none" stroke="#6f7a8e" stroke-width="1.3"/>
+    <path d="M28 12.6l6.4-1.4 1.6 6.6-6.4 1.4z" fill="#e45436" stroke="#9e2c15" stroke-width=".7"/><path d="M29.6 14.2l3.2-.7.8 3.2-3.2.7z" fill="none" stroke="#fff" stroke-width=".6"/>
+    <path d="M5.5 18l1 .6" stroke="#fff" stroke-width="2" stroke-linecap="round"/></symbol>
+  <symbol id="i-send" viewBox="0 0 48 48">
+    <rect x="2" y="14" width="34" height="24" rx="3" fill="url(#gPaper)" stroke="#7a8496"/>
+    <path d="M3 16l16 12 16-12" fill="none" stroke="#7a8496" stroke-width="1.5"/>
+    <path d="M30 8h10V2l8 10-8 10v-6H30z" fill="url(#gGreen)" stroke="#1d6a14"/>
+  </symbol>
+  <symbol id="i-doc" viewBox="0 0 48 48">
+    <path d="M10 4h20l9 9v31H10z" fill="url(#gPaper)" stroke="#7a8496"/>
+    <path d="M30 4v9h9" fill="#dfe3ea" stroke="#7a8496"/>
+    <g stroke="#7da6e8" stroke-width="1.5"><path d="M15 20h19M15 25h19M15 30h19M15 35h13"/></g>
+  </symbol>
+  <symbol id="i-notepad" viewBox="0 0 48 48">
+    <rect x="9" y="7" width="30" height="37" fill="url(#gPaper)" stroke="#5a6270"/>
+    <rect x="9" y="7" width="30" height="6" fill="#4a86e8" stroke="#1f4fa8"/>
+    <g fill="none" stroke="#5a6270" stroke-width="1.6"><path d="M14 4v6M20 4v6M26 4v6M32 4v6"/></g>
+    <g stroke="#9aa3b4"><path d="M13 19h22M13 24h22M13 29h22M13 34h22M13 39h14"/></g>
+  </symbol>
+  <symbol id="i-globe" viewBox="0 0 48 48">
+    <circle cx="24" cy="24" r="19" fill="url(#gGlobe)" stroke="#0e3a85"/>
+    <path d="M14 15c4 0 5 3 8 3s3 4 0 6-6 1-7 5-4 2-5-1 0-7 1-9 1-4 3-4zM29 28c3-1 7 0 7 3s-3 6-6 7-3-2-3-4 0-5 2-6zM28 10c3 0 6 1 7 3s-2 3-4 2-5-3-3-5z" fill="#5fc04a" stroke="#2c7a1d" stroke-width=".6"/>
+    <ellipse cx="24" cy="24" rx="19" ry="7" fill="none" stroke="#fff" stroke-opacity=".35"/>
+    <ellipse cx="24" cy="24" rx="8" ry="19" fill="none" stroke="#fff" stroke-opacity=".35"/>
+    <ellipse cx="18" cy="15" rx="7" ry="4" fill="#fff" opacity=".35"/>
+  </symbol>
+  <symbol id="i-github" viewBox="0 0 48 48">
+    <rect x="3" y="3" width="42" height="42" rx="8" fill="#24292f" stroke="#000"/>
+    <path d="M6 8h36" stroke="#fff" stroke-opacity=".2" stroke-width="2" stroke-linecap="round"/>
+    <path d="M24 10a14 14 0 0 0-4.4 27.3c.7.1 1-.3 1-.7v-2.4c-3.9.8-4.7-1.9-4.7-1.9-.6-1.6-1.6-2-1.6-2-1.3-.9.1-.9.1-.9 1.4.1 2.1 1.4 2.1 1.4 1.3 2.1 3.3 1.5 4.1 1.2.1-.9.5-1.5.9-1.9-3.1-.4-6.4-1.6-6.4-6.9 0-1.5.5-2.8 1.4-3.8-.1-.4-.6-1.8.1-3.7 0 0 1.2-.4 3.8 1.4a13 13 0 0 1 7 0c2.6-1.8 3.8-1.4 3.8-1.4.8 1.9.3 3.3.1 3.7.9 1 1.4 2.2 1.4 3.8 0 5.4-3.3 6.5-6.4 6.9.5.4 1 1.3 1 2.6v3.8c0 .4.3.8 1 .7A14 14 0 0 0 24 10z" fill="#fff"/>
+  </symbol>
+  <symbol id="i-linkedin" viewBox="0 0 48 48">
+    <rect x="3" y="3" width="42" height="42" rx="8" fill="#0a66c2" stroke="#064a8e"/>
+    <path d="M6 8h36" stroke="#fff" stroke-opacity=".3" stroke-width="2" stroke-linecap="round"/>
+    <rect x="12" y="20" width="5" height="16" fill="#fff"/><circle cx="14.5" cy="14.5" r="3" fill="#fff"/>
+    <path d="M21 20h5v2.3c.9-1.5 2.6-2.7 5-2.7 4 0 5 2.6 5 6.2V36h-5v-9c0-1.8-.5-3.2-2.3-3.2-1.9 0-2.7 1.4-2.7 3.3V36h-5z" fill="#fff"/>
+  </symbol>
+  <symbol id="i-bin" viewBox="0 0 48 48"><path d="M9 11.5l3.4 29.8a3 3 0 0 0 3 2.7h17.2a3 3 0 0 0 3-2.7L39 11.5z" fill="url(#gBin)" stroke="#5c7d9c"/>
+    <path d="M14 16l2.6 24.5M19 16.5l1.1 25M24 16.5v25.2M29 16.5l-1.1 25M34 16l-2.6 24.5" stroke="#86a6c4" stroke-opacity=".75"/>
+    <ellipse cx="24" cy="11.5" rx="15.5" ry="4.2" fill="#eaf3fc" stroke="#5c7d9c"/><ellipse cx="24" cy="11.8" rx="12.8" ry="2.8" fill="#9db9d4"/>
+    <g transform="translate(24 28)"><g transform="rotate(0)"><path d="M-4.6 -4.2A6.6 6.6 0 0 1 4.2 -5" fill="none" stroke="#2c9a2a" stroke-width="2.6"/><path d="M3.2 -8.4l4.6 3.4-5.2 2.2z" fill="#2c9a2a"/></g><g transform="rotate(120)"><path d="M-4.6 -4.2A6.6 6.6 0 0 1 4.2 -5" fill="none" stroke="#2c9a2a" stroke-width="2.6"/><path d="M3.2 -8.4l4.6 3.4-5.2 2.2z" fill="#2c9a2a"/></g><g transform="rotate(240)"><path d="M-4.6 -4.2A6.6 6.6 0 0 1 4.2 -5" fill="none" stroke="#2c9a2a" stroke-width="2.6"/><path d="M3.2 -8.4l4.6 3.4-5.2 2.2z" fill="#2c9a2a"/></g></g>
+    <path d="M13.5 15l2.4 21" stroke="#fff" stroke-width="2" stroke-opacity=".7" stroke-linecap="round"/></symbol>
+  <symbol id="i-mic" viewBox="0 0 48 48">
+    <rect x="17" y="5" width="14" height="24" rx="7" fill="url(#gGrey)" stroke="#555d6a"/>
+    <g stroke="#555d6a" stroke-opacity=".5"><path d="M18 12h12M18 16h12M18 20h12"/></g>
+    <path d="M12 22a12 12 0 0 0 24 0" fill="none" stroke="#3a4250" stroke-width="2.5"/>
+    <path d="M24 34v7M17 42h14" stroke="#3a4250" stroke-width="3" stroke-linecap="round"/>
+    <path d="M38 12a12 12 0 0 1 0 14M42 9a17 17 0 0 1 0 20" fill="none" stroke="#2f7de1" stroke-width="2" stroke-linecap="round"/>
+  </symbol>
+  <symbol id="i-chart" viewBox="0 0 48 48">
+    <rect x="4" y="6" width="40" height="34" rx="2" fill="url(#gPaper)" stroke="#7a8496"/>
+    <path d="M9 34h31M9 34V11" stroke="#555"/>
+    <rect x="12" y="24" width="5" height="10" fill="#e8823a"/><rect x="20" y="19" width="5" height="15" fill="#4caf50"/><rect x="28" y="13" width="5" height="21" fill="#2f7de1"/>
+    <path d="M12 21l8-5 8-2 9-5" fill="none" stroke="#c8341a" stroke-width="1.6"/>
+  </symbol>
+  <symbol id="i-eye" viewBox="0 0 48 48">
+    <path d="M3 24c6-10 13-14 21-14s15 4 21 14c-6 10-13 14-21 14S9 34 3 24z" fill="url(#gPaper)" stroke="#4a5568" stroke-width="1.5"/>
+    <circle cx="24" cy="24" r="9" fill="url(#gGlobe)" stroke="#0e3a85"/>
+    <circle cx="24" cy="24" r="4" fill="#0b1020"/><circle cx="21" cy="21" r="2" fill="#fff"/>
+    <path d="M36 37l4 4 6-8" stroke="#2d8a1c" stroke-width="3" fill="none" stroke-linecap="round"/>
+  </symbol>
+  <symbol id="i-map" viewBox="0 0 48 48">
+    <path d="M4 12l12-4 16 4 12-4v28l-12 4-16-4-12 4z" fill="#e9f3d8" stroke="#6f8a4a"/>
+    <path d="M16 8v28M32 12v28" stroke="#6f8a4a" stroke-opacity=".6"/>
+    <path d="M6 28c6-3 10 2 16-1s10-8 20-4" fill="none" stroke="#5ba3e8" stroke-width="2"/>
+    <path d="M30 6a7 7 0 0 1 7 7c0 6-7 13-7 13s-7-7-7-13a7 7 0 0 1 7-7z" fill="url(#gRed)" stroke="#8a2210"/>
+    <circle cx="30" cy="13" r="2.6" fill="#fff"/>
+  </symbol>
+  <symbol id="i-db" viewBox="0 0 48 48">
+    <path d="M9 11v26c0 3 7 6 15 6s15-3 15-6V11" fill="url(#gGrey)" stroke="#4a5568"/>
+    <path d="M9 20c0 3 7 6 15 6s15-3 15-6M9 29c0 3 7 6 15 6s15-3 15-6" fill="none" stroke="#4a5568"/>
+    <ellipse cx="24" cy="11" rx="15" ry="6" fill="#eef1f6" stroke="#4a5568"/>
+    <circle cx="34" cy="25" r="1.5" fill="#4caf50"/><circle cx="34" cy="34" r="1.5" fill="#4caf50"/>
+  </symbol>
+  <symbol id="i-flag" viewBox="0 0 48 48">
+    <path d="M10 4v40" stroke="#555" stroke-width="3" stroke-linecap="round"/>
+    <path d="M11 6c8-3 12 3 20 0s10 0 12 0v20c-3 0-5-3-12 0s-12-3-20 0z" fill="url(#pCheck)" stroke="#222"/>
+  </symbol>
+  <symbol id="i-mask" viewBox="0 0 48 48">
+    <circle cx="24" cy="24" r="19" fill="url(#gSkin)" stroke="#b98060"/>
+    <path d="M7 16c3-9 10-12 17-12s14 3 17 12c-5-4-10-5-17-5S12 12 7 16z" fill="#4a2d1a"/>
+    <rect x="6" y="19" width="36" height="9" rx="1" fill="#111"/>
+    <path d="M17 35c4 3 10 3 14 0" stroke="#a0603a" stroke-width="2" fill="none" stroke-linecap="round"/>
+  </symbol>
+  <symbol id="i-plane" viewBox="0 0 48 48">
+    <circle cx="24" cy="24" r="20" fill="url(#gGlobe)" stroke="#0e3a85"/>
+    <path d="M10 27l26-12-6 22-6-7-5 4v-6z" fill="#fff" stroke="#1d3a8a" stroke-linejoin="round"/>
+    <path d="M19 28l17-13" stroke="#1d3a8a"/>
+  </symbol>
+  <symbol id="i-team" viewBox="0 0 48 48">
+    <circle cx="16" cy="17" r="6" fill="url(#gSkin)" stroke="#b98060"/><path d="M5 40c0-8 5-13 11-13s11 5 11 13z" fill="#e8823a" stroke="#9a4a10"/>
+    <circle cx="32" cy="15" r="6" fill="url(#gSkin)" stroke="#b98060"/><path d="M21 38c0-8 5-13 11-13s11 5 11 13z" fill="#3a6ec2" stroke="#1d3a8a"/>
+  </symbol>
+  <symbol id="i-info" viewBox="0 0 16 16"><circle cx="8" cy="8" r="7" fill="url(#gGlobe)" stroke="#0e3a85"/><path d="M8 7v5" stroke="#fff" stroke-width="2"/><circle cx="8" cy="4.5" r="1.2" fill="#fff"/></symbol>
+  <symbol id="i-help" viewBox="0 0 48 48"><circle cx="24" cy="24" r="20" fill="url(#gGlobe)" stroke="#0e3a85"/><path d="M18 19a6 6 0 1 1 9 5c-2 1-3 2-3 4v2" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round"/><circle cx="24" cy="36" r="2.6" fill="#fff"/></symbol>
+  <symbol id="i-error" viewBox="0 0 48 48"><circle cx="24" cy="24" r="20" fill="url(#gErr)" stroke="#7a1508"/><path d="M16 16l16 16M32 16L16 32" stroke="#fff" stroke-width="4.5" stroke-linecap="round"/></symbol>
+  <symbol id="i-run" viewBox="0 0 48 48"><rect x="4" y="8" width="40" height="32" rx="2" fill="#ece9d8" stroke="#5a6270"/><rect x="4" y="8" width="40" height="7" fill="#2a63d8"/><rect x="9" y="22" width="24" height="7" fill="#fff" stroke="#7f9db9"/><path d="M34 31l6 0-3-4" fill="none"/><path d="M33 22l8 4-8 4z" fill="#2f9a2a"/></symbol>
+  <symbol id="i-search" viewBox="0 0 48 48"><circle cx="19" cy="19" r="12" fill="url(#gGlass)" stroke="#4a5568" stroke-width="3"/><path d="M28 28l12 12" stroke="#7a4518" stroke-width="6" stroke-linecap="round"/><ellipse cx="15" cy="14" rx="5" ry="3" fill="#fff" opacity=".7"/></symbol>
+  <symbol id="i-display" viewBox="0 0 48 48"><rect x="3" y="7" width="42" height="28" rx="2" fill="#d9dde6" stroke="#5a6270"/><rect x="6" y="10" width="36" height="22" fill="#4b9cf0"/><path d="M6 26c8-6 16-6 36-2v8H6z" fill="#4cb02e"/><path d="M19 35h10l2 5H17z" fill="#b9bec9" stroke="#5a6270"/><rect x="13" y="40" width="22" height="3" rx="1" fill="#9aa0aa" stroke="#5a6270"/></symbol>
+  <symbol id="i-back" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10.5" fill="url(#gGreenBall)" stroke="#1d6a10"/><path d="M14 6l-6 6 6 6" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="i-fwd" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10.5" fill="url(#gGreenBall)" stroke="#1d6a10"/><path d="M10 6l6 6-6 6" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="i-up" viewBox="0 0 24 24"><path d="M2 7a1.5 1.5 0 0 1 1.5-1.5H9l2 2h9.5A1.5 1.5 0 0 1 22 9v10a1.5 1.5 0 0 1-1.5 1.5h-17A1.5 1.5 0 0 1 2 19z" fill="url(#gFf)" stroke="#b8861f"/><path d="M12 18v-7M8.5 13.5L12 10l3.5 3.5" fill="none" stroke="#1d6a10" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="i-views" viewBox="0 0 24 24"><rect x="2" y="3" width="20" height="18" rx="1" fill="#fff" stroke="#5a6270"/><rect x="4" y="5" width="7" height="6" fill="#4b9cf0"/><rect x="13" y="5" width="7" height="6" fill="#f0c45a"/><rect x="4" y="13" width="7" height="6" fill="#4cb02e"/><rect x="13" y="13" width="7" height="6" fill="#e0533a"/></symbol>
+  <symbol id="i-go" viewBox="0 0 24 24"><rect x="1.5" y="1.5" width="21" height="21" rx="3" fill="url(#gGreenBall)" stroke="#1d6a10"/><path d="M6 12h10M12 7l5 5-5 5" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="i-desk" viewBox="0 0 24 24"><rect x="2" y="4" width="20" height="14" rx="1" fill="#2a6fd8" stroke="#0e3a85"/><path d="M2 14c6-4 12-4 20-1v5H2z" fill="#4cb02e"/><rect x="6" y="7" width="7" height="5" fill="#ece9d8" stroke="#555" stroke-width=".6"/><path d="M8 20h8" stroke="#fff" stroke-width="2"/></symbol>
+  <symbol id="i-power" viewBox="0 0 48 48"><rect x="4" y="4" width="40" height="40" rx="8" fill="url(#gRed)" stroke="#8a2210"/><path d="M17 16a11 11 0 1 0 14 0" fill="none" stroke="#fff" stroke-width="3.5" stroke-linecap="round"/><path d="M24 10v13" stroke="#fff" stroke-width="3.5" stroke-linecap="round"/></symbol>
+  <symbol id="i-standby" viewBox="0 0 48 48"><rect x="4" y="4" width="40" height="40" rx="8" fill="url(#gGold)" stroke="#9a6a06"/><path d="M29 12a12 12 0 1 0 8 17A10 10 0 0 1 29 12z" fill="#fff"/></symbol>
+  <symbol id="i-restart" viewBox="0 0 48 48"><rect x="4" y="4" width="40" height="40" rx="8" fill="url(#gGreen)" stroke="#1d6a14"/><path d="M33 17a11 11 0 1 0 2 9" fill="none" stroke="#fff" stroke-width="3.5" stroke-linecap="round"/><path d="M27 15h8V7" fill="none" stroke="#fff" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="i-key" viewBox="0 0 48 48"><rect x="4" y="4" width="40" height="40" rx="8" fill="url(#gGold)" stroke="#9a6a06"/><circle cx="18" cy="24" r="7" fill="none" stroke="#fff" stroke-width="3.5"/><path d="M25 24h14M34 24v6M39 24v5" stroke="#fff" stroke-width="3.5" stroke-linecap="round"/></symbol>
+  <symbol id="i-orb" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10.5" fill="url(#gOrb)" stroke="#2a6a1e"/><text x="12" y="16.3" text-anchor="middle" font-family="Trebuchet MS,Tahoma,sans-serif" font-weight="bold" font-style="italic" font-size="12.5" fill="#2f8a1c">C</text></symbol>
+  <symbol id="i-vol" viewBox="0 0 16 16"><path d="M2 6h3l4-3v10L5 10H2z" fill="#fff" stroke="#0a3a7a" stroke-width=".6"/><path d="M11 5.5a4 4 0 0 1 0 5M12.5 3.5a7 7 0 0 1 0 9" fill="none" stroke="#fff" stroke-width="1.2" stroke-linecap="round"/></symbol>
+  <symbol id="i-net" viewBox="0 0 16 16"><rect x="1" y="2" width="9" height="7" rx="1" fill="#cfe6ff" stroke="#0a3a7a" stroke-width=".7"/><rect x="6" y="7" width="9" height="7" rx="1" fill="#e8f3ff" stroke="#0a3a7a" stroke-width=".7"/><path d="M8 14.5h5" stroke="#0a3a7a"/></symbol>
+  <symbol id="i-chev" viewBox="0 0 12 12"><path d="M2.5 6.5L6 3l3.5 3.5M2.5 10L6 6.5 9.5 10" fill="none" stroke="#215dc6" stroke-width="1.6"/></symbol>
+  <symbol id="i-arrow" viewBox="0 0 10 10"><path d="M3 1l4 4-4 4" fill="none" stroke="#fff" stroke-width="2"/></symbol>
+  <symbol id="i-target" viewBox="0 0 48 48"><circle cx="24" cy="24" r="21" fill="#fff" stroke="#333"/><circle cx="24" cy="24" r="16" fill="#fff" stroke="#333"/><circle cx="24" cy="24" r="11.5" fill="#111"/><circle cx="24" cy="24" r="8" fill="none" stroke="#fff" stroke-width=".8"/><circle cx="24" cy="24" r="4.5" fill="none" stroke="#fff" stroke-width=".8"/><circle cx="24" cy="24" r="1.6" fill="#fff"/><circle cx="27" cy="21" r="1.6" fill="#e8b020" stroke="#fff" stroke-width=".6"/><path d="M38 6l-9 9" stroke="#7a4518" stroke-width="2.5"/><path d="M39 4l4 1-3 3z" fill="#c8341a"/></symbol>
+  <symbol id="i-hobby" viewBox="0 0 48 48"><path d="M6 9.5h13.5l3.5 3.5H40a2.5 2.5 0 0 1 2.5 2.5V37H6z" fill="url(#gFb2)" stroke="#a66f12"/>
+    <path d="M9.5 13.5h27v20h-27z" fill="#fff" stroke="#c4c4c4" stroke-width=".8"/><path d="M12.5 17.5h21M12.5 20.5h21M12.5 23.5h15" stroke="#d3d9e4"/>
+    <path d="M10.6 19.5h35.6a1.6 1.6 0 0 1 1.6 1.9l-3.7 19.4a2.6 2.6 0 0 1-2.6 2.2H5.4a1.6 1.6 0 0 1-1.6-1.9l4.2-19.6a2.6 2.6 0 0 1 2.6-2z" fill="url(#gFf2)" stroke="#b07614"/>
+    <path d="M11 21.6h34.4" stroke="#fffbe8" stroke-width="1.5" stroke-linecap="round"/>
+    <path d="M6.5 40.5h35" stroke="#c88a1a" stroke-opacity=".5"/><path d="M26 38.5s-8.5-4.8-8.5-10.4a4.4 4.4 0 0 1 8.5-2.1 4.4 4.4 0 0 1 8.5 2.1c0 5.6-8.5 10.4-8.5 10.4z" fill="url(#gRed)" stroke="#8a2210"/><path d="M20.5 27a2.5 2.5 0 0 1 3-2" stroke="#fff" stroke-opacity=".7" stroke-linecap="round" fill="none"/></symbol>
+  <symbol id="i-media" viewBox="0 0 48 48"><circle cx="24" cy="24" r="20" fill="url(#gGlobe)" stroke="#0e3a85"/><circle cx="24" cy="24" r="14" fill="none" stroke="#fff" stroke-opacity=".35"/><path d="M19 15l14 9-14 9z" fill="#fff"/></symbol>
+  <symbol id="i-msn" viewBox="0 0 48 48"><circle cx="18" cy="14" r="8" fill="url(#gGreenBall)" stroke="#1d6a10"/><path d="M5 40c0-10 6-16 13-16s13 6 13 16z" fill="url(#gGreen)" stroke="#1d6a10"/><circle cx="32" cy="17" r="7" fill="url(#gGlobe)" stroke="#0e3a85"/><path d="M21 42c0-9 5-14 11-14s11 5 11 14z" fill="url(#gBlue)" stroke="#0e3a85"/></symbol>
+  <symbol id="i-cv" viewBox="0 0 48 48"><path d="M10 4h20l9 9v31H10z" fill="url(#gPaper)" stroke="#6f7a8e"/><path d="M30 4v9h9" fill="#dfe3ea" stroke="#6f7a8e"/><rect x="6" y="10" width="22" height="11" rx="1.5" fill="#d9302a" stroke="#8a1a10"/><text x="17" y="19" text-anchor="middle" font-family="Arial" font-weight="bold" font-size="9" fill="#fff">CV</text><g stroke="#9aa3b4" stroke-width="1.5"><path d="M15 26h19M15 30h19M15 34h19M15 38h12"/></g></symbol>
+  <symbol id="i-crt" viewBox="0 0 16 16"><rect x="1.5" y="2.5" width="13" height="9" rx="1.5" fill="#cfe6ff" stroke="#0a3a7a"/><path d="M3 5h10M3 7h10M3 9h10" stroke="#5a8ad0" stroke-width=".6"/><path d="M6 13.5h4" stroke="#fff" stroke-width="1.4"/></symbol>
+  <symbol id="g-min" viewBox="0 0 12 12"><rect x="2" y="8" width="6" height="2.4" fill="#fff"/></symbol>
+  <symbol id="g-max" viewBox="0 0 12 12"><rect x="1.5" y="1.5" width="9" height="9" fill="none" stroke="#fff" stroke-width="1.4"/><rect x="1.5" y="1.5" width="9" height="2.4" fill="#fff"/></symbol>
+  <symbol id="g-close" viewBox="0 0 12 12"><path d="M2.5 2.5l7 7M9.5 2.5l-7 7" stroke="#fff" stroke-width="2"/></symbol>
 
-        <section>
-            <h2><i class="fas fa-code"></i> Technical Stack</h2>
-            <div class="skills-grid">
-                <div class="skill-card">
-                    <h3>Languages</h3>
-                    <div class="tech-tags">
-                        <span class="tag">Python</span>
-                        <span class="tag">Java</span>
-                        <span class="tag">JavaScript</span>
-                        <span class="tag">SQL</span>
-                        <span class="tag">R</span>
-                        <span class="tag">C++</span>
-                    </div>
-                </div>
-                <div class="skill-card">
-                    <h3>AI & Data</h3>
-                    <div class="tech-tags">
-                        <span class="tag">PyTorch</span>
-                        <span class="tag">TensorFlow</span>
-                        <span class="tag">Pandas</span>
-                        <span class="tag">Scikit-learn</span>
-                        <span class="tag">PCA/LDA</span>
-                        <span class="tag">Neo4j</span>
-                    </div>
-                </div>
-                <div class="skill-card">
-                    <h3>Data &amp; Observability</h3>
-                    <div class="tech-tags">
-                        <span class="tag">Apache Flink</span>
-                        <span class="tag">Apache Kafka</span>
-                        <span class="tag">Elasticsearch</span>
-                        <span class="tag">Prometheus</span>
-                        <span class="tag">Grafana</span>
-                    </div>
-                </div>
-                <div class="skill-card">
-                    <h3>AI-assisted Development</h3>
-                    <div class="tech-tags">
-                        <span class="tag">Cursor</span>
-                        <span class="tag">Claude</span>
-                        <span class="tag">Copilot</span>
-                    </div>
-                </div>
-                <div class="skill-card">
-                    <h3>Infrastructure & Web</h3>
-                    <div class="tech-tags">
-                        <span class="tag">Docker</span>
-                        <span class="tag">Azure</span>
-                        <span class="tag">Git</span>
-                        <span class="tag">HTML5/CSS3</span>
-                        <span class="tag">MapReduce</span>
-                    </div>
-                </div>
-            </div>
-        </section>
+</defs>
+</svg>
 
-        <section>
-            <h2><i class="fas fa-laptop-code"></i> Engineered Projects</h2>
-            <div class="project-slider-container">
-                <div class="project-slider">
-                    <div class="project-card">
-                        <a class="project-title" href="https://github.com/jferreiros/vortex" target="_blank" rel="noopener">Vortex - HackSpain Prosper track winner <i class="fab fa-github"></i></a>
-                        <p class="project-desc">
-                            Co-built a clinic voice-agent project for appointment booking and rescheduling,
-                            with live calls and a monitoring dashboard. Winner of the Prosper track at HackSpain 2026.
-                        </p>
-                        <div class="tech-tags">
-                            <span class="tag">Voice Agents</span>
-                            <span class="tag">Monitoring</span>
-                            <span class="tag">Prosper Track Winner</span>
-                        </div>
-                        <a class="demo-link" href="https://youtu.be/1qrWvk4LVIQ" target="_blank" rel="noopener"><i class="fab fa-youtube"></i> Watch the demo</a>
-                    </div>
+<div id="desktop">
+  <div id="wallLayer" aria-hidden="true"></div>
+  <nav id="icons"></nav>
+  <button class="dicon" id="bin"></button>
+</div>
 
-                    <div class="project-card">
-                        <a class="project-title" href="https://github.com/centenohugo/Project-Barcelona" target="_blank" rel="noopener">Language Progress Tracker - Hackathon Winner <i class="fab fa-github"></i></a>
-                        <p class="project-desc">
-                            First prize at the Project Europe Hackathon 2026 (Preply challenge), Barcelona.
-                            Web app that tracks students' language improvement from their lessons; built in a team of 3.
-                        </p>
-                        <div class="tech-tags">
-                            <span class="tag">Web App</span>
-                            <span class="tag">Hackathon 1st Prize</span>
-                        </div>
-                        <a class="demo-link" href="https://youtu.be/6ZqDSOONAcM" target="_blank" rel="noopener"><i class="fab fa-youtube"></i> Watch the demo</a>
-                    </div>
+<div id="menu" role="menu">
+  <div class="mh" id="mHead"></div>
+  <div class="msep"></div>
+  <div class="mb"><div class="ml" id="mLeft"></div><div class="mr" id="mRight"></div></div>
+  <div class="mf">
+    <button id="bLogoff"><svg class="ico"><use href="#i-key"/></svg><span data-i="logoff"></span></button>
+    <button id="bOff"><svg class="ico"><use href="#i-power"/></svg><span data-i="turnoff"></span></button>
+  </div>
+</div>
+<div id="allprog"></div>
 
-                    <div class="project-card">
-                        <span class="project-title">Sign Language Classifier</span>
-                        <p class="project-desc">
-                            Developed a computer vision model to recognize and classify hand gestures into sign language symbols from images. Implemented dimensionality reduction using PCA and LDA techniques to optimize feature extraction and model performance.
-                        </p>
-                        <div class="tech-tags">
-                            <span class="tag">Python</span>
-                            <span class="tag">PCA & LDA</span>
-                            <span class="tag">Scikit-learn</span>
-                            <span class="tag">Computer Vision</span>
-                        </div>
-                    </div>
+<div id="balloon" role="status">
+  <button class="x" aria-label="x">✕</button>
+  <b><svg class="ico"><use href="#i-info"/></svg><span data-i="welcomeOS"></span></b>
+  <span data-i="welcomeTip"></span>
+</div>
 
-                    <div class="project-card">
-                        <span class="project-title">Plan your adventure</span>
-                        <p class="project-desc">
-                            Co-developed a responsive web application designed for planning social events and adventures. Implemented interactive user interfaces and frontend logic for user coordination and scheduling.
-                        </p>
-                        <div class="tech-tags">
-                            <span class="tag">JavaScript</span>
-                            <span class="tag">HTML5</span>
-                            <span class="tag">CSS3</span>
-                            <span class="tag">Web Dev</span>
-                        </div>
-                    </div>
+<div id="taskbar">
+  <button id="start" aria-haspopup="true"><svg class="ico"><use href="#i-orb"/></svg><span data-i="start"></span></button>
+  <div class="ql">
+    <button id="qlDesk"><svg class="ico"><use href="#i-desk"/></svg></button>
+    <a id="qlGh" target="_blank" rel="noopener"><svg class="ico"><use href="#i-github"/></svg></a>
+    <a id="qlLi" target="_blank" rel="noopener"><svg class="ico"><use href="#i-linkedin"/></svg></a>
+  </div>
+  <div id="tasks"></div>
+  <div id="tray">
+    <button id="langBtn"></button>
+    <button id="trayMsn"><svg class="ico"><use href="#i-msn"/></svg></button>
+    <button id="trayCrt"><svg class="ico"><use href="#i-crt"/></svg></button>
+    <button id="trayInfo"><svg class="ico"><use href="#i-info"/></svg></button>
+    <svg class="ico" aria-hidden="true"><use href="#i-net"/></svg>
+    <svg class="ico" aria-hidden="true"><use href="#i-vol"/></svg>
+    <span id="clock"></span>
+  </div>
+</div>
 
-                    <div class="project-card">
-                        <span class="project-title">Distributed Column Database</span>
-                        <p class="project-desc">
-                            Designed a storage engine optimized for read-heavy analytical workloads. 
-                            Implemented MapReduce algorithms improving query performance by 50% vs row-based baselines.
-                        </p>
-                        <div class="tech-tags">
-                            <span class="tag">Python</span>
-                            <span class="tag">MapReduce</span>
-                            <span class="tag">Distributed Systems</span>
-                        </div>
-                    </div>
-
-                    <div class="project-card">
-                        <a class="project-title" href="https://github.com/criscaballero/race-strategy-sim" target="_blank" rel="noopener">Race Strategy Simulation (RL) <i class="fab fa-github"></i></a>
-                        <p class="project-desc">
-                            Developed Reinforcement Learning agents to optimize decision-making under uncertainty, simulating real-time bidding environments and resource trade-offs.
-                        </p>
-                        <div class="tech-tags">
-                            <span class="tag">Python</span>
-                            <span class="tag">Reinforcement Learning</span>
-                        </div>
-                    </div>
-
-                    <div class="project-card">
-                        <span class="project-title">Few-Shot Face Anonymizer</span>
-                        <p class="project-desc">
-                            Built a one-shot recognition and anonymization model using Transfer Learning to handle limited data scenarios effectively.
-                        </p>
-                        <div class="tech-tags">
-                            <span class="tag">PyTorch</span>
-                            <span class="tag">Computer Vision</span>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </section>
-
-        <section>
-            <h2><i class="fas fa-briefcase"></i> Professional Experience</h2>
-            <div class="timeline-item">
-                <div class="job-header">
-                    <div>
-                        <div class="job-title">Next Hop - currently building</div>
-                    </div>
-                </div>
-                <p>Building a travel platform with Marta Sierra that turns fresh, verified data into personalized, hour-by-hour itineraries. Website in development.</p>
-            </div>
-
-
-            <div class="timeline-item">
-                <div class="job-header">
-                    <div>
-                        <div class="job-title">Software Engineering Intern - High Performance Computing</div>
-                        <div class="job-company">The Trade Desk</div>
-                    </div>
-                    <div class="job-date">Jun 2026 - Sep 2026 |  Madrid</div>
-                </div>
-                <ul class="tech-list">
-                    <li>Designed and shipped an <strong>observability layer</strong> for the Targeting Data Search ingestion pipelines (<strong>Apache Flink, Kafka, Elasticsearch</strong>), bringing end-to-end health visibility to a system that previously had almost none.</li>
-                    <li>Built real-time synthetic monitoring across 3 repositories: 10 signals with 4 independent verification strategies.</li>
-                    <li>Developed a custom <strong>Elasticsearch-to-Prometheus exporter</strong> delivering telemetry-style metrics (drift, staleness, coverage) for live data systems.</li>
-                    <li>Scaled a record-level trace index to a fleet of 24 Flink jobs, cutting root-cause lookups from hours to seconds and surfacing real production bugs.</li>
-                </ul>
-            </div>
-
-            <div class="timeline-item">
-                <div class="job-header">
-                    <div>
-                        <div class="job-title">Summer Intern - AI & Data Center of Excellence</div>
-                        <div class="job-company">EY (Ernst & Young)</div>
-                    </div>
-                    <div class="job-date">Summer 2025 |  Madrid</div>
-                </div>
-                <ul class="tech-list">
-                    <li>Engineered Python-based text summarization pipelines, reducing document processing time by <strong>50%</strong>.</li>
-                    <li>Deployed Machine Learning models using <strong>Docker</strong> and <strong>Azure</strong>, ensuring scalable environments.</li>
-                    <li>Integrated <strong>Neo4j</strong> graph databases to enhance knowledge extraction for complex datasets.</li>
-                    <li>Collaborated in an agile team to accelerate Generative AI solution delivery.</li>
-                </ul>
-            </div>
-
-            <div class="timeline-item">
-                <div class="job-header">
-                    <div>
-                        <div class="job-title">Content Leader - Business Analytics</div>
-                        <div class="job-company">UC3M Business Analytics</div>
-                    </div>
-                    <div class="job-date">2023 - Present</div>
-                </div>
-                <ul class="tech-list">
-                    <li>Lead a team of 10 students to produce technical educational content on Analytics and BI.</li>
-                    <li>Managed workflows and ensured strict project deadlines were met.</li>
-                </ul>
-            </div>
-        </section>
-
-        <section>
-            <h2><i class="fas fa-trophy"></i> Achievements</h2>
-            <ul class="tech-list">
-                <li><strong>Winner, HackSpain 2026</strong> - Prosper track, with Vortex.</li>
-                <li><strong>Winner, Project Europe Hackathon 2026</strong> - first prize in the Preply challenge, Barcelona.</li>
-                <li><strong>University Excellence Scholarship</strong> (2021/22, 2022/23, 2023/24, 2024/25).</li>
-                <li><strong>High-performance athlete in Olympic Shooting</strong> - focus, precision and calm decision-making under pressure.</li>
-            </ul>
-        </section>
-
-        <section>
-            <h2><i class="fas fa-graduation-cap"></i> Education</h2>
-            
-            <div class="timeline-item">
-                <div class="job-header">
-                    <div>
-                        <div class="job-title">Double degree in Data Science &amp; Telecommunication Engineering</div>
-                        <div class="job-company">Universidad Carlos III de Madrid (UC3M)</div>
-                    </div>
-                    <div class="job-date">2022 - Jun 2027 | GPA: 8.56/10 | Top 5 students in class</div>
-                </div>
-                <p><em>Minor in Business Management</em></p>
-                <p>Relevant Coursework: Algorithms &amp; Data Structures, Operating Systems, Machine Learning, Deep Learning, Distributed Systems, Cloud Computing.</p>
-            </div>
-
-            <div class="timeline-item">
-                <div class="job-header">
-                    <div>
-                        <div class="job-title">Exchange Student - Electrical & Electronic Engineering</div>
-                        <div class="job-company">Nanyang Technological University (NTU), Singapore</div>
-                    </div>
-                    <div class="job-date">2024 - 2025</div>
-                </div>
-                <p>Focus Areas: Distributed Systems, Cloud Computing, and Scalable Data Management.</p>
-            </div>
-        </section>
-        
-        <footer style="text-align: center; margin-top: 4rem; padding-bottom: 2rem; color: #94a3b8; font-size: 0.9rem;">
-            <p>© 2026 Cristina Caballero Rivas. Built with code & precision. <a href="https://github.com/criscaballero/criscaballero.github.io" target="_blank" rel="noopener">Source on GitHub</a></p>
-        </footer>
-
+<div id="shutdown" class="overlay" role="dialog">
+  <div class="sd">
+    <div class="h"><span data-i="sdTitle"></span></div>
+    <div class="b">
+      <button class="opt" data-sd="standby"><svg class="ico"><use href="#i-standby"/></svg><span data-i="standby"></span></button>
+      <button class="opt" data-sd="off"><svg class="ico"><use href="#i-power"/></svg><span data-i="off"></span></button>
+      <button class="opt" data-sd="restart"><svg class="ico"><use href="#i-restart"/></svg><span data-i="restart"></span></button>
     </div>
+    <div class="f"><button class="xbtn" data-sd="cancel" data-i="cancel"></button></div>
+  </div>
+</div>
+<div id="black" class="overlay"><div id="blackMsg"></div><small data-i="clickOn"></small></div>
+<div id="boot" class="overlay" aria-label="Cargando">
+  <div class="bl"><svg class="orb"><use href="#i-orb"/></svg><div class="word">Cristina<sup>OS</sup></div><div class="sub" id="bootSub"></div><div class="bar"><span></span></div></div>
+  <div class="foot"><span data-i="bootTip"></span><b>Portfolio</b></div>
+</div>
+<div id="msn" role="status">
+  <div class="h"><svg class="ico"><use href="#i-msn"/></svg><span data-i="msnTitle"></span><button id="msnX" aria-label="x">✕</button></div>
+  <div class="b"><div class="av" id="msnAv"></div><div><b data-i="msnSays"></b><br><span data-i="msnText"></span></div></div>
+  <div class="f"><a id="msnBlock" data-i="msnBlock"></a></div>
+</div>
+<div id="welcome" class="overlay">
+  <div class="band t"><span></span><div class="lng"><button data-lang="es">Español</button><button data-lang="en">English</button></div></div>
+  <div class="mid">
+    <div class="left"><big data-i="welcomeBig"></big><span data-i="welcomeSub"></span></div>
+    <div class="sep"></div>
+    <div><button class="user" id="login"><span id="loginAv"></span><span>Cristina Caballero<small id="loginSub"></small></span></button></div>
+  </div>
+  <div class="band b"><span data-i="welcomeFoot" style="font-size:12px;opacity:.85"></span></div>
+</div>
+<div id="simple"></div>
+
+<script>
+/* ===================================================================
+   TEXTOS DE LA INTERFAZ (español / inglés)
+   =================================================================== */
+const S = {
+ es:{ start:'inicio', logoff:'Cerrar sesión', turnoff:'Apagar equipo', sdTitle:'Apagar el equipo', standby:'Suspender', off:'Apagar', restart:'Reiniciar', cancel:'Cancelar',
+  clickOn:'Haz clic en cualquier sitio para volver a encenderlo', offMsg:'Ya puede apagar el equipo de forma segura.', standbyMsg:'Equipo en suspensión.',
+  welcomeBig:'bienvenido', welcomeSub:'Para empezar, haz clic en Cristina para iniciar sesión', welcomeFoot:'Portfolio de Cristina Caballero Rivas · también en English', loading:'Cargando su configuración personal…', loginSub:'Haz clic para entrar',
+  balloonT:'Dos hackatones ganados en 2026', balloonB:'HackSpain (Prosper track) y Project Europe en Barcelona. Haz clic para ver los proyectos premiados.',
+  about:'Sobre mí', projects:'Mis proyectos', exp:'Experiencia', cpl:'Panel de control', stackName:'Stack técnico', awards:'Logros y formación', mail:'Correo', readme:'léeme.txt', readmeTitle:'léeme.txt - Bloc de notas',
+  bin:'Papelera de reciclaje', simple:'Versión simple', run:'Ejecutar…', help:'Ayuda y soporte técnico', search:'Buscar', allProg:'Todos los programas', displayProps:'Propiedades de Pantalla',
+  aboutSub:'Resumen de mi perfil', projSub:'7 proyectos, 2 premiados', expSub:'The Trade Desk, EY…', cplSub:'Lenguajes y herramientas', awardsSub:'UC3M, NTU y premios', mailSub:'Escríbeme',
+  docs:'C:\\Documents and Settings\\Cristina', mFile:'Archivo', mEdit:'Edición', mView:'Ver', mGo:'Ir', mHelp:'Ayuda', mFormat:'Formato', mTools:'Herramientas',
+  close:'Cerrar', language:'Idioma', aboutOS:'Acerca de Cristina OS', back:'Atrás', fwd:'Adelante', up:'Arriba', views:'Vistas', icons:'Iconos', details:'Detalles',
+  address:'Dirección', go:'Ir', objects:n=>`${n} objeto${n===1?'':'s'}`, selectAll:'Seleccionar todo', copy:'Copiar', wrap:'Ajuste de línea', refresh:'Actualizar', props:'Propiedades', open:'Abrir',
+  filterBy:'Filtrar proyectos', fAll:'Todos los proyectos', fAwarded:'Premiados', fAI:'IA y Machine Learning', fSys:'Sistemas y datos', fWeb:'Web',
+  otherPlaces:'Otros sitios', detailsPane:'Detalles', folder:'Carpeta de archivos', hoverHint:'Pasa el ratón por un proyecto para ver un resumen.', clickHint:'Haz clic en un proyecto para abrirlo. Clic derecho para más opciones.',
+  colName:'Nombre', colType:'Tipo', colAward:'Premio', projTasks:'Tareas del proyecto', watchDemo:'Ver demo', viewCode:'Ver el código', backToFolder:'Volver a Mis proyectos', otherProj:'Otros proyectos',
+  team:'Equipo', code:'Código', demo:'Demo', notPublished:'No publicado', ytVideo:'Vídeo en YouTube', awardedProject:'Proyecto premiado', propsOf:n=>`Propiedades de ${n}`, general:'General', techTab:'Tecnologías', techAreas:'Tecnologías y áreas', ok:'Aceptar', apply:'Aplicar',
+  journey:'Trayectoria', seeAlso:'Vea también', linkedinProfile:'Perfil de LinkedIn', items:n=>`${n} elementos`,
+  pickCat:'Elija una categoría', classic:'Cambiar a Vista clásica', byCat:'Cambiar a Vista por categorías', cplPanel:'Panel de control', inProd:'En producción', inProdTxt:'En The Trade Desk trabajé con <b>Flink</b>, <b>Kafka</b>, <b>Elasticsearch</b> y <b>Prometheus</b> sobre pipelines reales.', techs:n=>`${n} tecnologías`, toolsOf:c=>c,
+  achievements:'Logros', education:'Formación', awardsStatus:'4 logros · 2 estudios',
+  newMsg:'Mensaje nuevo', send:'Enviar', copyEmail:'Copiar email', to:'Para:', subject:'Asunto:', subjectPh:'Oportunidad en…', bodyPh:'Hola Cristina,', opening:'Abriendo tu programa de correo…', copied:'Email copiado al portapapeles', copyFail:'Selecciona y copia la dirección', ready:'Listo',
+  binEmpty:'La papelera está vacía.\nAquí no hay proyectos abandonados.', binTasks:'Tareas de la papelera', emptyBin:'Vaciar la Papelera de reciclaje', restoreAll:'Restaurar todos los elementos',
+  runTitle:'Ejecutar', runText:'Escribe el nombre de un programa, carpeta o sitio y Cristina OS lo abrirá.', runOpen:'Abrir:', runTry:'Prueba: proyectos, experiencia, stack, logros, contacto, léeme, github, linkedin, english.',
+  notFound:c=>`No se encuentra «${c}». Asegúrate de que el nombre está bien escrito e inténtalo de nuevo.`,
+  aboutText:'Cristina OS\nVersión 2026 (compilación UC3M)\n\nHecho a mano con HTML, CSS y JavaScript, sin frameworks ni imágenes: todo está dibujado en SVG.', sourceCode:'Código fuente',
+  wallpaper:'Fondo de pantalla', wpBliss:'Colina', wpBlue:'Azul', wpSunset:'Atardecer', desktopTab:'Escritorio',
+  tipWelcome:'Abre los iconos del escritorio con un clic. Arrastra las ventanas por la barra azul y ciérralas con Esc. Cambia de idioma en la barra de tareas (ES/EN).',
+  viewProjects:'Ver proyectos', contact:'Contactar', showDesktop:'Mostrar escritorio', simpleBar:'Versión simple', backToDesktop:'Volver al escritorio', langTip:'Idioma: Español', arrange:'Organizar iconos',
+  hl1:'The Trade Desk', hl1s:'Observabilidad para Flink, Kafka y Elasticsearch en producción', hl2:'2 hackatones ganados', hl2s:'HackSpain y Project Europe, ambos en 2026', hl3:'8,56/10 · top 5', hl3s:'Doble grado en UC3M e intercambio en NTU Singapur',
+  sExp:'Experiencia', sProj:'Proyectos', sStack:'Stack técnico', sAwards:'Logros', sEdu:'Formación', statusAbout:'Madrid · UC3M · graduación en 2027'
+ },
+ en:{ start:'start', logoff:'Log Off', turnoff:'Turn Off Computer', sdTitle:'Turn off computer', standby:'Stand By', off:'Turn Off', restart:'Restart', cancel:'Cancel',
+  clickOn:'Click anywhere to turn it back on', offMsg:'It is now safe to turn off your computer.', standbyMsg:'Computer is on stand by.',
+  welcomeBig:'welcome', welcomeSub:'To begin, click on Cristina to log in', welcomeFoot:'Cristina Caballero Rivas’ portfolio · también en español', loading:'Loading your personal settings…', loginSub:'Click to log in',
+  balloonT:'Two hackathons won in 2026', balloonB:'HackSpain (Prosper track) and Project Europe in Barcelona. Click to see the award-winning projects.',
+  about:'About me', projects:'My Projects', exp:'Experience', cpl:'Control Panel', stackName:'Tech stack', awards:'Awards & Education', mail:'Mail', readme:'readme.txt', readmeTitle:'readme.txt - Notepad',
+  bin:'Recycle Bin', simple:'Simple version', run:'Run…', help:'Help and Support', search:'Search', allProg:'All Programs', displayProps:'Display Properties',
+  aboutSub:'Profile summary', projSub:'7 projects, 2 award-winning', expSub:'The Trade Desk, EY…', cplSub:'Languages and tools', awardsSub:'UC3M, NTU and awards', mailSub:'Get in touch',
+  docs:'C:\\Documents and Settings\\Cristina', mFile:'File', mEdit:'Edit', mView:'View', mGo:'Go', mHelp:'Help', mFormat:'Format', mTools:'Tools',
+  close:'Close', language:'Language', aboutOS:'About Cristina OS', back:'Back', fwd:'Forward', up:'Up', views:'Views', icons:'Icons', details:'Details',
+  address:'Address', go:'Go', objects:n=>`${n} object${n===1?'':'s'}`, selectAll:'Select All', copy:'Copy', wrap:'Word Wrap', refresh:'Refresh', props:'Properties', open:'Open',
+  filterBy:'Filter projects', fAll:'All projects', fAwarded:'Award-winning', fAI:'AI & Machine Learning', fSys:'Systems & data', fWeb:'Web',
+  otherPlaces:'Other Places', detailsPane:'Details', folder:'File Folder', hoverHint:'Hover over a project to see a summary.', clickHint:'Click a project to open it. Right-click for more options.',
+  colName:'Name', colType:'Type', colAward:'Award', projTasks:'Project Tasks', watchDemo:'Watch the demo', viewCode:'View the code', backToFolder:'Back to My Projects', otherProj:'Other projects',
+  team:'Team', code:'Code', demo:'Demo', notPublished:'Not published', ytVideo:'YouTube video', awardedProject:'Award-winning project', propsOf:n=>`${n} Properties`, general:'General', techTab:'Technologies', techAreas:'Technologies and areas', ok:'OK', apply:'Apply',
+  journey:'Career', seeAlso:'See Also', linkedinProfile:'LinkedIn profile', items:n=>`${n} items`,
+  pickCat:'Pick a category', classic:'Switch to Classic View', byCat:'Switch to Category View', cplPanel:'Control Panel', inProd:'In production', inProdTxt:'At The Trade Desk I worked with <b>Flink</b>, <b>Kafka</b>, <b>Elasticsearch</b> and <b>Prometheus</b> on real pipelines.', techs:n=>`${n} technologies`, toolsOf:c=>c,
+  achievements:'Achievements', education:'Education', awardsStatus:'4 achievements · 2 degrees',
+  newMsg:'New Message', send:'Send', copyEmail:'Copy email', to:'To:', subject:'Subject:', subjectPh:'Opportunity at…', bodyPh:'Hi Cristina,', opening:'Opening your mail program…', copied:'Email copied to clipboard', copyFail:'Select and copy the address', ready:'Ready',
+  binEmpty:'The Recycle Bin is empty.\nNo abandoned projects in here.', binTasks:'Recycle Bin Tasks', emptyBin:'Empty the Recycle Bin', restoreAll:'Restore all items',
+  runTitle:'Run', runText:'Type the name of a program, folder or site, and Cristina OS will open it for you.', runOpen:'Open:', runTry:'Try: projects, experience, stack, awards, contact, readme, github, linkedin, español.',
+  notFound:c=>`Cannot find '${c}'. Make sure you typed the name correctly, and then try again.`,
+  aboutText:'Cristina OS\nVersion 2026 (UC3M build)\n\nHand-made with HTML, CSS and JavaScript, no frameworks and no images: everything is drawn in SVG.', sourceCode:'Source code',
+  wallpaper:'Background', wpBliss:'Hill', wpBlue:'Blue', wpSunset:'Sunset', desktopTab:'Desktop',
+  tipWelcome:'Open desktop icons with one click. Drag windows by the blue bar and close them with Esc. Switch language in the taskbar (ES/EN).',
+  viewProjects:'View projects', contact:'Contact', showDesktop:'Show Desktop', simpleBar:'Simple version', backToDesktop:'Back to desktop', langTip:'Language: English', arrange:'Arrange Icons By',
+  hl1:'The Trade Desk', hl1s:'Observability for Flink, Kafka and Elasticsearch in production', hl2:'2 hackathons won', hl2s:'HackSpain and Project Europe, both in 2026', hl3:'8.56/10 · top 5', hl3s:'Double degree at UC3M + exchange at NTU Singapore',
+  sExp:'Experience', sProj:'Projects', sStack:'Tech stack', sAwards:'Achievements', sEdu:'Education', statusAbout:'Madrid · UC3M · graduating 2027'
+ }
+};
+
+Object.assign(S.es, { contactMe:'Contacto', bootTip:'Para una mejor experiencia, pulsa F11 (pantalla completa)', cv:'Mi CV', cvSub:'Experiencia, formación y stack', print:'Imprimir / Guardar PDF', msnTitle:'Messenger', msnSays:'CristinaBot dice:', msnText:'¡Hola! Soy CristinaBot. Si quieres hablar con Cristina de una oportunidad o un proyecto, haz clic aquí y escríbele.', msnBlock:'Bloquear a CristinaBot', crt:'Efecto de pantalla antigua (CRT)', links:'Enlaces', skills:'Habilidades', tools:'Herramientas', welcomeOS:'Bienvenido a CristinaOS', welcomeTip:'Haz clic en un icono para empezar, o abre un programa desde el menú inicio. Consejo: usa el clic derecho para ver más opciones.', hobbies:'Mis aficiones', hobbiesSub:'Tiro olímpico, hackatones…', thumbnails:'Miniaturas', player:'Reproductor multimedia', openYT:'Abrir en YouTube', nowPlaying:'Reproduciendo', watchVideo:'Ver vídeo de la demo',
+  game:'Tiro.exe', gameWin:'Tiro olímpico - Tiro.exe', gameTitle:'Tiro olímpico', gameIntro:'Serie de 10 disparos. El punto de mira se mueve un poco, como el pulso de verdad: espera al momento justo y haz clic. Puntuación decimal, como en competición (máximo 10,9).',
+  play:'Empezar', again:'Otra serie', shotsLbl:'Disparos', scoreLbl:'Total', bestLbl:'Récord', result:'Resultado de la serie', newBest:'¡Nuevo récord!', mGame:'Juego', newGame:'Nueva serie', playGame:'Jugar a Tiro.exe',
+  hobbyTasks:'Tareas', sHobbies:'Aficiones', generated:'Sin vídeo: vista previa generada' });
+Object.assign(S.en, { contactMe:'Contact Me', bootTip:'For the best experience, press F11 (full screen)', cv:'My Resume', cvSub:'Experience, education and stack', print:'Print / Save as PDF', msnTitle:'Messenger', msnSays:'CristinaBot says:', msnText:'Hi! I am CristinaBot. If you want to talk to Cristina about an opportunity or a project, click here and write to her.', msnBlock:'Block CristinaBot', crt:'Old screen effect (CRT)', links:'Links', skills:'Skills', tools:'Tools', welcomeOS:'Welcome to CristinaOS', welcomeTip:'Click an icon to get started, or open a program from the Start menu. Tip: right-click for more options.', hobbies:'My Hobbies', hobbiesSub:'Olympic shooting, hackathons…', thumbnails:'Thumbnails', player:'Media Player', openYT:'Open on YouTube', nowPlaying:'Now playing', watchVideo:'Watch the demo video',
+  game:'Shoot.exe', gameWin:'Olympic Shooting - Shoot.exe', gameTitle:'Olympic Shooting', gameIntro:'A series of 10 shots. The sight sways a little, like a real pulse: wait for the right moment and click. Decimal scoring, like in competition (max 10.9).',
+  play:'Start', again:'New series', shotsLbl:'Shots', scoreLbl:'Total', bestLbl:'Best', result:'Series result', newBest:'New personal best!', mGame:'Game', newGame:'New series', playGame:'Play Shoot.exe',
+  hobbyTasks:'Tasks', sHobbies:'Hobbies', generated:'No video: generated preview' });
+
+/* ===================================================================
+   CONTENIDO (español / inglés)
+   =================================================================== */
+const ME = {
+  name:'Cristina Caballero Rivas', role:'Telecommunication Engineering & Data Science',
+  email:'cristina.caballero.rivas@gmail.com', linkedin:'https://linkedin.com/in/cristina-caballero-rivas', github:'https://github.com/criscaballero',
+  source:'https://github.com/criscaballero/criscaballero.github.io',
+  bio:{ es:'Estudiante de doble grado en Ingeniería de Telecomunicación y Ciencia de Datos en UC3M (graduación 2027). Recientemente Software Engineering Intern en el equipo de High Performance Computing de The Trade Desk, construyendo observabilidad para sistemas de datos a gran escala.',
+        en:'Dual-degree student in Telecommunication Engineering & Data Science at UC3M (graduating 2027). Recently Software Engineering Intern on the High Performance Computing team at The Trade Desk, building observability for large-scale data systems.' }
+};
+const PROJECTS = [
+  { id:'vortex', name:'Vortex', icon:'i-mic', cats:['awarded','ai'], type:{es:'Agente de voz',en:'Voice agent'},
+    award:{es:'Ganador del Prosper track · HackSpain 2026',en:'Prosper track winner · HackSpain 2026'}, short:{es:'HackSpain 2026',en:'HackSpain 2026'},
+    desc:{es:'Agente de voz para clínicas que reserva y reprograma citas, con llamadas en vivo y un dashboard de monitorización.',en:'Co-built a clinic voice-agent project for appointment booking and rescheduling, with live calls and a monitoring dashboard.'},
+    yt:'1qrWvk4LVIQ', bg:'linear-gradient(135deg,#1c3f8f,#3f8be0)', tech:['Voice Agents','Monitoring'], code:'https://github.com/jferreiros/vortex', demo:'https://youtu.be/1qrWvk4LVIQ', team:{es:'Proyecto en equipo',en:'Team project'} },
+  { id:'tracker', name:'Language Progress Tracker', icon:'i-chart', cats:['awarded','web'], type:{es:'Aplicación web',en:'Web app'},
+    award:{es:'Primer premio · Project Europe Hackathon 2026 (reto de Preply), Barcelona',en:'First prize · Project Europe Hackathon 2026 (Preply challenge), Barcelona'}, short:{es:'1er premio Project Europe',en:'1st prize Project Europe'},
+    desc:{es:'Web app que sigue la mejora de idiomas de los estudiantes a partir de sus clases.',en:"Web app that tracks students' language improvement from their lessons."},
+    yt:'6ZqDSOONAcM', bg:'linear-gradient(135deg,#d0512a,#f2a33a)', tech:['Web App','Hackathon'], code:'https://github.com/centenohugo/Project-Barcelona', demo:'https://youtu.be/6ZqDSOONAcM', team:{es:'Equipo de 3',en:'Team of 3'} },
+  { id:'sign', name:'Sign Language Classifier', icon:'i-eye', cats:['ai'], type:{es:'Visión por computador',en:'Computer vision'},
+    desc:{es:'Modelo de visión por computador que reconoce gestos de la mano y los clasifica como símbolos de lengua de signos. Reducción de dimensionalidad con PCA y LDA para optimizar la extracción de características.',en:'Developed a computer vision model to recognize and classify hand gestures into sign language symbols from images. Implemented dimensionality reduction using PCA and LDA techniques to optimize feature extraction and model performance.'},
+    bg:'linear-gradient(135deg,#0d6b6b,#38b6a8)', tech:['Python','PCA & LDA','Scikit-learn','Computer Vision'] },
+  { id:'adventure', name:'Plan your adventure', icon:'i-map', cats:['web'], type:{es:'Aplicación web',en:'Web app'},
+    desc:{es:'Aplicación web responsive para planificar eventos y aventuras sociales, con interfaces interactivas y lógica de coordinación y calendario.',en:'Co-developed a responsive web application designed for planning social events and adventures. Implemented interactive user interfaces and frontend logic for user coordination and scheduling.'},
+    bg:'linear-gradient(135deg,#2f7d24,#9bd35a)', tech:['JavaScript','HTML5','CSS3'], team:{es:'Proyecto en equipo',en:'Team project'} },
+  { id:'columndb', name:'Distributed Column Database', icon:'i-db', cats:['sys'], type:{es:'Sistema distribuido',en:'Distributed system'},
+    desc:{es:'Motor de almacenamiento para cargas analíticas de lectura intensiva. Algoritmos MapReduce que mejoran un 50% el rendimiento de las consultas frente a bases por filas.',en:'Designed a storage engine optimized for read-heavy analytical workloads. Implemented MapReduce algorithms improving query performance by 50% vs row-based baselines.'},
+    bg:'linear-gradient(135deg,#363d4c,#7c8798)', tech:['Python','MapReduce','Distributed Systems'] },
+  { id:'race', name:'Race Strategy Simulation', icon:'i-flag', cats:['ai'], type:{es:'Aprendizaje por refuerzo',en:'Reinforcement learning'},
+    desc:{es:'Agentes de Reinforcement Learning que optimizan decisiones bajo incertidumbre, simulando entornos de pujas en tiempo real y compromisos de recursos.',en:'Developed Reinforcement Learning agents to optimize decision-making under uncertainty, simulating real-time bidding environments and resource trade-offs.'},
+    bg:'linear-gradient(135deg,#5a1f7a,#c0508a)', tech:['Python','Reinforcement Learning'], code:'https://github.com/criscaballero/race-strategy-sim' },
+  { id:'face', name:'Few-Shot Face Anonymizer', icon:'i-mask', cats:['ai'], type:{es:'Visión por computador',en:'Computer vision'},
+    desc:{es:'Modelo de reconocimiento y anonimización one-shot con Transfer Learning para escenarios con pocos datos.',en:'Built a one-shot recognition and anonymization model using Transfer Learning to handle limited data scenarios effectively.'},
+    bg:'linear-gradient(135deg,#8a5a2b,#e0a86a)', tech:['PyTorch','Computer Vision'] },
+];
+const HOBBIES = [
+  { id:'shooting', icon:'i-target', bg:'radial-gradient(circle at 50% 50%,#fff 0 18%,#111 19% 42%,#f3f3f3 43%)', game:true,
+    name:{es:'Tiro olímpico',en:'Olympic shooting'},
+    text:{es:'Soy deportista de alto rendimiento en tiro olímpico. Es un deporte de foco, precisión y calma bajo presión: cada disparo depende de controlar la respiración y decidir en el momento justo.',
+          en:'I am a high-performance athlete in Olympic shooting. It is a sport of focus, precision and calm under pressure: every shot depends on controlling your breathing and deciding at exactly the right moment.'},
+    facts:[{t:{es:'Nivel',en:'Level'},d:{es:'Alto rendimiento',en:'High performance'}},{t:{es:'Lo que me ha enseñado',en:'What it taught me'},d:{es:'Foco, precisión y calma bajo presión',en:'Focus, precision and calm under pressure'}}] },
+  { id:'hackathons', icon:'i-trophy', bg:'linear-gradient(135deg,#c98a0a,#ffe07a)',
+    name:{es:'Hackatones',en:'Hackathons'},
+    text:{es:'Me gusta construir productos de principio a fin en muy poco tiempo y con equipos nuevos. En 2026 gané dos hackatones.',
+          en:'I enjoy building products end to end in very little time with new teams. In 2026 I won two hackathons.'},
+    facts:[{t:'HackSpain 2026',d:{es:'Ganadora del Prosper track con Vortex',en:'Prosper track winner with Vortex'},proj:'vortex'},{t:'Project Europe 2026',d:{es:'Primer premio (reto de Preply), Barcelona',en:'First prize (Preply challenge), Barcelona'},proj:'tracker'}] },
+];
+const FILTERS = [['all','fAll','i-folder'],['awarded','fAwarded','i-trophy'],['ai','fAI','i-ai'],['sys','fSys','i-db'],['web','fWeb','i-globe']];
+const JOBS = [
+  { id:'nexthop', title:'Next Hop', short:'Next Hop', org:{es:'Proyecto propio, con Marta Sierra',en:'Own project, with Marta Sierra'}, when:{es:'En curso',en:'Ongoing'}, color:'#2f8a1c', logo:'NH',
+    text:{es:'Plataforma de viajes que convierte datos frescos y verificados en itinerarios personalizados, hora a hora. Web en desarrollo.',en:'Building a travel platform that turns fresh, verified data into personalized, hour-by-hour itineraries. Website in development.'} },
+  { id:'ttd', title:'Software Engineering Intern · High Performance Computing', short:'The Trade Desk', org:'The Trade Desk', when:{es:'Jun – sep 2026<br>Madrid',en:'Jun – Sep 2026<br>Madrid'}, color:'#0a66c2', logo:'TTD',
+    bullets:{ es:[
+      'Diseñé y entregué una <b>capa de observabilidad</b> para los pipelines de ingesta de Targeting Data Search (<b>Apache Flink, Kafka, Elasticsearch</b>), dando visibilidad de extremo a extremo a un sistema que apenas la tenía.',
+      'Monitorización sintética en tiempo real en 3 repositorios: 10 señales con 4 estrategias de verificación independientes.',
+      'Exportador propio <b>Elasticsearch → Prometheus</b> con métricas de drift, staleness y cobertura.',
+      'Escalé un índice de trazas a nivel de registro a 24 jobs de Flink: la búsqueda de causa raíz pasó de horas a segundos y sacó a la luz bugs reales de producción.'],
+      en:[
+      'Designed and shipped an <b>observability layer</b> for the Targeting Data Search ingestion pipelines (<b>Apache Flink, Kafka, Elasticsearch</b>), bringing end-to-end health visibility to a system that previously had almost none.',
+      'Built real-time synthetic monitoring across 3 repositories: 10 signals with 4 independent verification strategies.',
+      'Developed a custom <b>Elasticsearch-to-Prometheus exporter</b> delivering telemetry-style metrics (drift, staleness, coverage) for live data systems.',
+      'Scaled a record-level trace index to a fleet of 24 Flink jobs, cutting root-cause lookups from hours to seconds and surfacing real production bugs.'] } },
+  { id:'ey', title:'Summer Intern · AI & Data Center of Excellence', short:'EY', org:'EY (Ernst & Young)', when:{es:'Verano 2025<br>Madrid',en:'Summer 2025<br>Madrid'}, color:'#3c3c3c', logo:'EY',
+    bullets:{ es:[
+      'Pipelines de resumen de texto en Python que redujeron un <b>50%</b> el tiempo de procesado de documentos.',
+      'Modelos de Machine Learning desplegados con <b>Docker</b> y <b>Azure</b> en entornos escalables.',
+      'Integración de bases de grafos <b>Neo4j</b> para mejorar la extracción de conocimiento.',
+      'Trabajo en un equipo ágil para acelerar la entrega de soluciones de IA generativa.'],
+      en:[
+      'Engineered Python-based text summarization pipelines, reducing document processing time by <b>50%</b>.',
+      'Deployed Machine Learning models using <b>Docker</b> and <b>Azure</b>, ensuring scalable environments.',
+      'Integrated <b>Neo4j</b> graph databases to enhance knowledge extraction for complex datasets.',
+      'Collaborated in an agile team to accelerate Generative AI solution delivery.'] } },
+  { id:'ba', title:'Content Leader · Business Analytics', short:'UC3M Business Analytics', org:'UC3M Business Analytics', when:{es:'2023 – presente',en:'2023 – present'}, color:'#1b3a8a', logo:'BA',
+    bullets:{ es:['Lidero un equipo de 10 estudiantes que produce contenido educativo técnico sobre Analytics y BI.','Gestión de flujos de trabajo y cumplimiento de plazos.'],
+      en:['Lead a team of 10 students to produce technical educational content on Analytics and BI.','Managed workflows and ensured strict project deadlines were met.'] } },
+];
+const STACK = [
+  { name:{es:'Lenguajes',en:'Languages'}, icon:'i-code', items:['Python','Java','JavaScript','SQL','R','C++'] },
+  { name:{es:'IA y datos',en:'AI & Data'}, icon:'i-chart', items:['PyTorch','TensorFlow','Pandas','Scikit-learn','PCA/LDA','Neo4j'] },
+  { name:{es:'Datos y observabilidad',en:'Data & Observability'}, icon:'i-monitor', items:['Apache Flink','Apache Kafka','Elasticsearch','Prometheus','Grafana'] },
+  { name:{es:'Desarrollo con IA',en:'AI-assisted Development'}, icon:'i-ai', items:['Cursor','Claude','Copilot'] },
+  { name:{es:'Infraestructura y web',en:'Infrastructure & Web'}, icon:'i-globe', items:['Docker','Azure','Git','HTML5/CSS3','MapReduce'] },
+];
+const AWARDS = [
+  { icon:'i-trophy', t:{es:'Ganadora, HackSpain 2026',en:'Winner, HackSpain 2026'}, d:{es:'Prosper track, con Vortex.',en:'Prosper track, with Vortex.'} },
+  { icon:'i-trophy', t:{es:'Ganadora, Project Europe Hackathon 2026',en:'Winner, Project Europe Hackathon 2026'}, d:{es:'Primer premio en el reto de Preply, Barcelona.',en:'First prize in the Preply challenge, Barcelona.'} },
+  { icon:'i-cap', t:{es:'Beca de Excelencia Universitaria',en:'University Excellence Scholarship'}, d:{es:'2021/22, 2022/23, 2023/24 y 2024/25.',en:'2021/22, 2022/23, 2023/24 and 2024/25.'} },
+  { icon:'i-flag', t:{es:'Tiro olímpico',en:'Olympic Shooting'}, d:{es:'Deportista de alto rendimiento: foco, precisión y calma bajo presión.',en:'High-performance athlete: focus, precision and calm decision-making under pressure.'} },
+];
+const EDU = [
+  { t:{es:'Doble grado en Ciencia de Datos e Ingeniería de Telecomunicación',en:'Double degree in Data Science & Telecommunication Engineering'},
+    w:{es:'Universidad Carlos III de Madrid (UC3M) · 2022 – jun 2027',en:'Universidad Carlos III de Madrid (UC3M) · 2022 – Jun 2027'},
+    d:{es:'Nota media 8,56/10 · top 5 de la clase · minor en Business Management. Asignaturas: Algoritmos y Estructuras de Datos, Sistemas Operativos, Machine Learning, Deep Learning, Sistemas Distribuidos, Cloud Computing.',
+       en:'GPA 8.56/10 · Top 5 students in class · Minor in Business Management. Relevant coursework: Algorithms & Data Structures, Operating Systems, Machine Learning, Deep Learning, Distributed Systems, Cloud Computing.'} },
+  { t:{es:'Intercambio · Electrical & Electronic Engineering',en:'Exchange Student · Electrical & Electronic Engineering'},
+    w:{es:'Nanyang Technological University (NTU), Singapur · 2024 – 2025',en:'Nanyang Technological University (NTU), Singapore · 2024 – 2025'},
+    d:{es:'Sistemas distribuidos, cloud computing y gestión de datos escalable.',en:'Focus areas: Distributed Systems, Cloud Computing and Scalable Data Management.'} },
+];
+
+/* ===================================================================
+   UTILIDADES
+   =================================================================== */
+const $ = s => document.querySelector(s), $$ = (s, r=document) => [...r.querySelectorAll(s)];
+const ico = (id, cls='', style='') => `<svg class="ico ${cls}" ${style?`style="${style}"`:''} aria-hidden="true"><use href="#${id}"/></svg>`;
+const ext = 'target="_blank" rel="noopener"';
+const esc = s => String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/"/g,'&quot;');
+const mobile = () => innerWidth <= 720;
+const ls = { get(k){ try{return localStorage.getItem(k)}catch(e){return null} }, set(k,v){ try{localStorage.setItem(k,v)}catch(e){} } };
+const ss = { get(k){ try{return sessionStorage.getItem(k)}catch(e){return null} }, set(k,v){ try{sessionStorage.setItem(k,v)}catch(e){} } };
+
+let lang = (() => {
+  const q = new URLSearchParams(location.search).get('lang');
+  if (q === 'es' || q === 'en') return q;
+  const saved = ls.get('lang'); if (saved === 'es' || saved === 'en') return saved;
+  return (navigator.language || 'es').toLowerCase().startsWith('es') ? 'es' : 'en';
+})();
+const T = (k, ...a) => { const v = S[lang][k] ?? S.es[k] ?? k; return typeof v === 'function' ? v(...a) : v; };
+const L = x => (x && typeof x === 'object' && !Array.isArray(x) && 'es' in x) ? x[lang] : x;
+const path = (...p) => [T('docs'), ...p].join('\\');
+
+/* ===================================================================
+   MENÚS DESPLEGABLES (barra de menús y clic derecho)
+   =================================================================== */
+let ddOpen = null;
+function closeDD(){ if (ddOpen){ ddOpen.el.remove(); ddOpen.btn && ddOpen.btn.classList.remove('open'); ddOpen = null; } }
+function showDD(items, x, y, btn){
+  closeDD();
+  const el = document.createElement('div'); el.className = 'dd'; el.setAttribute('role','menu');
+  items.forEach(it => {
+    if (it === '-') { el.insertAdjacentHTML('beforeend','<div class="ddsep"></div>'); return; }
+    if (it.head) { el.insertAdjacentHTML('beforeend',`<div class="ddh">${esc(it.head)}</div>`); return; }
+    const b = document.createElement(it.href ? 'a' : 'button');
+    b.className = 'ddi'; b.setAttribute('role','menuitem');
+    if (it.href){ b.href = it.href; if (!it.href.startsWith('mailto')){ b.target = '_blank'; b.rel = 'noopener'; } }
+    if (it.disabled) b.disabled = true;
+    b.innerHTML = `<span class="ck">${it.check ? (it.radio ? '●' : '✔') : ''}</span>${it.icon?ico(it.icon):''}${it.bold?`<b>${esc(it.l)}</b>`:esc(it.l)}`;
+    b.addEventListener('click', e => { e.stopPropagation(); closeDD(); it.a && it.a(); });
+    el.appendChild(b);
+  });
+  document.body.appendChild(el);
+  const r = el.getBoundingClientRect();
+  el.style.left = Math.max(0, Math.min(x, innerWidth - r.width - 2)) + 'px';
+  el.style.top = (y + r.height > innerHeight ? Math.max(0, y - r.height) : y) + 'px';
+  ddOpen = { el, btn }; if (btn) btn.classList.add('open');
+  const first = el.querySelector('.ddi:not(:disabled)'); first && first.focus({preventScroll:true});
+}
+document.addEventListener('pointerdown', e => { if (ddOpen && !e.target.closest('.dd') && !e.target.closest('.mbi')) closeDD(); });
+
+const langItems = () => [{head:T('language')},{l:'Español',check:lang==='es',radio:1,a:()=>setLang('es')},{l:'English',check:lang==='en',radio:1,a:()=>setLang('en')}];
+const helpItems = () => [{l:T('help'),icon:'i-help',a:()=>openApp('about')},'-',{l:T('aboutOS'),a:()=>openApp('aboutos')}];
+
+/* ===================================================================
+   APLICACIONES
+   =================================================================== */
+const APPS = {
+
+/* ---------- Sobre mí ---------- */
+about:{ icon:'i-user', w:820, h:580, title:()=>T('about'), path:()=>path(T('about')), status:()=>[T('statusAbout')],
+  quick:[['projects','projects','i-folder'],['cv','cv','i-cv']],
+  menus:id=>[[T('mFile'),[{l:T('close'),a:()=>closeWin(id)}]],[T('mView'),langItems()],[T('mHelp'),helpItems()]],
+  body:()=>`<div class="ex aboutx">
+    <aside class="tpane">
+      ${tpanel(T('links'), `<a class="lnk" href="${ME.linkedin}" ${ext}>${ico('i-linkedin')}LinkedIn</a><a class="lnk" href="${ME.github}" ${ext}>${ico('i-github')}GitHub</a><a class="lnk" href="mailto:${ME.email}">${ico('i-mail')}Email</a><button class="lnk" data-simple>${ico('i-doc')}${T('simple')}</button>`, 'main')}
+      ${tpanel(T('skills'), STACK.slice(0,3).map(c=>c.items.slice(0,4).map(t=>`<span class="chip">${esc(t)}</span>`).join('')).join(''))}
+      ${tpanel(T('tools'), STACK.slice(3).map(c=>c.items.map(t=>`<span class="chip">${esc(t)}</span>`).join('')).join(''))}
+    </aside>
+    <div class="mainp" style="padding:22px 28px">
+      <h1>${T('about')}</h1>
+      <div class="row">${avatar()}<p>${L(ME.bio)}</p></div>
+      <div class="row">${ico('i-target')}<p>${esc(L(HOBBIES[0].text))}</p></div>
+      <div class="row">${ico('i-trophy')}<p>${esc(L(HOBBIES[1].text))} HackSpain (Prosper track) · Project Europe (Barcelona).</p></div>
+      <div class="hl">
+        <button class="hlt" data-open="exp" data-arg="ttd">${ico('i-briefcase')}<b>${T('hl1')}</b><span>${T('hl1s')}</span></button>
+        <button class="hlt" data-open="projects" data-arg="awarded">${ico('i-trophy')}<b>${T('hl2')}</b><span>${T('hl2s')}</span></button>
+        <button class="hlt" data-open="awards">${ico('i-cap')}<b>${T('hl3')}</b><span>${T('hl3s')}</span></button>
+      </div>
+      <div class="actions"><button class="xbtn def" data-open="projects">${ico('i-folder')}${T('viewProjects')}</button><button class="xbtn" data-open="cv">${ico('i-cv')}${T('cv')}</button><button class="xbtn" data-open="mail">${ico('i-mail')}${T('contact')}</button></div>
+    </div></div>` },
+
+/* ---------- Mi CV ---------- */
+cv:{ icon:'i-cv', w:760, h:600, title:()=>`CV_Cristina_Caballero.pdf`, path:()=>path(T('cv'),'CV_Cristina_Caballero.pdf'), status:()=>[T('cvSub')],
+  quick:[['about','about','i-user'],['projects','projects','i-folder']],
+  menus:id=>[[T('mFile'),[{l:T('print'),a:printCV},'-',{l:T('close'),a:()=>closeWin(id)}]],[T('mView'),langItems()],[T('mHelp'),helpItems()]],
+  body:()=>`<div class="cvbg"><div style="max-width:640px;margin:0 auto 10px;display:flex;gap:6px;justify-content:flex-end"><button class="xbtn" data-print>${ico('i-doc')}${T('print')}</button></div><div class="cvpage">
+    <h1>${ME.name}</h1><div class="r">${ME.role}</div>
+    <div class="c">${ME.email} · <a href="${ME.linkedin}" ${ext}>LinkedIn</a> · <a href="${ME.github}" ${ext}>GitHub</a></div>
+    <p>${L(ME.bio)}</p>
+    <h2>${T('sExp')}</h2>${JOBS.map(j=>`<h3>${esc(j.title)}</h3><div class="m">${esc(L(j.org))} · ${L(j.when).replace('<br>',' · ')}</div>${j.text?`<p style="margin:4px 0 0">${L(j.text)}</p>`:''}${j.bullets?`<ul>${L(j.bullets).map(b=>`<li>${b}</li>`).join('')}</ul>`:''}`).join('')}
+    <h2>${T('sEdu')}</h2>${EDU.map(e=>`<h3>${esc(L(e.t))}</h3><div class="m">${esc(L(e.w))}</div><div>${esc(L(e.d))}</div>`).join('')}
+    <h2>${T('sProj')}</h2><ul>${PROJECTS.map(p=>`<li><b>${esc(p.name)}</b>${p.award?` — ${esc(L(p.short))}`:''}: ${esc(L(p.desc))}</li>`).join('')}</ul>
+    <h2>${T('sStack')}</h2><ul>${STACK.map(c=>`<li><b>${esc(L(c.name))}:</b> ${c.items.join(', ')}</li>`).join('')}</ul>
+    <h2>${T('sAwards')}</h2><ul>${AWARDS.map(a=>`<li><b>${esc(L(a.t))}</b>: ${esc(L(a.d))}</li>`).join('')}</ul>
+  </div></div>`,
+  init:w=>$$('[data-print]',w).forEach(b=>b.addEventListener('click',printCV)) },
+
+/* ---------- Mis proyectos (Explorador) ---------- */
+projects:{ icon:'i-folder', w:780, h:540, nav:true, toolbar:true,
+  init0:(st,arg)=>{ st.view = 'folder'; st.filter = (arg && arg !== 'folder') ? arg : 'all'; st.mode = st.mode || 'thumbs'; st.hist=[]; st.fwd=[]; if (arg && PROJECTS.some(p=>p.id===arg)){ st.filter='all'; st.view=arg; } },
+  title:st=> st.view==='folder' ? T('projects') : PROJECTS.find(p=>p.id===st.view).name,
+  winIcon:st=> st.view==='folder' ? 'i-folderopen' : PROJECTS.find(p=>p.id===st.view).icon,
+  path:st=> st.view==='folder' ? path(T('projects')) : path(T('projects'), PROJECTS.find(p=>p.id===st.view).name),
+  status:st=>{ if (st.view!=='folder'){ const p=PROJECTS.find(x=>x.id===st.view); return [p.award?T('awardedProject'):L(p.type)]; } return [T('objects', visibleProjects(st).length)]; },
+  menus:(id,st)=>[
+    [T('mFile'),[{l:T('open'),disabled:st.view!=='folder'&&!st.sel,a:()=>st.sel&&nav(id,st.sel)},{l:T('props'),disabled:!(st.view!=='folder'||st.sel),a:()=>openProps(st.view!=='folder'?st.view:st.sel)},'-',{l:T('close'),a:()=>closeWin(id)}]],
+    [T('mView'),[{l:T('thumbnails'),check:st.mode==='thumbs',radio:1,a:()=>{st.mode='thumbs';renderWin(id)}},{l:T('icons'),check:st.mode==='icons',radio:1,a:()=>{st.mode='icons';renderWin(id)}},{l:T('details'),check:st.mode==='details',radio:1,a:()=>{st.mode='details';renderWin(id)}},'-',{l:T('refresh'),a:()=>renderWin(id)},'-',...langItems()]],
+    [T('mGo'),[{l:T('back'),disabled:!st.hist.length,a:()=>goBack(id)},{l:T('fwd'),disabled:!st.fwd.length,a:()=>goFwd(id)},{l:T('up'),disabled:st.view==='folder',a:()=>nav(id,'folder')}]],
+    [T('mHelp'),helpItems()]],
+  body:(st,id)=>{
+    if (st.view !== 'folder') return projectPage(st, id);
+    const list = visibleProjects(st);
+    return `<div class="ex">
+      <aside class="tpane">
+        ${tpanel(T('filterBy'), FILTERS.map(([k,lab,ic])=>`<button class="lnk${st.filter===k?' on':''}" data-f="${k}">${ico(ic)}${T(lab)}</button>`).join(''), 'main')}
+        ${tpanel(T('otherPlaces'), `<button class="lnk" data-open="about">${ico('i-user')}${T('about')}</button><button class="lnk" data-open="exp">${ico('i-briefcase')}${T('exp')}</button><button class="lnk" data-open="stack">${ico('i-cpl')}${T('cpl')}</button><a class="lnk" href="${ME.github}" ${ext}>${ico('i-github')}GitHub</a>`)}
+        ${tpanel(T('detailsPane'), `<div data-details><b>${T('projects')}</b><br>${T('folder')}<br><br><span class="muted">${T('hoverHint')}</span></div>`)}
+      </aside>
+      <div class="mainp">
+        <div class="narrow">${FILTERS.map(([k,lab])=>`<button class="xbtn${st.filter===k?' def':''}" data-f="${k}">${T(lab)}</button>`).join('')}</div>
+        ${st.mode==='details' ? `<table class="dt"><thead><tr><th>${T('colName')}</th><th>${T('colType')}</th><th>${T('colAward')}</th></tr></thead><tbody>
+            ${list.map(p=>`<tr class="row" tabindex="0" data-proj="${p.id}"><td><span class="nm">${ico(p.icon)}<span>${esc(p.name)}</span></span></td><td>${esc(L(p.type))}</td><td>${p.award?'🏆 '+esc(L(p.short)):''}</td></tr>`).join('')}
+          </tbody></table>`
+        : st.mode==='thumbs' ? `<div class="thumbs">${list.map(p=>`<button class="thumb" data-proj="${p.id}" title="${esc(L(p.desc))}"><div class="tf">${thumbInner(p)}${p.award?ico('i-trophy','badge'):''}</div><span>${esc(p.name)}</span></button>`).join('')}</div>`
+        : `<div class="files">${list.map(p=>`<button class="file" data-proj="${p.id}" title="${esc(L(p.desc))}">${ico(p.icon,'main')}${p.award?ico('i-trophy','badge'):''}<span>${esc(p.name)}</span></button>`).join('')}</div>`}
+        <p class="hint">${ico('i-info')}${T('clickHint')}</p>
+      </div></div>`;
+  },
+  init:(w,st,id)=>{
+    $$('[data-f]',w).forEach(b=>b.addEventListener('click',()=>{ st.filter=b.dataset.f; renderWin(id); }));
+    const det = w.querySelector('[data-details]');
+    $$('[data-proj]',w).forEach(f=>{
+      const p = PROJECTS.find(x=>x.id===f.dataset.proj);
+      const show = () => { st.sel = p.id; if (det) det.innerHTML = `<b>${esc(p.name)}</b><br>${esc(L(p.type))}<br>${p.award?`<span style="color:#9a6a06">🏆 ${esc(L(p.award))}</span><br>`:''}<br>${esc(L(p.desc))}`; };
+      f.addEventListener('mouseenter',show); f.addEventListener('focus',show);
+      f.addEventListener('click',()=>nav(id,p.id));
+      f.addEventListener('keydown',e=>{ if(e.key==='Enter'&&f.tagName==='TR') nav(id,p.id); });
+      f.addEventListener('contextmenu',e=>{ e.preventDefault(); show(); showDD(projectMenu(p,id),e.clientX,e.clientY); });
+    });
+    $$('[data-goto]',w).forEach(b=>b.addEventListener('click',()=>nav(id,b.dataset.goto)));
+    $$('[data-props]',w).forEach(b=>b.addEventListener('click',()=>openProps(b.dataset.props)));
+    $$('[data-play]',w).forEach(b=>b.addEventListener('click',()=>openApp('player',b.dataset.play)));
+  } },
+
+/* ---------- Reproductor ---------- */
+player:{ icon:'i-media', w:720, h:470, noStatus:true,
+  init0:(st,arg)=>{ st.pid = arg; },
+  title:st=>`${PROJECTS.find(p=>p.id===st.pid).name} - ${T('player')}`,
+  menus:id=>[[T('mFile'),[{l:T('openYT'),a:()=>window.open(PROJECTS.find(p=>p.id===wins[id].state.pid).demo,'_blank','noopener')},'-',{l:T('close'),a:()=>closeWin(id)}]],[T('mView'),langItems()],[T('mHelp'),helpItems()]],
+  body:st=>{ const p = PROJECTS.find(x=>x.id===st.pid); return `<div class="player">
+    <iframe src="https://www.youtube-nocookie.com/embed/${p.yt}?autoplay=1&rel=0" title="${esc(p.name)}" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe>
+    <div class="pctl"><span class="pb"></span><span>${T('nowPlaying')}: <b>${esc(p.name)}</b></span><a href="${p.demo}" ${ext}>${T('openYT')}</a></div></div>`; } },
+
+/* ---------- Mis aficiones ---------- */
+hobbies:{ icon:'i-hobby', w:720, h:520, nav:true, toolbar:true,
+  init0:(st,arg)=>{ st.view = arg || 'folder'; st.hist=[]; st.fwd=[]; },
+  title:st=> st.view==='folder' ? T('hobbies') : L(HOBBIES.find(h=>h.id===st.view).name),
+  winIcon:st=> st.view==='folder' ? 'i-hobby' : HOBBIES.find(h=>h.id===st.view).icon,
+  path:st=> st.view==='folder' ? path(T('hobbies')) : path(T('hobbies'), L(HOBBIES.find(h=>h.id===st.view).name)),
+  status:st=>[st.view==='folder' ? T('objects', HOBBIES.length) : ''],
+  menus:(id,st)=>[[T('mFile'),[{l:T('close'),a:()=>closeWin(id)}]],[T('mView'),langItems()],[T('mGo'),[{l:T('back'),disabled:!st.hist.length,a:()=>goBack(id)},{l:T('up'),disabled:st.view==='folder',a:()=>nav(id,'folder')}]],[T('mHelp'),helpItems()]],
+  body:st=>{
+    const side = tpanel(T('hobbyTasks'), `<button class="lnk" data-open="projects" data-arg="awarded">${ico('i-trophy')}${T('fAwarded')}</button>`, 'main')
+      + tpanel(T('otherPlaces'), `<button class="lnk" data-open="about">${ico('i-user')}${T('about')}</button><button class="lnk" data-open="projects">${ico('i-folder')}${T('projects')}</button>`);
+    if (st.view === 'folder') return `<div class="ex"><aside class="tpane">${side}</aside><div class="mainp"><div class="thumbs">
+      ${HOBBIES.map(h=>`<button class="thumb" data-hob="${h.id}"><div class="tf"><div class="gen" style="background:${h.bg}">${ico(h.icon)}</div></div><span>${esc(L(h.name))}</span></button>`).join('')}
+    </div></div></div>`;
+    const h = HOBBIES.find(x=>x.id===st.view);
+    return `<div class="ex"><aside class="tpane">${side}</aside><div class="mainp"><div class="doc">
+      <div class="dh">${ico(h.icon)}<div><h2>${esc(L(h.name))}</h2></div></div>
+      <p>${esc(L(h.text))}</p>
+      <div class="facts">${h.facts.map(f=>`<div class="fact"><b>${esc(L(f.t))}</b><span>${esc(L(f.d))}</span>${f.proj?`<br><button class="lnk" data-proj="${f.proj}">${ico(PROJECTS.find(p=>p.id===f.proj).icon)}${esc(PROJECTS.find(p=>p.id===f.proj).name)}</button>`:''}</div>`).join('')}</div>
+      <div class="btnrow"><button class="xbtn" data-goto="folder">${ico('i-back')}${T('back')}</button></div>
+    </div></div></div>`;
+  },
+  init:(w,st,id)=>{
+    $$('[data-hob]',w).forEach(b=>b.addEventListener('click',()=>nav(id,b.dataset.hob)));
+    $$('[data-goto]',w).forEach(b=>b.addEventListener('click',()=>nav(id,b.dataset.goto)));
+    $$('[data-proj]',w).forEach(b=>b.addEventListener('click',()=>openApp('projects',b.dataset.proj)));
+  } },
+
+/* ---------- Tiro.exe ---------- */
+shoot:{ icon:'i-target', w:560, h:500, noMax:false,
+  title:()=>T('gameWin'), status:()=>[`${T('bestLbl')}: ${fmt(+(ls.get('bestShoot')||0))}`],
+  menus:id=>[[T('mGame'),[{l:T('newGame'),a:()=>renderWin(id)},'-',{l:T('close'),a:()=>closeWin(id)}]],[T('mView'),langItems()],[T('mHelp'),helpItems()]],
+  body:()=>`<div class="range" data-range>
+    <svg class="tgt" viewBox="0 0 240 240">${targetRings()}</svg>
+    <div class="hud"><span>${T('shotsLbl')}: <b data-n>0</b>/10</span><span>${T('scoreLbl')}: <b data-s>0</b></span><span>${T('bestLbl')}: <b>${fmt(+(ls.get('bestShoot')||0))}</b></span></div>
+    <svg class="cross" viewBox="0 0 44 44"><circle cx="22" cy="22" r="14" fill="none" stroke="#3cff6e" stroke-width="1.6"/><path d="M22 2v12M22 30v12M2 22h12M30 22h12" stroke="#3cff6e" stroke-width="1.6"/><circle cx="22" cy="22" r="1.6" fill="#3cff6e"/></svg>
+    <div class="over" data-over><div class="box">${ico('i-target','','width:40px;height:40px;margin:0 auto 6px')}<h3>${T('gameTitle')}</h3><p>${T('gameIntro')}</p><button class="xbtn def" data-start>${T('play')}</button></div></div>
+  </div>`,
+  init:(w,st,id)=>startRange(w,id) },
+
+/* ---------- Experiencia ---------- */
+exp:{ icon:'i-briefcase', w:740, h:560, title:()=>T('exp'), path:()=>path(T('exp')), status:()=>[T('items',JOBS.length)],
+  init0:(st,arg)=>{ st.focus = arg; },
+  menus:id=>[[T('mFile'),[{l:T('close'),a:()=>closeWin(id)}]],[T('mView'),langItems()],[T('mGo'),JOBS.map(j=>({l:j.short,a:()=>focusJob(wins[id].w,j.id)}))],[T('mHelp'),helpItems()]],
+  body:()=>`<div class="ex">
+      <aside class="tpane">
+        ${tpanel(T('journey'), JOBS.map(j=>`<button class="lnk" data-go="${j.id}">${ico('i-briefcase')}${esc(j.short)}</button>`).join(''), 'main')}
+        ${tpanel(T('seeAlso'), `<button class="lnk" data-open="stack">${ico('i-cpl')}${T('cpl')}</button><button class="lnk" data-open="awards">${ico('i-cap')}${T('awards')}</button><a class="lnk" href="${ME.linkedin}" ${ext}>${ico('i-linkedin')}${T('linkedinProfile')}</a>`)}
+      </aside>
+      <div class="mainp">
+        ${JOBS.map(j=>`<article class="job" id="job-${j.id}">
+          <div class="jh"><div class="logo" style="background:${j.color}">${j.logo}</div>
+            <div><h3>${esc(j.title)}</h3><div class="org">${esc(L(j.org))}</div></div>
+            <div class="when">${L(j.when)}</div></div>
+          ${j.text?`<p>${L(j.text)}</p>`:''}${j.bullets?`<ul>${L(j.bullets).map(b=>`<li>${b}</li>`).join('')}</ul>`:''}
+        </article>`).join('')}
+      </div></div>`,
+  init:(w,st)=>{ $$('[data-go]',w).forEach(b=>b.addEventListener('click',()=>focusJob(w,b.dataset.go))); if (st.focus){ const f=st.focus; st.focus=null; setTimeout(()=>focusJob(w,f),80); } } },
+
+/* ---------- Panel de control (stack) ---------- */
+stack:{ icon:'i-cpl', w:700, h:520, nav:true, toolbar:true,
+  init0:st=>{ st.view='home'; st.classic=false; st.hist=[]; st.fwd=[]; },
+  title:st=> st.view==='home' ? T('cpl') : L(STACK[st.view].name),
+  winIcon:st=> st.view==='home' ? 'i-cpl' : STACK[st.view].icon,
+  path:st=> st.view==='home' ? T('cpl') : T('cpl')+'\\'+L(STACK[st.view].name),
+  status:st=>[T('techs', st.view==='home' ? STACK.reduce((n,c)=>n+c.items.length,0) : STACK[st.view].items.length)],
+  menus:(id,st)=>[[T('mFile'),[{l:T('close'),a:()=>closeWin(id)}]],[T('mView'),[{l:st.classic?T('byCat'):T('classic'),a:()=>{st.classic=!st.classic;st.view='home';renderWin(id)}},'-',...langItems()]],
+    [T('mGo'),[{l:T('back'),disabled:!st.hist.length,a:()=>goBack(id)},{l:T('fwd'),disabled:!st.fwd.length,a:()=>goFwd(id)},{l:T('up'),disabled:st.view==='home',a:()=>nav(id,'home')}]],[T('mHelp'),helpItems()]],
+  body:(st)=>{
+    let main;
+    if (st.view !== 'home'){
+      const c = STACK[st.view];
+      main = `<div class="cph">${ico(c.icon)}${esc(L(c.name))}</div><div class="applets">${c.items.map(t=>`<div class="applet">${ico(c.icon)}<span>${esc(t)}</span></div>`).join('')}</div>`;
+    } else if (st.classic){
+      main = STACK.map(c=>`<div class="cgroup">${esc(L(c.name))}</div><div class="applets">${c.items.map(t=>`<div class="applet">${ico(c.icon)}<span>${esc(t)}</span></div>`).join('')}</div>`).join('');
+    } else {
+      main = `<div class="cph">${ico('i-cpl')}${T('pickCat')}</div><div class="cats">${STACK.map((c,i)=>`<button class="cat" data-cat="${i}">${ico(c.icon)}<span><b>${esc(L(c.name))}</b><small>${esc(c.items.join(', '))}</small></span></button>`).join('')}</div>`;
+    }
+    return `<div class="ex">
+      <aside class="tpane">
+        ${tpanel(T('cplPanel'), `<button class="lnk" data-classic>${ico('i-cpl')}${st.classic?T('byCat'):T('classic')}</button>`, 'main')}
+        ${tpanel(T('inProd'), T('inProdTxt'))}
+        ${tpanel(T('seeAlso'), `<button class="lnk" data-open="projects">${ico('i-folder')}${T('projects')}</button><button class="lnk" data-open="exp">${ico('i-briefcase')}${T('exp')}</button>`)}
+      </aside>
+      <div class="mainp"><div class="narrow"><button class="xbtn" data-classic>${st.classic?T('byCat'):T('classic')}</button></div>${main}</div></div>`;
+  },
+  init:(w,st,id)=>{
+    $$('[data-cat]',w).forEach(b=>b.addEventListener('click',()=>nav(id,+b.dataset.cat)));
+    $$('[data-classic]',w).forEach(b=>b.addEventListener('click',()=>{ st.classic=!st.classic; st.view='home'; st.hist=[]; st.fwd=[]; renderWin(id); }));
+  } },
+
+/* ---------- Logros y formación ---------- */
+awards:{ icon:'i-trophy', w:600, h:540, title:()=>T('awards'), path:()=>path(T('awards')), status:()=>[T('awardsStatus')], beige:true,
+  menus:id=>[[T('mFile'),[{l:T('close'),a:()=>closeWin(id)}]],[T('mView'),langItems()],[T('mHelp'),helpItems()]],
+  body:()=>`<div class="mainp" style="padding-top:0">
+    <fieldset><legend>${T('achievements')}</legend>
+      ${AWARDS.map(a=>`<div style="display:flex;gap:10px;align-items:flex-start;margin:8px 0">${ico(a.icon,'','width:30px;height:30px')}<div><b>${esc(L(a.t))}</b><br><span class="muted">${esc(L(a.d))}</span></div></div>`).join('')}
+    </fieldset>
+    <fieldset><legend>${T('education')}</legend>
+      ${EDU.map(e=>`<div style="display:flex;gap:10px;align-items:flex-start;margin:8px 0 12px">${ico('i-cap','','width:30px;height:30px')}<div><b style="color:#0b3fa8">${esc(L(e.t))}</b><br><span class="muted">${esc(L(e.w))}</span><br>${esc(L(e.d))}</div></div>`).join('')}
+    </fieldset></div>` },
+
+/* ---------- Correo ---------- */
+mail:{ icon:'i-mail', w:560, h:460, title:()=>T('newMsg'), status:()=>[T('ready')], beige:true,
+  menus:id=>[[T('mFile'),[{l:T('send'),a:()=>wins[id].w.querySelector('[data-send]').click()},'-',{l:T('close'),a:()=>closeWin(id)}]],[T('mEdit'),[{l:T('copyEmail'),a:()=>wins[id].w.querySelector('[data-copy]').click()}]],[T('mView'),langItems()],[T('mHelp'),helpItems()]],
+  body:()=>`<div style="display:flex;flex-direction:column;height:100%">
+    <div class="mtool">
+      <button class="tbb" data-send>${ico('i-send')}<span class="lbl">${T('send')}</span></button>
+      <button class="tbb" data-copy>${ico('i-doc')}<span class="lbl">${T('copyEmail')}</span></button>
+      <span class="tsep"></span>
+      <a class="tbb" href="${ME.linkedin}" ${ext} style="color:inherit;text-decoration:none">${ico('i-linkedin')}<span class="lbl">LinkedIn</span></a>
+      <a class="tbb" href="${ME.github}" ${ext} style="color:inherit;text-decoration:none">${ico('i-github')}<span class="lbl">GitHub</span></a>
+    </div>
+    <div class="mform">
+      <label for="mTo">${ico('i-user')}${T('to')}</label><input class="xin" id="mTo" value="${ME.email}" readonly>
+      <label for="mSub">${T('subject')}</label><input class="xin" id="mSub" placeholder="${T('subjectPh')}">
+    </div>
+    <div class="mbody"><textarea id="mBody" aria-label="Mensaje" placeholder="${T('bodyPh')}"></textarea></div></div>`,
+  init:(w)=>{
+    const st = w.querySelector('.status span');
+    w.querySelector('[data-send]').addEventListener('click',()=>{
+      st.textContent = T('opening');
+      location.href = `mailto:${ME.email}?subject=${encodeURIComponent(w.querySelector('#mSub').value)}&body=${encodeURIComponent(w.querySelector('#mBody').value)}`;
+    });
+    w.querySelector('[data-copy]').addEventListener('click',async()=>{
+      try{ await navigator.clipboard.writeText(ME.email); st.textContent = T('copied'); } catch(e){ w.querySelector('#mTo').select(); st.textContent = T('copyFail'); }
+    });
+  } },
+
+/* ---------- Bloc de notas ---------- */
+readme:{ icon:'i-notepad', w:620, h:500, title:()=>T('readmeTitle'), noStatus:true,
+  init0:st=>{ st.wrap = true; },
+  menus:(id,st)=>[[T('mFile'),[{l:T('close'),a:()=>closeWin(id)}]],
+    [T('mEdit'),[{l:T('selectAll'),a:()=>{const t=wins[id].w.querySelector('textarea');t.focus();t.select();}},{l:T('copy'),a:()=>{const t=wins[id].w.querySelector('textarea');try{navigator.clipboard.writeText(t.value)}catch(e){}}}]],
+    [T('mFormat'),[{l:T('wrap'),check:st.wrap,a:()=>{st.wrap=!st.wrap;wins[id].w.querySelector('textarea').classList.toggle('nowrap',!st.wrap)}}]],
+    [T('mView'),langItems()],[T('mHelp'),helpItems()]],
+  body:st=>`<textarea class="np${st.wrap?'':' nowrap'}" spellcheck="false" aria-label="${T('readme')}">${esc(readmeText())}</textarea>` },
+
+/* ---------- Papelera ---------- */
+bin:{ icon:'i-bin', w:520, h:360, title:()=>T('bin'), path:()=>T('bin'), status:()=>[T('objects',0)],
+  menus:id=>[[T('mFile'),[{l:T('emptyBin'),disabled:true},{l:T('close'),a:()=>closeWin(id)}]],[T('mView'),langItems()],[T('mHelp'),helpItems()]],
+  body:()=>`<div class="ex"><aside class="tpane">${tpanel(T('binTasks'),`<button class="lnk" disabled style="color:#8a9ac8;cursor:default">${ico('i-bin')}${T('emptyBin')}</button><button class="lnk" disabled style="color:#8a9ac8;cursor:default">${ico('i-restart')}${T('restoreAll')}</button>`,'main')}</aside>
+    <div class="empty" style="white-space:pre-line">${ico('i-bin','','width:64px;height:64px;opacity:.5;margin:0 auto 8px')}${T('binEmpty')}</div></div>` },
+
+/* ---------- Ejecutar ---------- */
+run:{ icon:'i-run', w:400, h:210, title:()=>T('runTitle'), dialog:true, noStatus:true, beige:true, help:true,
+  body:()=>`<div class="dlg">
+    <div class="row">${ico('i-run')}<div>${T('runText')}<div class="muted" style="font-size:11px;margin-top:4px">${T('runTry')}</div></div></div>
+    <div style="display:flex;align-items:center;gap:8px;margin-top:12px"><label for="runIn">${T('runOpen')}</label><input class="xin" id="runIn" list="runList" autocomplete="off">
+      <datalist id="runList">${['proyectos','projects','experiencia','experience','stack','logros','awards','contacto','contact','léeme','readme','github','linkedin','english','español','simple'].map(c=>`<option value="${c}">`).join('')}</datalist></div>
+    <div class="btns"><button class="xbtn def" data-runok>${T('ok')}</button><button class="xbtn" data-close>${T('cancel')}</button></div></div>`,
+  init:(w,st,id)=>{
+    const inp = w.querySelector('#runIn'); setTimeout(()=>inp.focus(),30);
+    const go = () => { const v = inp.value.trim(); if (!v) return; closeWin(id); runCommand(v); };
+    w.querySelector('[data-runok]').addEventListener('click',go);
+    inp.addEventListener('keydown',e=>{ if(e.key==='Enter') go(); });
+  } },
+
+/* ---------- Acerca de ---------- */
+aboutos:{ icon:'i-help', w:380, h:250, title:()=>T('aboutOS'), dialog:true, noStatus:true, beige:true,
+  body:()=>`<div class="dlg"><div class="row">${ico('i-orb','','width:40px;height:40px')}<div style="white-space:pre-line;line-height:1.5">${T('aboutText')}</div></div>
+    <div class="btns"><a class="xbtn" href="${ME.source}" ${ext}>${ico('i-github')}${T('sourceCode')}</a><button class="xbtn def" data-close>${T('ok')}</button></div></div>` },
+
+/* ---------- Mensaje de error ---------- */
+msg:{ icon:'i-error', w:420, h:170, title:st=>st.title, dialog:true, noStatus:true, beige:true,
+  init0:(st,arg)=>Object.assign(st,arg),
+  body:st=>`<div class="dlg"><div class="row">${ico(st.icon||'i-error')}<div style="padding-top:6px;line-height:1.5">${esc(st.text)}</div></div><div class="btns"><button class="xbtn def" data-close>${T('ok')}</button></div></div>`,
+  init:w=>setTimeout(()=>w.querySelector('[data-close]').focus(),30) },
+
+/* ---------- Propiedades de pantalla ---------- */
+display:{ icon:'i-display', w:380, h:430, title:()=>T('displayProps'), dialog:true, noStatus:true, beige:true, help:true,
+  init0:st=>{ st.pick = wallpaper; },
+  body:st=>`<div class="dlg" style="padding:8px 8px 10px">
+    <div class="tabs"><button class="tab" aria-selected="true">${T('desktopTab')}</button></div>
+    <div class="tabpanel">
+      <div class="monitor"><div class="scr" data-prev></div></div>
+      <div style="margin-bottom:4px">${T('wallpaper')}:</div>
+      <div class="lb">${WALLS.map(k=>`<button data-wp="${k}" aria-selected="${st.pick===k}">${ico('i-display')}${T({bliss:'wpBliss',blue:'wpBlue',sunset:'wpSunset'}[k])}</button>`).join('')}</div>
+    </div>
+    <div class="btns"><button class="xbtn def" data-wok>${T('ok')}</button><button class="xbtn" data-close>${T('cancel')}</button><button class="xbtn" data-wapply>${T('apply')}</button></div></div>`,
+  init:(w,st,id)=>{
+    const prev = () => { const el = w.querySelector('[data-prev]'); el.style.background = st.pick==='bliss' ? 'linear-gradient(180deg,#2a73df,#9fcdf6 62%,#7ec43e 62.5%,#2f7415)' : st.pick==='blue' ? '#3a6ea5' : 'linear-gradient(180deg,#2b2a6e,#7a3b84 35%,#e0606a 62%,#f7a95b 78%,#1c1630 78.5%)'; };
+    prev();
+    $$('[data-wp]',w).forEach(b=>b.addEventListener('click',()=>{ st.pick=b.dataset.wp; $$('[data-wp]',w).forEach(x=>x.setAttribute('aria-selected',x===b)); prev(); }));
+    w.querySelector('[data-wapply]').addEventListener('click',()=>setWallpaper(st.pick));
+    w.querySelector('[data-wok]').addEventListener('click',()=>{ setWallpaper(st.pick); closeWin(id); });
+  } },
+
+/* ---------- Propiedades de un proyecto ---------- */
+props:{ icon:'i-doc', w:400, h:450, dialog:true, noMax:true, beige:true, help:true,
+  init0:(st,arg)=>{ st.pid = arg; st.tab = 'g'; },
+  title:st=>T('propsOf', PROJECTS.find(p=>p.id===st.pid).name),
+  winIcon:st=>PROJECTS.find(p=>p.id===st.pid).icon,
+  status:st=>{ const p=PROJECTS.find(x=>x.id===st.pid); return [p.award?T('awardedProject'):L(p.type)]; },
+  body:st=>{ const p = PROJECTS.find(x=>x.id===st.pid); return `<div class="dlg" style="padding:8px 8px 10px">
+    <div class="tabs" role="tablist"><button class="tab" role="tab" aria-selected="${st.tab==='g'}" data-tab="g">${T('general')}</button><button class="tab" role="tab" aria-selected="${st.tab==='t'}" data-tab="t">${T('techTab')}</button></div>
+    <div class="tabpanel" ${st.tab==='g'?'':'hidden'}>
+      <div style="display:flex;align-items:center;gap:12px;padding-bottom:9px;margin-bottom:9px;border-bottom:1px solid #d6d3c4">${ico(p.icon,'','width:40px;height:40px')}<b style="font-size:13px">${esc(p.name)}</b></div>
+      <dl class="kv" style="margin:0"><dt>${T('colType')}:</dt><dd>${esc(L(p.type))}</dd>${p.award?`<dt>${T('colAward')}:</dt><dd>${esc(L(p.award))}</dd>`:''}${p.team?`<dt>${T('team')}:</dt><dd>${esc(L(p.team))}</dd>`:''}
+      <dt>${T('code')}:</dt><dd>${p.code?`<a href="${p.code}" ${ext}>${p.code.replace('https://','')}</a>`:`<span class="muted">${T('notPublished')}</span>`}</dd>${p.demo?`<dt>${T('demo')}:</dt><dd><a href="${p.demo}" ${ext}>${T('ytVideo')}</a></dd>`:''}</dl>
+      <div style="border-top:1px solid #d6d3c4;margin-top:10px;padding-top:9px">${esc(L(p.desc))}</div>
+    </div>
+    <div class="tabpanel" ${st.tab==='t'?'':'hidden'}><p class="muted" style="margin:0 0 8px">${T('techAreas')}:</p>${p.tech.map(t=>`<span class="chip">${esc(t)}</span>`).join('')}</div>
+    <div class="btns"><button class="xbtn def" data-close>${T('ok')}</button><button class="xbtn" data-close>${T('cancel')}</button></div></div>`; },
+  init:(w,st,id)=>$$('[data-tab]',w).forEach(t=>t.addEventListener('click',()=>{ st.tab=t.dataset.tab; renderWin(id); })) },
+};
+
+/* helpers de contenido */
+function tpanel(title, html, cls=''){
+  return `<div class="tp ${cls}"><button class="ph2" data-tog>${title}<span class="chev"><svg><use href="#i-chev"/></svg></span></button><div class="tbody">${html}</div></div>`;
+}
+function genFor(pid){ const p = PROJECTS.find(x=>x.id===pid); return `<div class="gen" style="background:${p.bg}">${ico(p.icon)}<small>${esc(p.name)}</small></div>`; }
+function thumbInner(p){ return p.yt ? `<img src="https://i.ytimg.com/vi/${p.yt}/mqdefault.jpg" alt="" loading="lazy" onerror="this.nextElementSibling.remove();this.outerHTML=genFor('${p.id}')"><span class="play"></span>` : genFor(p.id); }
+const fmt = n => n.toFixed(1).replace('.', lang === 'es' ? ',' : '.');
+function targetRings(){
+  let g = '';
+  for (let r = 10; r >= 1; r--){
+    const rad = r * 12, black = r <= 4;
+    g += `<circle cx="120" cy="120" r="${rad}" fill="${black ? '#111' : '#f4f1e6'}" stroke="${black ? '#eee' : '#222'}" stroke-width=".8"/>`;
+  }
+  g = `<circle cx="120" cy="120" r="120" fill="#f4f1e6" stroke="#222"/>` + g.replace('<circle cx="120" cy="120" r="120"', '<circle cx="120" cy="120" r="119.5"');
+  g += `<circle cx="120" cy="120" r="5" fill="none" stroke="#eee" stroke-width=".8"/>`;
+  for (let n = 1; n <= 8; n++){ const rr = (11 - n) * 12 - 6, c = (11 - n) <= 4 ? '#eee' : '#222';
+    g += `<text x="120" y="${120 - rr + 3}" text-anchor="middle" font-size="7" font-family="Arial" fill="${c}">${n}</text><text x="120" y="${120 + rr + 3}" text-anchor="middle" font-size="7" font-family="Arial" fill="${c}">${n}</text>`; }
+  return g;
+}
+function startRange(w, id){
+  const R = w.querySelector('[data-range]'), cross = R.querySelector('.cross'), tgt = R.querySelector('.tgt'), over = R.querySelector('[data-over]');
+  let px = -1, py = -1, ox = 0, oy = 0, shots = [], running = false, t0 = performance.now();
+  const loop = now => {
+    if (!document.body.contains(R)) return;
+    const t = (now - t0) / 1000, A = 10;
+    ox = Math.sin(t * 1.3) * A + Math.sin(t * 2.9 + 1) * A * .45;
+    oy = Math.cos(t * 1.1) * A * .8 + Math.sin(t * 3.4) * A * .35;
+    if (px >= 0){ cross.style.left = (px + ox) + 'px'; cross.style.top = (py + oy) + 'px'; }
+    requestAnimationFrame(loop);
+  };
+  requestAnimationFrame(loop);
+  const pos = e => { const r = R.getBoundingClientRect(); px = e.clientX - r.left; py = e.clientY - r.top; };
+  R.addEventListener('pointermove', e => { pos(e); if (running) cross.style.display = 'block'; });
+  R.addEventListener('pointerleave', () => { cross.style.display = 'none'; });
+  R.addEventListener('pointerdown', e => {
+    if (!running || e.target.closest('.over')) return;
+    pos(e); cross.style.display = 'block';
+    const r = R.getBoundingClientRect(), tr = tgt.getBoundingClientRect();
+    const sx = px + ox, sy = py + oy;
+    const cx = tr.left - r.left + tr.width / 2, cy = tr.top - r.top + tr.height / 2, unit = tr.width / 2 / 10;
+    const d = Math.hypot(sx - cx, sy - cy);
+    const sc = d >= tr.width / 2 ? 0 : Math.min(10.9, Math.floor((11 - d / unit) * 10) / 10);
+    shots.push(sc);
+    R.querySelectorAll('.hole.last').forEach(h => h.classList.remove('last'));
+    R.insertAdjacentHTML('beforeend', `<span class="hole last" style="left:${sx}px;top:${sy}px"></span><span class="pop" style="left:${sx + 8}px;top:${sy - 20}px">${fmt(sc)}</span>`);
+    const total = shots.reduce((a, b) => a + b, 0);
+    R.querySelector('[data-n]').textContent = shots.length; R.querySelector('[data-s]').textContent = fmt(total);
+    if (shots.length === 10){
+      running = false; cross.style.display = 'none';
+      const best = +(ls.get('bestShoot') || 0), isBest = total > best;
+      if (isBest) ls.set('bestShoot', total.toFixed(1));
+      setTimeout(() => {
+        over.innerHTML = `<div class="box"><h3>${T('result')}: ${fmt(total)}</h3>${isBest ? `<p style="color:#2f8a1c"><b>${T('newBest')}</b></p>` : ''}
+          <div class="series">${shots.map(x => `<span>${fmt(x)}</span>`).join('')}</div><button class="xbtn def" data-again>${T('again')}</button></div>`;
+        over.hidden = false;
+        over.querySelector('[data-again]').addEventListener('click', () => renderWin(id));
+        const stx = w.querySelector('.status span'); if (stx) stx.textContent = `${T('bestLbl')}: ${fmt(Math.max(best, total))}`;
+      }, 500);
+    }
+  });
+  over.querySelector('[data-start]').addEventListener('click', () => { over.hidden = true; running = true; });
+}
+function visibleProjects(st){ return PROJECTS.filter(p => st.filter==='all' || p.cats.includes(st.filter)); }
+function projectPage(st){
+  const p = PROJECTS.find(x=>x.id===st.view);
+  return `<div class="ex">
+    <aside class="tpane">
+      ${tpanel(T('projTasks'), `${p.yt?`<button class="lnk" data-play="${p.id}">${ico('i-media')}${T('watchDemo')}</button>`:''}${p.code?`<a class="lnk" href="${p.code}" ${ext}>${ico('i-github')}${T('viewCode')}</a>`:''}<button class="lnk" data-props="${p.id}">${ico('i-doc')}${T('props')}</button><button class="lnk" data-goto="folder">${ico('i-up')}${T('backToFolder')}</button>`,'main')}
+      ${tpanel(T('otherProj'), PROJECTS.filter(x=>x.id!==p.id).map(x=>`<button class="lnk" data-goto="${x.id}">${ico(x.icon)}${esc(x.name)}</button>`).join(''))}
+    </aside>
+    <div class="mainp"><div class="doc">
+      <div class="dh">${ico(p.icon)}<div><h2>${esc(p.name)}</h2><div class="muted">${esc(L(p.type))}</div></div></div>
+      ${p.yt ? `<button class="hero" data-play="${p.id}"><img src="https://i.ytimg.com/vi/${p.yt}/hqdefault.jpg" alt="" onerror="this.outerHTML=genFor('${p.id}')"><span class="bigplay"></span><span class="cap">▶ ${T('watchVideo')}</span></button>`
+              : `<div class="hero gen-hero">${genFor(p.id)}</div>`}
+      ${p.award?`<span class="chip gold">${ico('i-trophy')}${esc(L(p.award))}</span>`:''}
+      <p>${esc(L(p.desc))}</p>
+      <div>${p.tech.map(t=>`<span class="chip">${esc(t)}</span>`).join('')}</div>
+      <dl class="kv">${p.team?`<dt>${T('team')}</dt><dd>${esc(L(p.team))}</dd>`:''}<dt>${T('code')}</dt><dd>${p.code?`<a href="${p.code}" ${ext}>${p.code.replace('https://','')}</a>`:`<span class="muted">${T('notPublished')}</span>`}</dd>${p.demo?`<dt>${T('demo')}</dt><dd><a href="${p.demo}" ${ext}>${T('ytVideo')}</a></dd>`:''}</dl>
+      <div class="btnrow">${p.yt?`<button class="xbtn def" data-play="${p.id}">▶ ${T('watchDemo')}</button>`:''}${p.code?`<a class="xbtn" href="${p.code}" ${ext}>${ico('i-github')}${T('viewCode')}</a>`:''}<button class="xbtn" data-props="${p.id}">${T('props')}</button><button class="xbtn" data-goto="folder">${ico('i-back')}${T('back')}</button></div>
+    </div></div></div>`;
+}
+function projectMenu(p, id){
+  return [{l:T('open'),bold:1,a:()=>nav(id,p.id)}, ...(p.yt?[{l:T('watchDemo'),icon:'i-media',a:()=>openApp('player',p.id)}]:[]), ...(p.code?[{l:T('viewCode'),href:p.code}]:[]), '-', {l:T('props'),a:()=>openProps(p.id)}];
+}
+function focusJob(win, jid){
+  const el = win.querySelector('#job-' + jid); if (!el) return;
+  el.scrollIntoView({behavior:'smooth', block:'start'}); el.classList.add('flash'); setTimeout(()=>el.classList.remove('flash'), 1400);
+}
+function readmeText(){
+  const line = '='.repeat(56);
+  const parts = [ME.name.toUpperCase(), ME.role, line, '', L(ME.bio), '',
+    '> ' + T('sExp').toUpperCase(), ...JOBS.map(j => `  * ${j.short} — ${L(j.when).replace('<br>',', ')}`), '',
+    '> ' + T('sProj').toUpperCase(), ...PROJECTS.map(p => `  * ${p.name}${p.award?'  [' + L(p.short) + ']':''}`), '',
+    '> ' + T('sStack').toUpperCase(), ...STACK.map(c => `  * ${L(c.name)}: ${c.items.join(', ')}`), '',
+    '> ' + T('sHobbies').toUpperCase(), ...HOBBIES.map(h => `  * ${L(h.name)}`), '',
+    '> ' + T('sEdu').toUpperCase(), ...EDU.map(e => `  * ${L(e.t)}\n    ${L(e.w)}`), '',
+    line, `Email:    ${ME.email}`, `LinkedIn: ${ME.linkedin}`, `GitHub:   ${ME.github}`];
+  return parts.join('\n');
+}
+
+/* ===================================================================
+   GESTOR DE VENTANAS
+   =================================================================== */
+const desktop = $('#desktop'), tasks = $('#tasks');
+const wins = {};
+let z = 10, activeId = null, cascade = 0;
+
+function openApp(key, arg){
+  closeMenu(); closeDD();
+  const id = key === 'props' ? 'props-' + arg : key === 'msg' ? 'msg-' + Date.now() : key;
+  if (wins[id]){
+    const o = wins[id], app = APPS[key];
+    if (arg !== undefined && app.init0){ app.init0(o.state, arg); renderWin(id); }
+    o.w.classList.remove('hidden'); focusWin(id); return o.w;
+  }
+  const app = APPS[key], st = {};
+  app.init0 && app.init0(st, arg);
+  const w = document.createElement('section');
+  w.className = 'win' + (app.dialog ? ' dialog' : ''); w.tabIndex = -1; w.setAttribute('role', 'dialog');
+  desktop.appendChild(w);
+  const t = document.createElement('button'); t.className = 'task';
+  tasks.appendChild(t);
+  wins[id] = { w, t, key, state: st };
+
+  const dw = desktop.clientWidth, dh = desktop.clientHeight;
+  const W = Math.min(app.w, dw - 16), H = Math.min(app.h, dh - 16);
+  const center = app.dialog || key === 'about';
+  const x = center ? (dw - W) / 2 : Math.max(8, Math.min(dw - W - 8, (dw - W) / 2 - 70 + cascade * 26));
+  const y = center ? Math.max(8, (dh - H) / 2 - 20) : Math.max(8, Math.min(dh - H - 8, 26 + cascade * 24));
+  if (!center) cascade = (cascade + 1) % 6;
+  Object.assign(w.style, { width: W + 'px', height: H + 'px', left: x + 'px', top: y + 'px' });
+  if (mobile() && !app.dialog) w.classList.add('max');
+
+  w.addEventListener('pointerdown', () => focusWin(id));
+  t.addEventListener('click', () => {
+    if (w.classList.contains('hidden') || activeId !== id) { w.classList.remove('hidden'); focusWin(id); } else minimize(id);
+  });
+  renderWin(id);
+  focusWin(id);
+  return w;
+}
+
+function renderWin(id){
+  const o = wins[id]; if (!o) return;
+  const app = APPS[o.key], st = o.state, w = o.w;
+  const title = app.title(st), icon = app.winIcon ? app.winIcon(st) : app.icon;
+  const scroll = w.querySelector('.content')?.scrollTop || 0;
+  const menus = app.menus ? app.menus(id, st) : null;
+  w.setAttribute('aria-label', title);
+  w.innerHTML = `
+    <div class="titlebar">${ico(icon)}<span class="t">${esc(title)}</span>
+      ${app.dialog ? (app.help ? '<button class="wb help" data-a="help" aria-label="?">?</button>' : '') : '<button class="wb" data-a="min" aria-label="_"><svg width="12" height="12"><use href="#g-min"/></svg></button>'}
+      ${app.dialog || app.noMax ? '' : '<button class="wb" data-a="max" aria-label="□"><svg width="12" height="12"><use href="#g-max"/></svg></button>'}
+      <button class="wb close" data-a="close" aria-label="✕"><svg width="12" height="12"><use href="#g-close"/></svg></button></div>
+    <div class="frame">
+      ${menus ? `<div class="menubar">${menus.map((m,i)=>`<button class="mbi" data-m="${i}">${esc(m[0])}</button>`).join('')}</div>` : ''}
+      ${app.quick ? `<div class="toolbar"><button class="tbb" disabled>${ico('i-back')}<span class="lbl">${T('back')}</span></button><button class="tbb" disabled>${ico('i-fwd')}<span class="lbl">${T('fwd')}</span></button><span class="tsep"></span>${app.quick.map(([k,l,i])=>`<button class="tbb" data-open="${k}">${ico(i)}<span class="lbl">${T(l)}</span></button>`).join('')}</div>` : ''}
+      ${app.toolbar ? `<div class="toolbar">
+          <button class="tbb" data-nav="back" ${st.hist.length?'':'disabled'}>${ico('i-back')}<span class="lbl">${T('back')}</span></button>
+          <button class="tbb" data-nav="fwd" ${st.fwd.length?'':'disabled'}>${ico('i-fwd')}</button>
+          <button class="tbb" data-nav="up" ${(st.view==='folder'||st.view==='home')?'disabled':''}>${ico('i-up')}</button>
+          <span class="tsep"></span>
+          ${o.key==='projects' ? `<button class="tbb" data-nav="views">${ico('i-views')}<span class="lbl">${T('views')}</span></button>` : o.key==='stack' ? `<button class="tbb" data-classic>${ico('i-views')}<span class="lbl">${st.classic?T('byCat'):T('classic')}</span></button>` : ''}
+        </div>` : ''}
+      ${app.path ? `<div class="addr">${T('address')}<div class="box">${ico(icon)}<span>${esc(app.path(st))}</span></div><button class="go" data-nav="refresh">${ico('i-go')}${T('go')}</button></div>` : ''}
+      <div class="content${app.beige ? ' beige' : ''}">${app.body(st, id)}</div>
+      ${app.noStatus ? '' : `<div class="status">${(app.status ? app.status(st) : ['']).map(s=>`<span>${esc(s)}</span>`).join('')}<span style="flex:0 0 120px">${ico('i-globe','','width:14px;height:14px;margin-right:4px')}Internet</span></div>`}
+    </div>`;
+  w.querySelector('.content').scrollTop = scroll;
+
+  // botones de la barra de título
+  $$('.wb', w).forEach(b => b.addEventListener('click', e => {
+    e.stopPropagation();
+    ({ min:()=>minimize(id), max:()=>w.classList.toggle('max'), close:()=>closeWin(id), help:()=>openApp('about') })[b.dataset.a]();
+  }));
+  const tb = w.querySelector('.titlebar');
+  tb.addEventListener('dblclick', e => { if (!e.target.closest('.wb') && !app.dialog && !app.noMax) w.classList.toggle('max'); });
+  tb.addEventListener('pointerdown', e => {
+    if (e.target.closest('.wb') || w.classList.contains('max') || e.button) return;
+    e.preventDefault(); focusWin(id);
+    const sx = e.clientX, sy = e.clientY, ox = w.offsetLeft, oy = w.offsetTop;
+    tb.setPointerCapture(e.pointerId);
+    const mv = ev => {
+      w.style.left = Math.min(desktop.clientWidth - 80, Math.max(80 - w.offsetWidth, ox + ev.clientX - sx)) + 'px';
+      w.style.top = Math.min(desktop.clientHeight - 30, Math.max(0, oy + ev.clientY - sy)) + 'px';
+    };
+    const up = () => { tb.removeEventListener('pointermove', mv); tb.removeEventListener('pointerup', up); tb.removeEventListener('pointercancel', up); };
+    tb.addEventListener('pointermove', mv); tb.addEventListener('pointerup', up); tb.addEventListener('pointercancel', up);
+  });
+
+  // barra de menús
+  if (menus) $$('.mbi', w).forEach(b => {
+    const open = () => { const r = b.getBoundingClientRect(); showDD(menus[+b.dataset.m][1], r.left, r.bottom, b); };
+    b.addEventListener('click', e => { e.stopPropagation(); (ddOpen && ddOpen.btn === b) ? closeDD() : open(); });
+    b.addEventListener('mouseenter', () => { if (ddOpen && ddOpen.btn && ddOpen.btn !== b && ddOpen.btn.closest('.win') === w) open(); });
+  });
+  // barra de herramientas
+  $$('[data-nav]', w).forEach(b => b.addEventListener('click', () => {
+    const a = b.dataset.nav;
+    if (a === 'back') goBack(id); else if (a === 'fwd') goFwd(id);
+    else if (a === 'up') nav(id, o.key === 'stack' ? 'home' : 'folder');
+    else if (a === 'views') { st.mode = {thumbs:'icons',icons:'details',details:'thumbs'}[st.mode] || 'thumbs'; renderWin(id); }
+    else if (a === 'refresh') renderWin(id);
+  }));
+  // paneles plegables
+  $$('[data-tog]', w).forEach(b => b.addEventListener('click', () => b.parentElement.classList.toggle('closed')));
+  $$('[data-close]', w).forEach(b => b.addEventListener('click', () => closeWin(id)));
+  wireActions(w);
+  app.init && app.init(w, st, id);
+
+  o.t.innerHTML = `${ico(icon)}<span>${esc(title)}</span>`; o.t.title = title;
+}
+
+function nav(id, view){ const st = wins[id].state; if (st.view === view) return; st.hist.push(st.view); st.fwd = []; st.view = view; st.sel = null; renderWin(id); wins[id].w.querySelector('.content').scrollTop = 0; }
+function goBack(id){ const st = wins[id].state; if (!st.hist.length) return; st.fwd.push(st.view); st.view = st.hist.pop(); renderWin(id); }
+function goFwd(id){ const st = wins[id].state; if (!st.fwd.length) return; st.hist.push(st.view); st.view = st.fwd.pop(); renderWin(id); }
+function openProps(pid){ if (pid) openApp('props', pid); }
+
+function focusWin(id){
+  if (!wins[id]) return;
+  activeId = id;
+  Object.entries(wins).forEach(([k, o]) => { const on = k === id; o.w.classList.toggle('active', on); o.t.classList.toggle('active', on); });
+  const o = wins[id]; o.w.style.zIndex = ++z;
+  if (!o.w.contains(document.activeElement)) o.w.focus({ preventScroll: true });
+}
+function minimize(id){ const o = wins[id]; o.w.classList.add('hidden'); o.t.classList.remove('active'); if (activeId === id) activateTop(); }
+function closeWin(id){ const o = wins[id]; if (!o) return; o.w.remove(); o.t.remove(); delete wins[id]; closeDD(); if (activeId === id) activateTop(); }
+function activateTop(){
+  activeId = null;
+  const vis = Object.entries(wins).filter(([, o]) => !o.w.classList.contains('hidden')).sort((a, b) => b[1].w.style.zIndex - a[1].w.style.zIndex);
+  if (vis.length) focusWin(vis[0][0]);
+}
+function wireActions(root){
+  $$('[data-open]', root).forEach(b => b.addEventListener('click', () => openApp(b.dataset.open, b.dataset.arg)));
+  $$('[data-simple]', root).forEach(b => b.addEventListener('click', showSimple));
+}
+
+/* ===================================================================
+   ESCRITORIO, MENÚ INICIO, BANDEJA
+   =================================================================== */
+const DESK = [
+  { app:'about', lab:'about' }, { app:'cv', lab:'cv' }, { app:'projects', lab:'projects' }, { app:'hobbies', lab:'hobbies' }, { app:'mail', lab:'contactMe' },
+];
+function renderDesktop(){
+  $('#icons').innerHTML = '';
+  DESK.forEach(d => {
+    const el = document.createElement(d.href ? 'a' : 'button');
+    el.className = 'dicon';
+    el.innerHTML = `${ico(d.icon || APPS[d.app].icon)}<span>${esc(T(d.lab))}</span>`;
+    if (d.href){ el.href = d.href; el.target = '_blank'; el.rel = 'noopener'; }
+    else el.addEventListener('click', () => d.simple ? showSimple() : openApp(d.app));
+    el.addEventListener('pointerdown', () => { $$('.dicon').forEach(i => i.classList.remove('sel')); el.classList.add('sel'); });
+    $('#icons').appendChild(el);
+  });
+  $('#bin').innerHTML = `${ico('i-bin')}<span>${T('bin')}</span>`;
+}
+$('#bin').addEventListener('click', () => openApp('bin'));
+desktop.addEventListener('pointerdown', e => { if (e.target === desktop) $$('.dicon').forEach(i => i.classList.remove('sel')); });
+desktop.addEventListener('contextmenu', e => {
+  if (e.target.closest('.win')) return;
+  e.preventDefault();
+  showDD([{l:T('refresh'),a:refreshDesk},'-',...langItems(),'-',{l:T('simple'),a:showSimple},{l:T('run'),a:()=>openApp('run')},'-',{l:T('props'),a:()=>openApp('display')}], e.clientX, e.clientY);
+});
+function refreshDesk(){ desktop.classList.add('refresh'); setTimeout(() => desktop.classList.remove('refresh'), 120); }
+
+function renderStart(){
+  const left = [['about','aboutSub'],['projects','projSub']], recent = [['cv','cvSub'],['hobbies','hobbiesSub'],['exp','expSub'],['stack','cplSub','cpl'],['awards','awardsSub'],['mail','mailSub']];
+  const item = ([k,sub,lab]) => `<button class="mi" data-open="${k}">${ico(APPS[k].icon)}<span><b>${T(lab||k)}</b>${sub?`<small>${T(sub)}</small>`:''}</span></button>`;
+  $('#mHead').innerHTML = avatar() + 'Cristina Caballero Rivas';
+  $('#mLeft').innerHTML = left.map(item).join('') + '<div class="mline"></div>' + recent.map(item).join('') +
+    `<div class="mline"></div><div class="allp"><button class="mi" id="allBtn">${T('allProg')}<span class="gr"><svg><use href="#i-arrow"/></svg></span></button></div>`;
+  $('#mRight').innerHTML = `
+    <button class="mi" data-open="projects">${ico('i-folder')}${T('projects')}</button>
+    <button class="mi" data-open="exp">${ico('i-briefcase')}${T('exp')}</button>
+    <button class="mi" data-open="awards">${ico('i-trophy')}${T('awards')}</button>
+    <div class="mline"></div>
+    <a class="mi" href="${ME.github}" ${ext}>${ico('i-github')}GitHub</a>
+    <a class="mi" href="${ME.linkedin}" ${ext}>${ico('i-linkedin')}LinkedIn</a>
+    <a class="mi" href="mailto:${ME.email}">${ico('i-mail')}Email</a>
+    <div class="mline"></div>
+    <button class="mi" data-open="stack">${ico('i-cpl')}${T('cpl')}</button>
+    <button class="mi" id="mLang">${ico('i-globe')}${lang==='es'?'English':'Español'}</button>
+    <div class="mline"></div>
+    <button class="mi" data-open="about">${ico('i-help')}${T('help')}</button>
+    <button class="mi" data-simple>${ico('i-doc')}${T('simple')}</button>
+    <button class="mi" data-open="run">${ico('i-run')}${T('run')}</button>`;
+  wireActions($('#menu'));
+  $('#mLang').addEventListener('click', () => { setLang(lang === 'es' ? 'en' : 'es'); });
+  $('#allBtn').addEventListener('mouseenter', showAll);
+  $('#allBtn').addEventListener('click', showAll);
+  $('#allprog').innerHTML = ['about','cv','projects','hobbies','exp','stack','awards','mail','readme','bin','run'].map(k=>`<button class="mi" data-open="${k}">${ico(APPS[k].icon)}${T(k==='stack'?'cpl':k==='shoot'?'game':k)}</button>`).join('') +
+    `<div class="mline"></div><a class="mi" href="${ME.github}" ${ext}>${ico('i-github')}GitHub</a><a class="mi" href="${ME.linkedin}" ${ext}>${ico('i-linkedin')}LinkedIn</a>`;
+  wireActions($('#allprog'));
+}
+function showAll(){
+  const r = $('#allBtn').getBoundingClientRect(), ap = $('#allprog');
+  ap.classList.add('on'); $('#allBtn').classList.add('open');
+  const h = ap.offsetHeight;
+  ap.style.left = Math.min(r.right - 4, innerWidth - ap.offsetWidth) + 'px';
+  ap.style.top = Math.max(0, r.bottom - h) + 'px';
+}
+function closeMenu(){ $('#menu').classList.remove('on'); $('#start').classList.remove('on'); $('#allprog').classList.remove('on'); $('#allBtn')?.classList.remove('open'); }
+$('#start').addEventListener('click', e => { e.stopPropagation(); closeDD(); const on = !$('#menu').classList.contains('on'); closeMenu(); if (on){ $('#menu').classList.add('on'); $('#start').classList.add('on'); } });
+document.addEventListener('pointerdown', e => { if (!e.target.closest('#menu,#start,#allprog')) closeMenu(); });
+$('#menu').addEventListener('mouseover', e => { if (!e.target.closest('#allBtn') && e.target.closest('.mi')) { $('#allprog').classList.remove('on'); $('#allBtn')?.classList.remove('open'); } });
+$('#menu').addEventListener('click', e => { if (e.target.closest('a.mi')) closeMenu(); });
+$('#allprog').addEventListener('click', e => { if (e.target.closest('.mi')) closeMenu(); });
+
+$('#qlDesk').addEventListener('click', () => { const any = Object.values(wins).some(o => !o.w.classList.contains('hidden')); Object.keys(wins).forEach(id => any ? minimize(id) : (wins[id].w.classList.remove('hidden'))); if (!any) activateTop(); });
+$('#qlGh').href = ME.github; $('#qlLi').href = ME.linkedin;
+$('#langBtn').addEventListener('click', e => { e.stopPropagation(); const r = $('#langBtn').getBoundingClientRect(); showDD(langItems(), r.left - 60, r.top - 80); });
+
+/* teclado */
+document.addEventListener('keydown', e => {
+  if (e.key !== 'Escape') return;
+  if (ddOpen) return closeDD();
+  if ($('#simple').classList.contains('on')) return hideSimple();
+  if ($('#menu').classList.contains('on')) return closeMenu();
+  if ($('#shutdown').classList.contains('on')) return sd('cancel');
+  if (activeId) closeWin(activeId);
+});
+
+/* globo */
+function balloon(on){ $('#balloon').classList.toggle('on', on); }
+$('#balloon').addEventListener('click', e => { balloon(false); });
+function msn(on){ $('#msn').classList.toggle('on', on); }
+$('#msn').addEventListener('click', e => { if (e.target.closest('#msnX,#msnBlock')) return msn(false); msn(false); openApp('mail'); });
+$('#trayMsn').addEventListener('click', () => msn(!$('#msn').classList.contains('on')));
+function setCRT(on){ document.body.classList.toggle('crt', on); ls.set('crt', on ? '1' : '0'); }
+$('#trayCrt').addEventListener('click', () => setCRT(!document.body.classList.contains('crt')));
+setCRT(ls.get('crt') !== '0');
+function printCV(){ buildSimple(); document.body.classList.add('printing'); window.print(); setTimeout(() => document.body.classList.remove('printing'), 500); }
+$('#trayInfo').addEventListener('click', () => balloon(!$('#balloon').classList.contains('on')));
+
+/* reloj */
+function tick(){ const d = new Date(), loc = lang === 'es' ? 'es-ES' : 'en-US'; $('#clock').textContent = d.toLocaleTimeString(loc, {hour:'numeric', minute:'2-digit'}); $('#clock').title = d.toLocaleDateString(loc, {weekday:'long', day:'numeric', month:'long', year:'numeric'}); }
+setInterval(tick, 10000);
+
+/* apagar / cerrar sesión */
+function sd(a){
+  $('#shutdown').classList.remove('on'); document.body.classList.remove('dim');
+  if (a === 'restart') location.reload();
+  if (a === 'off' || a === 'standby'){ $('#blackMsg').textContent = T(a === 'off' ? 'offMsg' : 'standbyMsg'); $('#black').classList.add('on'); }
+}
+$('#bOff').addEventListener('click', () => { closeMenu(); document.body.classList.add('dim'); $('#shutdown').classList.add('on'); $('[data-sd=cancel]').focus(); });
+$$('[data-sd]').forEach(b => b.addEventListener('click', () => sd(b.dataset.sd)));
+$('#black').addEventListener('click', () => { $('#black').classList.remove('on'); showWelcome(); });
+$('#bLogoff').addEventListener('click', () => { closeMenu(); Object.keys(wins).forEach(closeWin); showWelcome(); });
+
+function showWelcome(){ $('#loginSub').textContent = T('loginSub'); $('#welcome').classList.add('on'); setTimeout(()=>$('#login').focus(), 50); }
+let booted = false;
+function login(){
+  if ($('#loginSub').textContent === T('loading')) return;
+  $('#loginSub').textContent = T('loading');
+  setTimeout(() => {
+    $('#welcome').classList.remove('on');
+    if (!booted || !Object.keys(wins).length) openApp('about');
+    booted = true;
+    if (!ss.get('balloon')) { setTimeout(() => { balloon(true); setTimeout(() => balloon(false), 8000); }, 900); setTimeout(() => { msn(true); setTimeout(() => msn(false), 12000); }, 9500); ss.set('balloon','1'); }
+  }, 650);
+}
+$('#login').addEventListener('click', login);
+$$('#welcome [data-lang]').forEach(b => b.addEventListener('click', () => setLang(b.dataset.lang)));
+
+/* ejecutar */
+function runCommand(v){
+  const c = v.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/\.(exe|txt)$/,'');
+  const map = { proyectos:'projects', projects:'projects', 'mis proyectos':'projects', explorer:'projects', experiencia:'exp', experience:'exp', cv:'cv', resume:'cv', curriculum:'cv',
+    stack:'stack', 'panel de control':'stack', control:'stack', logros:'awards', awards:'awards', formacion:'awards', education:'awards',
+    contacto:'mail', contact:'mail', mail:'mail', correo:'mail', leeme:'readme', readme:'readme', notepad:'readme', bloc:'readme',
+    about:'about', sobre:'about', aficiones:'hobbies', hobbies:'hobbies',  'sobre mi':'about', papelera:'bin', bin:'bin', winver:'aboutos' };
+  if (map[c]) return openApp(map[c]);
+  if (c === 'github') return window.open(ME.github, '_blank', 'noopener');
+  if (c === 'linkedin') return window.open(ME.linkedin, '_blank', 'noopener');
+  if (c === 'english' || c === 'en' || c === 'ingles') return setLang('en');
+  if (c === 'espanol' || c === 'es' || c === 'spanish') return setLang('es');
+  if (c === 'simple') return showSimple();
+  openApp('msg', { title: v, text: T('notFound', v), icon: 'i-error' });
+}
+
+/* fondo de pantalla */
+const WALLS = ['bliss','blue','sunset'];
+let wallpaper = WALLS.includes(ls.get('wall')) ? ls.get('wall') : 'bliss';
+let hasPhoto = false, hasFace = false;
+/* ---- Fondo: cielo y colina de Windows + dibujos estilo Paint por encima ---- */
+function bumpyCloud(cx, cy, w, h, n){
+  // contorno de nube hecho con "bultos" (arcos), como dibujado a mano
+  const pts = [];
+  for (let i = 0; i < n; i++){ const a = Math.PI + (i / (n - 1)) * Math.PI; pts.push([cx + Math.cos(a) * w / 2, cy + Math.sin(a) * h / 2 * (i % 2 ? 1.15 : .9)]); }
+  let d = `M${cx - w / 2} ${cy}`;
+  pts.forEach(([x, y], i) => { if (!i) return; const r = Math.hypot(x - pts[i-1][0], y - pts[i-1][1]) / 1.7; d += ` A${r.toFixed(1)} ${r.toFixed(1)} 0 0 1 ${x.toFixed(1)} ${y.toFixed(1)}`; });
+  d += ` Q${cx + w / 2 + 6} ${cy + h * .32} ${cx + w * .25} ${cy + h * .28} Q${cx} ${cy + h * .4} ${cx - w * .25} ${cy + h * .3} Q${cx - w / 2 - 8} ${cy + h * .3} ${cx - w / 2} ${cy}Z`;
+  return d;
+}
+function zigzag(x0, x1, y, hgt, step){ let d = `M${x0} ${y}`; for (let x = x0; x < x1; x += step) d += ` L${x + step / 2} ${y - hgt * (0.6 + ((x * 7) % 5) / 10)} L${x + step} ${y}`; return d; }
+function skySVG(){
+  const cloud = '<circle cx="0" cy="0" r="62"/><circle cx="66" cy="-34" r="78"/><circle cx="150" cy="-12" r="66"/><circle cx="214" cy="14" r="48"/><circle cx="-58" cy="22" r="44"/><circle cx="36" cy="32" r="60"/><circle cx="120" cy="38" r="58"/><ellipse cx="78" cy="56" rx="170" ry="28"/>';
+  const C = [[1430,500,.62],[1700,760,.3],[330,250,.38],[1120,180,.3]];
+  const hill = 'M0 820C240 730 470 668 730 664S1240 715 1500 790 1820 868 1920 878V1200H0Z';
+  const name = (x,y,fill,op) => `<text x="${x}" y="${y}" fill="${fill}" opacity="${op}">CRISTINA</text>`;
+  return `<svg class="wl-sky" viewBox="0 0 1920 1200" preserveAspectRatio="xMidYMid slice">
+  <defs>
+    <linearGradient id="wsky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0b4ac2"/><stop offset=".25" stop-color="#2470dc"/><stop offset=".5" stop-color="#5aa1ef"/><stop offset=".66" stop-color="#a6d1fb"/><stop offset=".74" stop-color="#dff0ff"/></linearGradient>
+    <radialGradient id="cw" cx=".4" cy=".25" r=".8"><stop offset="0" stop-color="#fff"/><stop offset=".55" stop-color="#fbfdff"/><stop offset="1" stop-color="#d9e6f5"/></radialGradient>
+    <g id="cl">${cloud}</g>
+    <filter id="puff" x="-30%" y="-60%" width="160%" height="220%"><feTurbulence type="fractalNoise" baseFrequency=".016" numOctaves="4" seed="8" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="60" xChannelSelector="R" yChannelSelector="G" result="d"/><feGaussianBlur in="d" stdDeviation="3.5"/></filter>
+    <filter id="shade" x="-30%" y="-60%" width="160%" height="220%"><feTurbulence type="fractalNoise" baseFrequency=".016" numOctaves="4" seed="8" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="60" xChannelSelector="R" yChannelSelector="G" result="d"/><feGaussianBlur in="d" stdDeviation="10"/></filter>
+    <filter id="cirrus" x="-20%" y="-300%" width="140%" height="700%"><feTurbulence type="fractalNoise" baseFrequency=".004 .04" numOctaves="3" seed="5" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="70" xChannelSelector="R" yChannelSelector="G"/><feGaussianBlur stdDeviation="9"/></filter>
+    <radialGradient id="whill" cx=".35" cy="0" r="1.15"><stop offset="0" stop-color="#a8f04a"/><stop offset=".14" stop-color="#7ed22c"/><stop offset=".34" stop-color="#55b018"/><stop offset=".56" stop-color="#3c9410"/><stop offset=".8" stop-color="#2a740a"/><stop offset="1" stop-color="#1a5406"/></radialGradient>
+    <linearGradient id="wfar" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#9ccd74"/><stop offset=".45" stop-color="#63a040"/><stop offset="1" stop-color="#3e7624"/></linearGradient>
+    <linearGradient id="haze" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#e8f5ff" stop-opacity="0"/><stop offset=".5" stop-color="#e8f5ff" stop-opacity=".45"/><stop offset="1" stop-color="#e8f5ff" stop-opacity="0"/></linearGradient>
+    <filter id="grass" x="0" y="0" width="100%" height="100%"><feTurbulence type="fractalNoise" baseFrequency=".95 .08" numOctaves="3" seed="21"/><feColorMatrix values="0 0 0 0 .04  0 0 0 0 .19  0 0 0 0 .02  0 0 0 1.5 -.6"/></filter>
+    <filter id="patch" x="0" y="0" width="100%" height="100%"><feTurbulence type="fractalNoise" baseFrequency=".003 .008" numOctaves="3" seed="4"/><feColorMatrix values="0 0 0 0 .78  0 0 0 0 .9  0 0 0 0 .25  0 0 0 1.8 -.85"/></filter>
+    <filter id="bump" x="0" y="0" width="100%" height="100%"><feTurbulence type="fractalNoise" baseFrequency=".018 .05" numOctaves="4" seed="13" result="h"/><feDiffuseLighting in="h" surfaceScale="2.5" lighting-color="#fff"><feDistantLight azimuth="235" elevation="58"/></feDiffuseLighting></filter>
+    <filter id="soft"><feGaussianBlur stdDeviation="5"/></filter>
+    <filter id="nblur"><feGaussianBlur stdDeviation="2.5"/></filter>
+    <clipPath id="hc"><path d="${hill}"/></clipPath>
+  </defs>
+  <rect width="1920" height="1200" fill="url(#wsky)"/>
+  <g fill="#fff" filter="url(#cirrus)" opacity=".5"><ellipse cx="480" cy="390" rx="420" ry="14"/><ellipse cx="1380" cy="640" rx="480" ry="11"/><ellipse cx="880" cy="250" rx="300" ry="8"/></g>
+  <g fill="#92aacd" filter="url(#shade)" opacity=".7">${C.map(([x,y,k])=>`<use href="#cl" transform="translate(${x} ${y + 18*k}) scale(${k})"/>`).join('')}</g>
+  <g fill="url(#cw)" filter="url(#puff)">${C.map(([x,y,k])=>`<use href="#cl" transform="translate(${x} ${y}) scale(${k})"/>`).join('')}</g>
+  <path d="M560 880C880 770 1240 728 1560 742S1880 776 1920 784V1200H560Z" fill="url(#wfar)"/>
+  <rect y="690" width="1920" height="240" fill="url(#haze)"/>
+  <path d="${hill}" fill="url(#whill)"/>
+
+  <g clip-path="url(#hc)">
+    <rect y="620" width="1920" height="580" filter="url(#bump)" style="mix-blend-mode:multiply" opacity=".22"/>
+    <rect y="620" width="1920" height="580" filter="url(#patch)" opacity=".18"/>
+    <rect y="620" width="1920" height="580" filter="url(#grass)" opacity=".55"/>
+    <path d="${hill}" fill="none" stroke="#e4ffa8" stroke-width="10" opacity=".35" filter="url(#soft)"/>
+  </g>
+  <g transform="translate(980 1118) scale(1 .6) skewX(-6)" font-family="'Arial Black','Arial Bold',Arial,sans-serif" font-weight="900" font-size="230" text-anchor="middle" letter-spacing="10">
+    <g filter="url(#nblur)">${name(-6,-8,'#0f3604',.8)}${name(6,8,'#d4f79a',.45)}</g>
+    ${name(0,0,'#2f7410',.92)}
+  </g></svg>`;
+}
+/* ---- Dibujo de Cristina: figura de palos estilo Paint. Cambia aquí los colores para que se parezca más ---- */
+const ME_DRAW = { hair:'#6b3a1a', skin:'#ffe0c4', dress:'#ff4080', shoes:'#000' };
+function drawSVG(){
+  const hi = lang === 'es' ? '¡Hola! Soy Cristina' : "Hi! I'm Cristina";
+  const c = ME_DRAW;
+  const face = hasFace
+    ? `<image href="cara.png" x="-40" y="-46" width="80" height="92" preserveAspectRatio="xMidYMid slice" clip-path="url(#faceClip)"/>`
+    : `<circle cx="-13" cy="-4" r="4.5" fill="#000" stroke="none"/><circle cx="13" cy="-4" r="4.5" fill="#000" stroke="none"/>
+       <path d="M-14 12q14 14 28 0" stroke-width="4"/>
+       <circle cx="-24" cy="8" r="6" fill="#ff9aa8" stroke="none"/><circle cx="24" cy="8" r="6" fill="#ff9aa8" stroke="none"/>`;
+  return `<svg class="wl-draw" viewBox="0 0 300 470">
+  <defs>
+    <filter id="wob2" x="-10%" y="-10%" width="120%" height="120%"><feTurbulence type="turbulence" baseFrequency=".045" numOctaves="2" seed="9" result="t"/><feDisplacementMap in="SourceGraphic" in2="t" scale="5" xChannelSelector="R" yChannelSelector="G"/></filter>
+    <clipPath id="faceClip"><circle r="38"/></clipPath>
+  </defs>
+  <g filter="url(#wob2)" fill="none" stroke="#000" stroke-width="5" stroke-linecap="round" stroke-linejoin="round">
+    <!-- bocadillo -->
+    <path d="M14 14h200q14 0 14 14v34q0 14-14 14h-62l-24 28 4-28h-118q-14 0-14-14v-34q0-14 14-14z" fill="#fff"/>
+    <!-- melena por detrás -->
+    <path d="M118 160q-10-58 50-60q60 2 50 60l6 70q-22 8-32-6l-4-40h-40l-4 40q-10 14-32 6z" fill="${c.hair}"/>
+    <!-- cara -->
+    <g transform="translate(168 168)">
+      <circle r="38" fill="${c.skin}"/>
+      ${face}
+      <circle r="38"/>
+      <path d="M-38 -6q4-34 38-34q34 0 38 34q-14-18-38-20q-24 2-38 20z" fill="${c.hair}" stroke-width="4"/>
+    </g>
+    <!-- cuerpo de palo y falda -->
+    <path d="M168 206v40"/>
+    <path d="M168 236l-44 76h88z" fill="${c.dress}"/>
+    <!-- brazos de palo -->
+    <path d="M168 250l-58 52"/>
+    <path d="M168 250l74-18l24-50"/>
+    <path d="M276 170q8 6 2 14M286 162q12 10 4 26" stroke-width="3"/>
+    <!-- piernas de palo y zapatos -->
+    <path d="M150 312l-14 100M186 312l14 100"/>
+    <path d="M136 412h-22M200 412h22" stroke="${c.shoes}" stroke-width="9"/>
+    <!-- suelo -->
+    <path d="M40 432q60-6 120 0t120-2" stroke-width="3"/>
+  </g>
+  <text x="121" y="52" text-anchor="middle" font-family="'Comic Sans MS','Chalkboard SE','Segoe Print','Marker Felt',Tahoma,sans-serif" font-size="21" fill="#000">${hi}</text>
+</svg>`;
+}
+function renderWall(){ $('#wallLayer').innerHTML = skySVG(); }
+function applyWall(){
+  desktop.classList.remove('wp-blue','wp-sunset');
+  $('#wallLayer').hidden = wallpaper !== 'bliss';
+  if (wallpaper !== 'bliss') desktop.classList.add('wp-' + wallpaper);
+}
+function setWallpaper(k){ wallpaper = k; ls.set('wall', k); applyWall(); }
+function avatar(cls=''){ return hasPhoto ? `<img class="ico photo ${cls}" src="foto.jpg" alt="Cristina">` : ico('i-user', cls); }
+const probe = (src, ok) => { const i = new Image(); i.onload = ok; i.src = src; };
+probe('foto.jpg', () => { hasPhoto = true; setLang(lang); });
+
+
+
+/* ===================================================================
+   VERSIÓN SIMPLE
+   =================================================================== */
+function buildSimple(){
+  $('#simple').innerHTML = `
+    <div class="bar"><span>${T('simpleBar')}</span><div><button class="xbtn" id="sLang">${lang==='es'?'English':'Español'}</button><button class="xbtn def" id="back">${T('backToDesktop')}</button></div></div>
+    <div class="wrap" lang="${lang}">
+      <h1>${ME.name}</h1><p class="sub">${ME.role}</p><p>${L(ME.bio)}</p>
+      <p class="links"><a href="mailto:${ME.email}">${ME.email}</a><a href="${ME.linkedin}" ${ext}>LinkedIn</a><a href="${ME.github}" ${ext}>GitHub</a></p>
+      <h2>${T('sExp')}</h2>
+      ${JOBS.map(j=>`<h3>${esc(j.title)}</h3><div class="meta">${esc(L(j.org))} · ${L(j.when).replace('<br>',' · ')}</div>${j.text?`<p>${L(j.text)}</p>`:''}${j.bullets?`<ul>${L(j.bullets).map(b=>`<li>${b}</li>`).join('')}</ul>`:''}`).join('')}
+      <h2>${T('sProj')}</h2>
+      ${PROJECTS.map(p=>`<h3>${p.code?`<a href="${p.code}" ${ext}>${esc(p.name)}</a>`:esc(p.name)}</h3>${p.award?`<div class="meta">🏆 ${esc(L(p.award))}</div>`:''}<p>${esc(L(p.desc))} ${p.demo?`<a href="${p.demo}" ${ext}>${T('watchDemo')}</a>`:''}</p>`).join('')}
+      <h2>${T('sStack')}</h2><ul>${STACK.map(c=>`<li><b>${esc(L(c.name))}:</b> ${c.items.join(', ')}</li>`).join('')}</ul>
+      <h2>${T('sAwards')}</h2><ul>${AWARDS.map(a=>`<li><b>${esc(L(a.t))}</b>: ${esc(L(a.d))}</li>`).join('')}</ul>
+      <h2>${T('sHobbies')}</h2>${HOBBIES.map(h=>`<h3>${esc(L(h.name))}</h3><p>${esc(L(h.text))}</p>`).join('')}
+      <h2>${T('sEdu')}</h2>${EDU.map(e=>`<h3>${esc(L(e.t))}</h3><div class="meta">${esc(L(e.w))}</div><p>${esc(L(e.d))}</p>`).join('')}
+    </div>`;
+  $('#back').addEventListener('click', hideSimple);
+  $('#sLang').addEventListener('click', () => setLang(lang === 'es' ? 'en' : 'es'));
+}
+function showSimple(){ closeMenu(); closeDD(); $('#simple').classList.add('on'); $('#simple').scrollTop = 0; if (location.hash !== '#simple') history.replaceState(null, '', location.pathname + location.search + '#simple'); }
+function hideSimple(){ $('#simple').classList.remove('on'); history.replaceState(null, '', location.pathname + location.search); if (!Object.keys(wins).length && !$('#welcome').classList.contains('on')) openApp('about'); }
+
+/* ===================================================================
+   IDIOMA
+   =================================================================== */
+function setLang(l){
+  lang = l; ls.set('lang', l); closeDD();
+  document.documentElement.lang = l;
+  $$('[data-i]').forEach(el => el.textContent = T(el.dataset.i));
+  $$('#welcome [data-lang]').forEach(b => b.classList.toggle('on', b.dataset.lang === l));
+  if ($('#welcome').classList.contains('on') && $('#loginSub').textContent !== T('loading')) $('#loginSub').textContent = T('loginSub');
+  $('#langBtn').innerHTML = `${ico('i-globe','','width:12px;height:12px')}${l.toUpperCase()}`; $('#langBtn').title = T('langTip');
+  $('#qlDesk').title = T('showDesktop');
+  $('#loginAv').innerHTML = avatar(); $('#msnAv').innerHTML = avatar(); $('#bootSub').textContent = ME.role; $('#trayCrt').title = T('crt'); $('#trayMsn').title = 'Messenger'; renderWall();
+  renderDesktop(); renderStart(); buildSimple(); tick();
+  Object.keys(wins).forEach(renderWin);
+}
+
+/* ===================================================================
+   ARRANQUE
+   =================================================================== */
+setWallpaper(wallpaper);
+setLang(lang);
+if (location.hash === '#simple') { booted = true; showSimple(); }
+else if (ss.get('booted')) { booted = true; openApp('about'); }
+else {
+  ss.set('booted', '1');
+  $('#boot').classList.add('on');
+  const endBoot = () => { if (!$('#boot').classList.contains('on')) return; $('#boot').classList.remove('on'); showWelcome(); setTimeout(() => { if ($('#welcome').classList.contains('on') && !booted) login(); }, 3000); };
+  $('#boot').addEventListener('click', endBoot);
+  setTimeout(endBoot, 2400);
+}
+
+addEventListener('resize', () => {
+  Object.values(wins).forEach(({ w }) => {
+    if (mobile() && !w.classList.contains('dialog')) { w.classList.add('max'); return; }
+    w.style.left = Math.max(0, Math.min(w.offsetLeft, desktop.clientWidth - 80)) + 'px';
+    w.style.top = Math.max(0, Math.min(w.offsetTop, desktop.clientHeight - 30)) + 'px';
+  });
+});
+</script>
+<noscript><div style="position:fixed;inset:0;background:#fff;padding:30px;z-index:99999;font-family:sans-serif">
+  <h1>Cristina Caballero Rivas</h1><p>Telecommunication Engineering &amp; Data Science · UC3M</p>
+  <p><a href="mailto:cristina.caballero.rivas@gmail.com">Email</a> · <a href="https://linkedin.com/in/cristina-caballero-rivas">LinkedIn</a> · <a href="https://github.com/criscaballero">GitHub</a></p>
+</div></noscript>
 </body>
 </html>
