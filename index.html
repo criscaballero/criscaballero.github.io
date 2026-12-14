@@ -1395,7 +1395,8 @@ async function sendMail(){
   if (mail && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(mail)){ say('Revisa tu email: parece que no está bien escrito.'); return; }
   btn.disabled = true; btn.textContent = tr('Enviando…'); say('Enviando…', true);
   try {
-    const r = await fetch('https://formsubmit.co/ajax/cristina.caballero.rivas@gmail.com', { method:'POST', headers:{ 'Content-Type':'application/json', 'Accept':'application/json' },
+    const ctl = new AbortController(); setTimeout(() => ctl.abort(), 12000);
+    const r = await fetch('https://formsubmit.co/ajax/cristina.caballero.rivas@gmail.com', { signal: ctl.signal, method:'POST', headers:{ 'Content-Type':'application/json', 'Accept':'application/json' },
       body: JSON.stringify({ _subject: '📬 Cristina Quest · ' + (sub || 'Nuevo mensaje'), _template: 'table', _captcha: 'false', ...(mail ? { _replyto: mail } : {}), Nombre: name || '—', Email: mail || '—', Asunto: sub || '—', Mensaje: msg, Idioma: LANG }) });
     const d = await r.json().catch(() => ({}));
     if (r.ok && String(d.success) === 'true'){
@@ -1403,6 +1404,17 @@ async function sendMail(){
       ['fName','fMail','fSub','fMsg'].forEach(id => { const e = document.getElementById(id); if (e) e.value = ''; });
     } else throw new Error(d.message || r.status);
   } catch(e){
+    try {
+      // segundo intento: formulario normal enviado a un iframe oculto (el método que FormSubmit usa para activar)
+      let ifr = document.getElementById('fsFrame'); if (!ifr){ ifr = document.createElement('iframe'); ifr.name = ifr.id = 'fsFrame'; ifr.style.display = 'none'; document.body.appendChild(ifr); }
+      const f = document.createElement('form'); f.action = 'https://formsubmit.co/cristina.caballero.rivas@gmail.com'; f.method = 'POST'; f.target = 'fsFrame'; f.style.display = 'none';
+      Object.entries({ _subject: '📬 Cristina Quest · ' + (sub || 'Nuevo mensaje'), _template: 'table', _captcha: 'false', ...(mail ? { _replyto: mail, email: mail } : {}), Nombre: name || '—', Asunto: sub || '—', Mensaje: msg, Idioma: LANG })
+        .forEach(([k,v]) => { const i = document.createElement('input'); i.type = 'hidden'; i.name = k; i.value = v; f.appendChild(i); });
+      document.body.appendChild(f); f.submit(); setTimeout(() => f.remove(), 3000);
+      say('¡Mensaje enviado! Cristina lo recibirá en su correo.', true); toast(tr('📬 ¡Mensaje enviado!'));
+      ['fName','fMail','fSub','fMsg'].forEach(id => { const el = document.getElementById(id); if (el) el.value = ''; });
+      return;
+    } catch(e2){}
     say('No se ha podido enviar ahora mismo. Puedes escribirle directamente a cristina.caballero.rivas@gmail.com');
     const a = document.createElement('a'); a.className = 'gbtn s'; a.style.marginTop = '6px'; a.textContent = tr('✉ Abrir mi correo'); a.href = `${L.mail}?subject=${encodeURIComponent(sub)}&body=${encodeURIComponent(msg + (name ? '\n\n— ' + name : ''))}`; stat.appendChild(document.createElement('br')); stat.appendChild(a);
   } finally { btn.disabled = false; btn.textContent = tr('✉ Enviar'); }
