@@ -1,0 +1,51 @@
+async def fire_pathway(
+    settings: Settings,
+    name: str,
+    event: PathwayEvent,
+    *,
+    now: datetime,
+) -> ConfirmationCall | None:
+    """Fire a registered pathway: queue the outbound call for its event.
+
+    Returns the queued call, or ``None`` when a guard skipped it (empty
+    target, subsystem disabled, loop guard, dedup). Never raises for a
+    guard — a pathway must not roll back the event that fired it.
+    """
+    pathway = pathway_for(name)
+    if pathway.job == CANCELLATION_REBOOKING_JOB:
+        # The cancel pathway carries the loop guard and the product-db
+        # mirror of every call_now row; keep them in their one home.
+        return await queue_cancellation_rebooking_call(
+            settings,
+            to=event.to or event.fallback_to,
+            appointment_at=event.appointment_at,
+            language=event.language,
+            provider_name=event.provider_name,
+            location_name=event.location_name,
+            provider_id=event.provider_id,
+            location_id=event.location_id,
+            patient_id=event.patient_id,
+            appointment_id=event.appointment_id,
+            now=now,
+            already_offered_reschedule=event.already_offered_reschedule,
+        )
+    to = resolve_target_phone(event.to, event.fallback_to)
+    if not to or not settings.confirmation_calls:
+        return None
+    store = confirmation_store_from_settings(settings)
+    return await schedule_confirmation_call(
+        store,
+        to=to,
+        when=event.appointment_at,
+        job=pathway.job,
+        language=event.language,
+        provider_name=event.provider_name,
+        location_name=event.location_name,
+        provider_id=event.provider_id,
+        location_id=event.location_id,
+        patient_id=event.patient_id,
+        appointment_id=event.appointment_id,
+        now=now,
+        lead=event.lead,
+        motivo=pathway.motivo,
+    )

@@ -1,0 +1,26 @@
+# Modificadores por acción
+if action == 0:  # keep
+    speed_factor, tyre_load = 1.0, 1.0
+elif action == 1:  # push
+    speed_factor, tyre_load = 1.03, 1.12
+    if self.energy > 0:
+        self.energy = max(0.0, self.energy - self.energy_consumption_push)
+        speed_factor += 0.02
+elif action == 2:  # conserve
+    speed_factor, tyre_load = 0.98, 0.9
+else:
+    speed_factor, tyre_load = 1.0, 1.0
+
+# Velocidad base con efecto del neumático
+tyre_effect = self.tyre.performance_multiplier()
+speed = self.car.base_speed * speed_factor * tyre_effect
+
+# Distancia en dt
+dist = speed * self.dt
+self.lap_segment += dist
+self.time_elapsed += self.dt
+self.last_lap_time += self.dt
+self.stint_time += self.dt
+
+# Desgaste de neumáticos
+self.tyre.degrade(tyre_load * self.dt)

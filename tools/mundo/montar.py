@@ -78,6 +78,7 @@ for sy in (-1, 1):
     no.tube('emisor_arena', [(math.cos(math.tau * i / 48) * (R + .2), y, math.sin(math.tau * i / 48) * (R + .2)) for i in range(49)], .07, 4, lin('#ff7ac0'))
 for i in range(16): a = math.tau * i / 16; no.tube('pintura', [(math.cos(a) * R, -1.3, math.sin(a) * R), (math.cos(a) * R, 1.3, math.sin(a) * R)], .07, 4, w)
 M['noria'] = no; ca = Kit(False); ca.lathe('vidrio', (0, 0, -1.9), [(0, 0), (.75, .08), (.95, .7), (.8, 1.35), (0, 1.6)], 12, lin('#33434f')); ca.lathe('pintura', (0, 0, -1.95), [(0, 0), (.8, .1), (.95, .45), (.98, .55)], 12, lin('#f4f1ea')); ca.tube('metal', [(0, 0, -.4), (0, 0, 0)], .06, 5, lin('#c9cdd0')); M['cabina'] = ca
+for n in 'columpio balancin carrusel pelota yo_cuerpo yo_brazo yo_muslo yo_pierna perro perro_pata perro_rabo coche_yo rueda'.split(): M[n] = getattr(props, n)()
 protos = {}
 for d, col in ((P, cPro), (M, cMov)):
     for n, kk in d.items():

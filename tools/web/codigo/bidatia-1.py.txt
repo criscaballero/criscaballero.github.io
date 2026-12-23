@@ -1,0 +1,31 @@
+if rows is None:
+    return {"verdict": "NO_EVALUADA", "desviacion_pct": None,
+            "motivo": "medicion sin valor"}
+if not completo:
+    return {"verdict": "NO_EVALUADA", "desviacion_pct": None,
+            "motivo": "periodo en curso (complete=false): no comparable con baselines "
+                      "de periodos cerrados; se evalua cuando el periodo cierre"}
+if universe_rows is not None and universe_rows < suelo_universo:
+    return {"verdict": "NO_EVALUADA", "desviacion_pct": None,
+            "motivo": f"universo {universe_rows} filas < suelo {suelo_universo}: "
+                      "alertas desactivadas para volumenes pequenos"}
+if baseline is None:
+    return {"verdict": "NO_EVALUADA", "desviacion_pct": None,
+            "motivo": "sin baseline de referencia; la suficiencia del historico "
+                      "la evalua el bloque de baseline de B"}
+baseline = float(baseline)
+if baseline == 0:
+    if rows == 0:
+        return {"verdict": "OK", "desviacion_pct": 0.0,
+                "motivo": "baseline 0 y medicion 0"}
+    return {"verdict": "CRITICA", "desviacion_pct": None,
+            "motivo": "baseline 0 con medicion > 0 (desviacion no definida)"}
+desviacion = round(abs(float(rows) - baseline) / baseline * 100, 2)
+if desviacion >= critico_pct:
+    return {"verdict": "CRITICA", "desviacion_pct": desviacion,
+            "motivo": f"desviacion {desviacion}% >= umbral critico {critico_pct}%"}
+if desviacion >= aviso_pct:
+    return {"verdict": "ALERTA", "desviacion_pct": desviacion,
+            "motivo": f"desviacion {desviacion}% >= umbral aviso {aviso_pct}%"}
+return {"verdict": "OK", "desviacion_pct": desviacion,
+        "motivo": f"desviacion {desviacion}% < umbral aviso {aviso_pct}%"}

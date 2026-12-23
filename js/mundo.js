@@ -9,28 +9,31 @@ const TAU = Math.PI * 2, lerp = (a, b, t) => a + (b - a) * t, clamp = (x, a, b) 
 
 // Encuadres por sección. p = cámara, t = objetivo, f = campo de visión vertical. m* = variante para móvil.
 export const VISTAS = {
-  inicio:   { p: [-6, 46, 236], t: [2, 15, 10], f: 30, mp: [10, 74, 300], mt: [8, 10, 20], mf: 38 },
+  inicio:   { p: [-8, 47, 244], t: [4, 22, 10], f: 32, mp: [10, 74, 300], mt: [8, 10, 20], mf: 38 },
   ttd:      { p: [38, 17, 27], t: [-1, 25, -26], f: 40, mp: [30, 20, 42], mt: [-2, 25, -28], mf: 50 },
-  ey:       { p: [31, 24, 34], t: [72, 22, -28], f: 40, mp: [44, 26, 44], mt: [72, 20, -28], mf: 48 },
+  ey:       { p: [26, 30, 58], t: [74, 34, -30], f: 46, mp: [34, 34, 74], mt: [74, 30, -30], mf: 56 },
   arena:    { p: [-31, 13, -43], t: [9, 7, -77], f: 42, mp: [31, 30, -14], mt: [-1, 7, -86], mf: 44 },
   lab:      { p: [30, 24, 74], t: [66, 4, 24], f: 38, mp: [36, 30, 82], mt: [64, 3, 26], mf: 46 },
-  uc3m:     { p: [-40, 34, 22], t: [-68, 6, -32], f: 40, mp: [-58, 40, 26], mt: [-66, 5, -30], mf: 46 },
+  uc3m:     { p: [-49, 23, 11], t: [-69, 6, -31], f: 44, mp: [-58, 36, 24], mt: [-66, 5, -30], mf: 52 },
+  biblioteca: { p: [-59, 13, 66], t: [-67.5, 6, 20], f: 38, mp: [-65, 20, 72], mt: [-66, 3, 22], mf: 44 },
   singapur: { p: [-84, 24, 34], t: [-128, 12, -10], f: 42, mp: [-88, 30, 44], mt: [-128, 11, -12], mf: 50 },
   vacante:  { p: [-70, 92, 118], t: [10, 4, -6], f: 34, mp: [-40, 120, 170], mt: [0, 0, -4], mf: 42 },
   hobbies:  { p: [-94, 20, 122], t: [-104, 3, 68], f: 42, mp: [-96, 26, 134], mt: [-106, 2, 70], mf: 52 },
   prosper:  { p: [96, 22, 14], t: [130, 12, -32], f: 42, mp: [100, 26, 22], mt: [130, 12, -32], mf: 50 },
   post:     { p: [2, 12, 156], t: [38, 5, 114], f: 40, mp: [8, 16, 170], mt: [36, 5, 114], mf: 48 },
 };
-// Lugares: centro para etiquetas, radio en el que el dron capta la señal y punto de llegada del piloto automático.
+// Lugares: centro para etiquetas, radio en el que el dron capta la señal, punto de llegada del piloto automático
+// y puerta (x, z) a la que se llega a pie o en coche.
 export const LUGARES = {
-  uc3m:    { c: [-65, 26, -38], r: 34, ir: [-65, 20, 8], mira: [-65, 8, -32] },
-  ttd:     { c: [-4, 64, -30], r: 30, ir: [14, 22, 14], mira: [-4, 26, -30] },
-  ey:      { c: [73, 58, -29], r: 28, ir: [52, 24, 12], mira: [73, 22, -29] },
-  arena:   { c: [1, 26, -90], r: 34, ir: [-25, 15, -46], mira: [1, 8, -90] },
-  lab:     { c: [61, 18, 27], r: 28, ir: [56, 17, 66], mira: [61, 5, 27] },
-  range:   { c: [-104, 14, 68], r: 34, ir: [-94, 16, 112], mira: [-104, 2, 66] },
-  prosper: { c: [128, 30, -26], r: 28, ir: [106, 18, 10], mira: [128, 9, -28] },
-  post:    { c: [36, 17, 115], r: 24, ir: [14, 12, 142], mira: [36, 5, 115] },
+  uc3m:    { c: [-65, 27, -32], r: 34, ir: [-60, 19, 8], mira: [-65, 8, -30], puerta: [-61.4, -11.8] },
+  biblioteca: { c: [-66, 20, 14], r: 24, ir: [-64, 13, 52], mira: [-66, 5, 20], puerta: [-65.8, 25.4] },
+  ttd:     { c: [-4, 64, -30], r: 30, ir: [14, 22, 14], mira: [-4, 26, -30], puerta: [-4, -15.6] },
+  ey:      { c: [74, 86, -30], r: 30, ir: [46, 32, 26], mira: [74, 34, -30], puerta: [74.5, -9.8] },
+  arena:   { c: [1, 26, -90], r: 34, ir: [-25, 15, -46], mira: [1, 8, -90], puerta: [1, -65] },
+  lab:     { c: [61, 18, 27], r: 28, ir: [56, 17, 66], mira: [61, 5, 27], puerta: [61, 42.6] },
+  range:   { c: [-104, 14, 68], r: 34, ir: [-94, 16, 112], mira: [-104, 2, 66], puerta: [-116, 64] },
+  prosper: { c: [128, 30, -26], r: 28, ir: [106, 18, 10], mira: [128, 9, -28], puerta: [127, -10.6] },
+  post:    { c: [36, 17, 115], r: 24, ir: [14, 12, 142], mira: [36, 5, 115], puerta: [31, 117.6] },
 };
 
 export async function crearMundo(lienzo, opc = {}) {
@@ -68,7 +71,7 @@ export async function crearMundo(lienzo, opc = {}) {
 
   // ---------- montar la escena ----------
   const fijo = new THREE.Group(), movs = new THREE.Group(), protos = {}, pant = {}; esc.add(fijo, movs);
-  const mU = matUtil('uv'), mI = matUtil('inst'), mL = matUtil('libre'), mLD = matUtil('libre', 'doble');
+  const mU = matUtil('uv'), mI = matUtil('inst'), mL = matUtil('libre'), mLD = matUtil('libre', 'doble'), sitio = () => { const m = matUtil('libre', 'sitio'); return m; };
   gltf.scene.updateMatrixWorld(true);
   const mallas = []; gltf.scene.traverse(o => { if (o.isMesh) mallas.push(o); });
   for (const o of mallas) {
@@ -98,8 +101,8 @@ export async function crearMundo(lienzo, opc = {}) {
     }
     return out;
   }
-  const denso = nivel >= 1 ? 1 : .6;
-  for (const n in datos.inst) { let f = datos.inst[n]; if (nivel < 2 && /persona|arbusto/.test(n)) f = f.filter((_, i) => i % 3 < 2); if (denso < 1 && /frondoso|pino|cipres/.test(n)) f = f.filter((_, i) => i % 3 < 2); fijo.add(...instanciar(n, f, n === 'velero' ? mFlota : mI)); }
+  const denso = nivel >= 1 ? 1 : .6, figurantes = [];
+  for (const n in datos.inst) { let f = datos.inst[n]; if (nivel < 2 && /persona|arbusto/.test(n)) f = f.filter((_, i) => i % 3 < 2); if (denso < 1 && /frondoso|pino|cipres/.test(n)) f = f.filter((_, i) => i % 3 < 2); const ms = instanciar(n, f, n === 'velero' ? mFlota : mI); fijo.add(...ms); if (/persona/.test(n)) figurantes.push({ mallas: ms, filas: f }); }
 
   // ---------- pantallas gigantes ----------
   const lz = (w, h) => { const c = document.createElement('canvas'); c.width = w; c.height = h; return c; }, cT = lz(690, 400), cA = lz(1085, 290), tT = new THREE.CanvasTexture(cT), tA = new THREE.CanvasTexture(cA);
@@ -140,18 +143,42 @@ export async function crearMundo(lienzo, opc = {}) {
   // coches y peatones siguen el eje de cada calle
   const ruta = pts => { const v = pts.map(p => new THREE.Vector2(p[0], p[1])), L = [0]; for (let i = 1; i < v.length; i++) L.push(L[i - 1] + v[i].distanceTo(v[i - 1])); const T = L.at(-1), cerr = v[0].distanceTo(v.at(-1)) < 1; return { T, cerr, en(s, o, out) { s = cerr ? ((s % T) + T) % T : clamp(s, 0, T); let i = 1; while (i < L.length - 1 && L[i] < s) i++; const a = v[i - 1], b = v[i], k = (s - L[i - 1]) / (L[i] - L[i - 1] || 1), dx = (b.x - a.x), dy = (b.y - a.y), d = Math.hypot(dx, dy) || 1; out.x = lerp(a.x, b.x, k) - dy / d * o; out.z = lerp(a.y, b.y, k) + dx / d * o; out.r = Math.atan2(-dy, dx); return out; } }; };
   const calles = datos.calles.map(ruta), al = (() => { let s = 5; return () => (s = (s * 16807) % 2147483647) / 2147483647; })(), COL = ['#e9eaea', '#17191d', '#8a1f24', '#c9ccd0', '#23406b', '#e0a81e', '#5c646b', '#2d6b52'];
-  const nC = nivel >= 2 ? 20 : 11, coches = Array.from({ length: nC }, (_, i) => ({ c: 0, s: calles[0].T * (i + .5 * al()) / nC * (1), dir: i % 2 ? 1 : -1, v: 7.5, t: COL[i % COL.length] }));
+  const nC = nivel >= 2 ? 20 : 11, coches = Array.from({ length: nC }, (_, i) => ({ c: 0, s: calles[0].T * (i + .5 * al()) / nC * (1), dir: i % 2 ? 1 : -1, v: 7.5, k: 1, x: 0, z: 0, r: 0, t: COL[i % COL.length] }));
   coches.forEach((k, i) => { k.s = calles[0].T * (Math.floor(i / 2) + .3 * al()) / (nC / 2); });
   const autos = instanciar('coche', coches.map(k => [0, 0, 0, 0, 1, 1, .5, .9, .4, k.t]), mI, false); movs.add(...autos);
   const nP = nivel >= 2 ? 46 : nivel ? 26 : 10, ROPA = ['#e64d8b', '#ffcf4a', '#3a6ad8', '#f3f1ea', '#2fb8a0', '#c8352b', '#5b6b8c', '#e08a3a'], gente = Array.from({ length: nP }, (_, i) => ({ c: 0, s: al() * calles[0].T, o: (i % 2 ? 1 : -1) * (6.9 + al() * .8), dir: al() < .5 ? 1 : -1, v: 1.1 + al() * .5 }));
   const andan = instanciar('persona', gente.map((_, i) => [0, 0, 0, 0, .95 + al() * .1, .8, .4, .85, .4, ROPA[i % 8]]), mAnda, false); movs.add(...andan);
+  // la gente se aparta de lo que se le acerca
+  const estorbos = [], quietos = { vivos: 0, lista: figurantes }, ap = { x: 0, y: 0, z: 0, m: 0 }; let tM = 0;
+  function aparta(x, z, e, dt) { let px = 0, pz = 0; for (const o of estorbos) { const dx = x - o.x, dz = z - o.z, d = Math.hypot(dx, dz) || .01, R = o.r + .75; if (d < R) { px += dx / d * (R - d); pz += dz / d * (R - d); } } const k = 1 - Math.exp(-dt * 9), ax = e.ax || 0, az = e.az || 0; e.ax = ax + (px - ax) * k; e.az = az + (pz - az) * k; ap.x = e.ax; ap.z = e.az; ap.m = Math.hypot(e.ax, e.az); ap.y = Math.min(.25, Math.hypot(px - e.ax, pz - e.az) * .3); return ap; }
   const o1 = {}, pone = (lista, i, x, y, z, r, s = 1) => { pon(x, y, z, r, s); for (const m of lista) m.setMatrixAt(i, M); }, sube = l => l.forEach(m => m.instanceMatrix.needsUpdate = true);
+  // ---------- parque infantil, pelotas y fuentes ----------
+  // tiñe una geometría cualquiera con el mismo código que usa el resto (uv = rugosidad y metal; color en raíz)
+  const pinta = (g, c, rug = .6, met = 0) => { const n = g.attributes.position.count, k = new THREE.Color(c), C = new Float32Array(n * 3), V = new Float32Array(n * 2); for (let i = 0; i < n; i++) { C.set([Math.sqrt(k.r), Math.sqrt(k.g), Math.sqrt(k.b)], i * 3); V.set([rug, met], i * 2); } g.setAttribute('color', new THREE.BufferAttribute(C, 3)); g.setAttribute('uv', new THREE.BufferAttribute(V, 2)); return g; };
+  const coloca = (n, x, y, z, m) => { const g = malla(n, m); g.position.set(x, y, z); return g; };
+  const cosas = { columpios: [coloca('columpio', -19, 2.88, 32.4), coloca('columpio', -16.2, 2.88, 32.4)], balancin: coloca('balancin', -17.6, .82, 38.8), carrusel: coloca('carrusel', -10.6, .3, 38), pelotas: [coloca('pelota', -1.5, .36, 38.5), coloca('pelota', -84, .36, 78)], mandos: {} };
+  cosas.ocio = t => { const m = cosas.mandos; if (!m.columpio0) cosas.columpios[0].rotation.x = Math.sin(t * 2) * .05; if (!m.columpio1) cosas.columpios[1].rotation.x = Math.sin(t * 2 + 1.3) * .09; if (!m.balancin) cosas.balancin.rotation.z = -.19; if (!m.carrusel) cosas.carrusel.rotation.y = t * .12; };
+  const chorros = [[1, .15, 24.5, 3.6, 1.9, 3.7], [-65, .15, -14.1, 2, .95, 1.75]].map(([x, y, z, h, r, R]) => {
+    const N = nivel >= 1 ? 520 : 200, g = new THREE.BufferGeometry(), a = new Float32Array(N * 3), b = new Float32Array(N * 3); for (let i = 0; i < N; i++) { const an = Math.floor(al() * 12) / 12 * TAU + (al() - .5) * .16, k = i % 3; a.set([an, al(), k], i * 3); b.set([al(), al(), al()], i * 3); } g.setAttribute('position', new THREE.BufferAttribute(a, 3)); g.setAttribute('azar', new THREE.BufferAttribute(b, 3));
+    const u = { uT: U.uT, u_solCol: U.u_solCol, u_amb: U.u_amb, u_noche: U.u_noche, F: { value: 1 }, C: { value: new THREE.Vector3(x, y, z) }, D: { value: new THREE.Vector3(h, r, R) }, px: { value: 600 } };
+    const p = new THREE.Points(g, new THREE.ShaderMaterial({ transparent: true, depthWrite: false, uniforms: u, vertexShader: `attribute vec3 azar; uniform float uT, F, px; uniform vec3 C, D; varying float o;
+      void main(){ float k = position.z, T = k < 0.5 ? 0.95 : 0.8, t = fract(uT*0.9/T + position.y)*T; vec3 q; float a = position.x;
+        if (k < 0.5){ float v0 = 3.1*sqrt(F); float v = v0*(0.9 + 0.12*azar.x); float r = (0.18 + 0.75*azar.y)*t*D.y*0.55; q = vec3(cos(a)*r, D.x + v*t - 4.9*t*t, sin(a)*r); }
+        else { float r = D.y + (D.z - D.y)*min(1.0, t/0.62)*(0.72 + 0.12*F) + azar.x*0.05; q = vec3(cos(a)*r, D.x*0.64 + 1.1*t - 4.9*t*t, sin(a)*r); }
+        o = (1.0 - t/T*0.5)*step(0.42, q.y); vec4 m = viewMatrix*vec4(C + q, 1.0); gl_Position = projectionMatrix*m; gl_PointSize = clamp(px*(0.035 + 0.045*azar.z)/-m.z, 1.0, 26.0); }`, fragmentShader: `uniform vec3 u_solCol, u_amb; uniform float u_noche; varying float o; void main(){ vec2 p = gl_PointCoord - 0.5; float d = dot(p, p); if (d > 0.25) discard; gl_FragColor = vec4(u_amb*1.5 + u_solCol*0.22 + vec3(0.25, 0.42, 0.6)*u_noche*0.6, o*0.5*(1.0 - d*3.0)); }` })); p.frustumCulled = false; p.renderOrder = 7; movs.add(p);
+    const ag = new THREE.Mesh(pinta(new THREE.CircleGeometry(R + .45, 40).rotateX(-Math.PI / 2), '#2f6f7c', .04, .55), mL); ag.position.set(x, .62, z); movs.add(ag); return u; });
   function mover(t) {
     pluma.rotation.y = Math.sin(t * .045) * 1.7 - 1.2; noria.rotation.z = -t * .09; const R = datos.info.noria[3]; for (let i = 0; i < 16; i++) { const a = TAU * i / 16 - t * .09; pone(cab, i, noria.position.x + Math.cos(a) * R, noria.position.y + Math.sin(a) * R, noria.position.z, 0); } sube(cab);
-    globo.position.y = 14 + Math.sin(t * .35) * 1.1; globo.rotation.y = t * .05; amarre.scale.y = (globo.position.y + 4) / 18;
+    globo.position.y = 14 + Math.sin(t * .35) * 1.1 + (globo.userData.alto || 0); globo.rotation.y = t * .05; amarre.scale.y = (globo.position.y + 4) / 18;
     for (const g of velas) { const [cx, cz, rx, rz, w, f] = g.userData.d, a = t * w + f; g.position.set(cx + Math.cos(a) * rx, NIVEL + .2 + Math.sin(t * .8 + f) * .12, cz + Math.sin(a) * rz); g.rotation.set(Math.sin(t * .6 + f) * .05 + .1, -Math.atan2(Math.cos(a) * rz * w, -Math.sin(a) * rx * w), 0); }
-    coches.forEach((k, i) => { calles[0].en(k.s + k.dir * k.v * t, 2.45 * (k.dir > 0 ? 1 : -1), o1); pone(autos, i, o1.x, 0, o1.z, o1.r + (k.dir > 0 ? 0 : Math.PI)); }); sube(autos);
-    gente.forEach((k, i) => { calles[0].en(k.s + k.dir * k.v * t, k.o, o1); pone(andan, i, o1.x, .15, o1.z, o1.r + (k.dir > 0 ? Math.PI / 2 : -Math.PI / 2)); }); sube(andan);
+    const dt = clamp(t - tM, 0, .1), Lr = calles[0].T; tM = t;
+    coches.forEach((k, i) => { // frenan si tienen delante a otro coche o a quien pasea
+      let q = 1; const fx = Math.cos(k.r), fz = -Math.sin(k.r); for (const o of estorbos) { const dx = o.x - k.x, dz = o.z - k.z, a = dx * fx + dz * fz; if (a > -1 && a < 11 && Math.abs(dx * fz - dz * fx) < 1.3 + o.r) q = Math.min(q, clamp((a - 4 - o.r) / 5, 0, 1)); }
+      for (const c of coches) if (c !== k && c.dir === k.dir) { const a = (((c.s - k.s) * k.dir) % Lr + Lr) % Lr; if (a < 11) q = Math.min(q, clamp((a - 6) / 4, 0, 1)); }
+      k.k += clamp(q - k.k, -dt * 3.5, dt * .8); k.s += k.dir * k.v * k.k * dt; calles[0].en(k.s, 2.45 * (k.dir > 0 ? 1 : -1), o1); k.x = o1.x; k.z = o1.z; k.r = o1.r + (k.dir > 0 ? 0 : Math.PI); pone(autos, i, k.x, 0, k.z, k.r); }); sube(autos);
+    gente.forEach((k, i) => { calles[0].en(k.s + k.dir * k.v * t, k.o, o1); const a = aparta(o1.x, o1.z, k, dt); pone(andan, i, o1.x + a.x, .15 + a.y, o1.z + a.z, o1.r + (k.dir > 0 ? Math.PI / 2 : -Math.PI / 2)); }); sube(andan);
+    if (estorbos.length || quietos.vivos) { quietos.vivos = 0; for (const { mallas, filas } of quietos.lista) { let toca = false; filas.forEach((f, i) => { const a = aparta(f[0], f[2], f.e ??= {}, dt); if (a.m > .001 || f.e.antes) { pone(mallas, i, f[0] + a.x, f[1] + a.y, f[2] + a.z, f[3], f[4]); f.e.antes = a.m > .001; quietos.vivos++; toca = true; } }); if (toca) sube(mallas); } }
+    cosas.ocio?.(t);
     const nG = gav[0].count; for (let i = 0; i < nG; i++) { const f = i * 1.9, w = .11 + (i % 4) * .012, a = t * w + f, R2 = 34 + (i % 5) * 13; pone(gav, i, -12 + Math.cos(a) * R2 * 1.5, 17 + (i % 6) * 4 + Math.sin(t * .4 + f) * 2.5, 112 + Math.sin(a) * R2 * .7, Math.PI / 2 - a + (Math.PI) * 0 + Math.PI, 1.1); } sube(gav);
     haz.rotation.y = t * .55;
   }
@@ -160,7 +187,7 @@ export async function crearMundo(lienzo, opc = {}) {
   let rtR = null; const camR = new THREE.PerspectiveCamera(), plano = new THREE.Plane(), v4 = new THREE.Vector4(), q4 = new THREE.Vector4(), miraR = new THREE.Vector3(), dirR = new THREE.Vector3();
   function reflejo() {
     if (!rtR || cam.position.y < NIVEL + .5) { U.uHayReflejo.value = 0; return; }
-    cam.getWorldDirection(dirR); camR.position.set(cam.position.x, 2 * NIVEL - cam.position.y, cam.position.z); miraR.set(dirR.x, -dirR.y, dirR.z).add(camR.position); camR.up.set(0, -1, 0).applyQuaternion(cam.quaternion); camR.up.set(0, 1, 0).applyQuaternion(cam.quaternion); camR.up.y *= -1; camR.up.negate(); camR.lookAt(miraR); camR.near = cam.near; camR.far = 900; camR.projectionMatrix.copy(cam.projectionMatrix); camR.updateMatrixWorld();
+    cam.getWorldDirection(dirR); camR.position.set(cam.position.x, 2 * NIVEL - cam.position.y, cam.position.z); miraR.set(dirR.x, -dirR.y, dirR.z).add(camR.position); camR.up.set(0, -1, 0).applyQuaternion(cam.quaternion); camR.up.set(0, 1, 0).applyQuaternion(cam.quaternion); camR.up.y *= -1; camR.up.negate(); camR.lookAt(miraR); camR.near = cam.near; camR.far = 900; camR.projectionMatrix.copy(cam.projectionMatrix); camR.projectionMatrix.elements[9] *= -1; camR.updateMatrixWorld(); // en el espejo la vertical va al revés, también el encuadre
     U.uReflejoM.value.set(.5, 0, 0, .5, 0, .5, 0, .5, 0, 0, .5, .5, 0, 0, 0, 1).multiply(camR.projectionMatrix).multiply(camR.matrixWorldInverse.copy(camR.matrixWorld).invert());
     plano.set(UP, -NIVEL - .05).applyMatrix4(camR.matrixWorldInverse); v4.set(plano.normal.x, plano.normal.y, plano.normal.z, plano.constant); const m = camR.projectionMatrix, e = m.elements; q4.set((Math.sign(v4.x) + e[8]) / e[0], (Math.sign(v4.y) + e[9]) / e[5], -1, (1 + e[10]) / e[14]); v4.multiplyScalar(2 / v4.dot(q4)); e[2] = v4.x; e[6] = v4.y; e[10] = v4.z + 1; e[14] = v4.w; camR.projectionMatrixInverse.copy(m).invert();
     agua.visible = cielo.visible = false; const vis = [pF, haz, marcas].map(o => { const v = o.visible; if (o !== pF) o.visible = false; return v; }); ren.setRenderTarget(rtR); ren.setClearColor(0, 0); ren.clear(); ren.render(esc, camR); [pF, haz, marcas].forEach((o, i) => o.visible = vis[i]); agua.visible = cielo.visible = true; U.uReflejo.value = rtR.texture; U.uHayReflejo.value = 1;
@@ -186,7 +213,7 @@ export async function crearMundo(lienzo, opc = {}) {
   let rt = null, rD = null, cad = [], sub = [], W = 0, H = 0, dpr = 1, foco = 160, fzaDof = 14;
   const HF = { type: THREE.HalfFloatType, depthBuffer: false, minFilter: THREE.LinearFilter, magFilter: THREE.LinearFilter };
   function tamano() {
-    W = lienzo.clientWidth || innerWidth; H = lienzo.clientHeight || innerHeight; dpr = opc.dpr || Math.min(devicePixelRatio || 1, [.8, 1.35, 1.75][nivel]) * escalaDin; ren.setPixelRatio(dpr); ren.setSize(W, H, false); cam.aspect = W / H; const w = Math.round(W * dpr), h = Math.round(H * dpr); [rt, rD, rtR, ...cad, ...sub].forEach(r => r?.dispose()); cad = []; sub = [];
+    W = lienzo.clientWidth || innerWidth; H = lienzo.clientHeight || innerHeight; dpr = opc.dpr || Math.min(devicePixelRatio || 1, [.8, 1.35, 1.75][nivel]) * escalaDin; ren.setPixelRatio(dpr); ren.setSize(W, H, false); for (const c of chorros) c.px.value = H * dpr * 1.1; cam.aspect = W / H; const w = Math.round(W * dpr), h = Math.round(H * dpr); [rt, rD, rtR, ...cad, ...sub].forEach(r => r?.dispose()); cad = []; sub = [];
     rt = new THREE.WebGLRenderTarget(w, h, { type: THREE.HalfFloatType, samples: nivel ? 4 : 0, depthTexture: new THREE.DepthTexture(w, h, THREE.UnsignedIntType) }); if (nivel >= 2) { rD = new THREE.WebGLRenderTarget(w >> 1, h >> 1, HF); rtR = new THREE.WebGLRenderTarget(w >> 1, h >> 1, { type: THREE.HalfFloatType, samples: 0 }); } else rD = rtR = null;
     let a = w >> 1, b = h >> 1; for (let i = 0; i < 5; i++) { cad.push(new THREE.WebGLRenderTarget(Math.max(2, a), Math.max(2, b), HF)); if (i < 4) sub.push(new THREE.WebGLRenderTarget(Math.max(2, a), Math.max(2, b), HF)); a >>= 1; b >>= 1; }
     desplaza(); 
@@ -240,11 +267,11 @@ export async function crearMundo(lienzo, opc = {}) {
   await Promise.all(Object.values(cache).map(x => x.image ? 0 : new Promise(r => { const k = setInterval(() => { if (x.image) { clearInterval(k); r(); } }, 30); setTimeout(() => { clearInterval(k); r(); }, 6000); }))); entorno(); avance(1);
 
   return {
-    esc, cam, ren, movs, marcas, protos, mL, mLD, datos, altura, gato, globo, movil, reducido, porSoftware, U, halo, pantalla: { lz },
-    get hora() { return objetivo; }, get nivel() { return nivel; }, get t() { return t; }, ponHora, precarga: () => ['dia', 'atardecer', 'noche'].forEach(h => cargaLuz(h).catch(() => {})),
+    esc, cam, ren, movs, marcas, protos, mL, mLD, sitio, pinta, malla, instanciar, datos, altura, gato, globo, noria, cosas, chorros, estorbos, coches, farolas, velas, RAIZ, mueve: mover, movil, reducido, porSoftware, U, halo, pantalla: { lz },
+    get hora() { return objetivo; }, get nivel() { return nivel; }, get t() { return t; }, set t(v) { t = v; }, ponHora, precarga: () => ['dia', 'atardecer', 'noche'].forEach(h => cargaLuz(h).catch(() => {})),
     guia(a, b, k, d) { guia(a, b, k, d); pide(); }, salta() { salta(); pide(); }, entra() { pos.add(new THREE.Vector3(26, 30, 74)); lento = 1; pide(); }, control(f) { ctrl = f; if (!f) { pos.copy(cam.position); mira.copy(cam.position).add(cam.getWorldDirection(new THREE.Vector3()).multiplyScalar(60)); campo = cam.fov; } pide(); },
     alCuadro: f => cbs.push(f), arranca() { if (!vivo) { vivo = true; ant = performance.now(); requestAnimationFrame(cuadro); pend = true; } }, para() { vivo = false; }, set pausa(v) { pausa = v; }, get pausa() { return pausa; }, pide,
     foto(tt_ = 3, h) { if (h && h !== hora) { } t = tt_; avance1(.016); if (!ctrl) { for (let i = 0; i < 60; i++) camara(.1, t); dibuja(); } }, proyecta(p, o) { o.set(p[0], p[1], p[2]).project(cam); return o; }, info: () => ({ nivel, dpr, gpu, tris: ren.info.render.triangles, llamadas: ren.info.render.calls }), THREE,
   };
 }
-export { HORAS };
+export { HORAS, NIVEL };

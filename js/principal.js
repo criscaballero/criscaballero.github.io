@@ -40,7 +40,7 @@ function alScroll() {
   if (!marcas.length) return; let i = marcas.findIndex(m => y < m.f); if (i < 0) i = marcas.length - 1; const m = marcas[i], p = marcas[i - 1]; let k = 1; if (p && y < m.i) k = Math.max(0, (y - p.f) / Math.max(1, m.i - p.f));
   const des = x => est ? [0, x.v === 'inicio' ? -.2 : -.1] : [x.v === 'inicio' ? .17 : Math.min(.26, x.w * .46), 0], A = des(p || m), B = des(m), s = k * k * (3 - 2 * k), d = [A[0] + (B[0] - A[0]) * s, A[1] + (B[1] - A[1]) * s];
   if (mundo && !vuelo) mundo.guia(p?.v || m.v, m.v, k, d); const v = k > .5 || !p ? m : p; if (v.v !== vistaFoto) foto(v.v);
-  if (v.id !== actual) { actual = v.id; const n = { ey: 'ttd', range: '', prosper: '' }[actual] ?? actual; $$('.barra nav a').forEach(a => {
+  if (v.id !== actual) { actual = v.id; const n = { ttd: 'prosper', ey: 'prosper', range: '' }[actual] ?? actual; $$('.barra nav a').forEach(a => {
     if (a.hash !== '#' + n) return a.removeAttribute('aria-current');
     a.setAttribute('aria-current', 'true'); const v = a.parentElement;
     if (v.scrollWidth > v.clientWidth) v.scrollTo({ left: a.offsetLeft - v.clientWidth / 2 + a.offsetWidth / 2, behavior: quieto() ? 'auto' : 'smooth' });
@@ -63,13 +63,19 @@ function carga3d(forzar) {
   }).catch(e => { console.warn('3D no disponible:', e); cargando = null; raiz.classList.add('sin3d'); foto(); return null; });
 }
 
-// ---------- dron ----------
-async function volar(b) {
-  if (vuelo) return; const txt = b?.textContent; if (b && !mundo) { b.disabled = true; b.textContent = t('Preparando el dron…', 'Getting the drone ready…'); }
-  const [w, m] = await Promise.all([carga3d(true), import('./vuelo.js')]); if (b) { b.disabled = false; b.textContent = txt; }
+// ---------- pasear por la ciudad: a pie, en coche o con el dron ----------
+async function volar(b, modo) {
+  if (vuelo) return; const txt = b?.textContent; if (b) { b.disabled = true; if (!mundo) b.textContent = t('Preparando la ciudad…', 'Getting the city ready…'); }
+  const [w, m] = await Promise.all([carga3d(true), import('./explorar.js')]); if (b) { b.disabled = false; b.textContent = txt; }
   if (!w) { b?.parentElement.append(el('p', { class: 'estado mal', role: 'status' }, t('Este navegador no puede mostrar gráficos 3D.', 'This browser cannot show 3D graphics.'))); return; }
-  const y = scrollY; raiz.classList.add('vuelo');
-  vuelo = m.volar(w, { hora, alSalir(id) { vuelo = null; raiz.classList.remove('vuelo'); mide(); const d = id && document.getElementById(id); if (d) d.scrollIntoView({ behavior: 'instant' }); else scrollTo({ top: y, behavior: 'instant' }); mide(); $('[data-volar]')?.focus({ preventScroll: true }); } });
+  if (vuelo) return; const y = scrollY; raiz.classList.add('vuelo'); vuelo = {};
+  vuelo = await m.explorar(w, { hora, modo, alSalir(id) { vuelo = null; raiz.classList.remove('vuelo'); mide(); const d = id && document.getElementById(id); if (d) d.scrollIntoView({ behavior: 'instant' }); else scrollTo({ top: y, behavior: 'instant' }); mide(); $('[data-volar]')?.focus({ preventScroll: true }); } });
+}
+
+// ---------- lecturas: la lista se edita en lecturas.json ----------
+let lecturas; async function estanteria() {
+  const u = $('[data-lecturas]'); if (!u) return; lecturas ??= fetch('/lecturas.json').then(r => r.ok ? r.json() : []).catch(() => []); const L = (await lecturas).filter(x => x.titulo && /^https?:/.test(x.url || '')); if (!L.length) return; const en = lang() === 'en';
+  u.replaceChildren(...L.map(x => { const n = en ? x.nota_en || x.nota : x.nota; return el('li', {}, el('a', { href: x.url, target: '_blank', rel: 'noopener', lang: x.idioma || null }, x.titulo), x.autor ? el('span', {}, x.autor) : null, n ? el('p', {}, n) : null); }));
 }
 
 // ---------- contacto: el formulario se envía de forma normal y vuelve aquí ----------
@@ -90,7 +96,7 @@ const perezoso = new IntersectionObserver(es => es.forEach(async e => {
 function textoPausa() { const p = $('[data-pausa]'); if (p) p.textContent = (mundo ? mundo.pausa : quieto()) ? t('Activar el movimiento', 'Turn motion on') : t('Pausar el movimiento', 'Pause motion'); }
 function prepara() {
   $$('.horas button').forEach(b => { b.setAttribute('aria-pressed', b.dataset.h === raiz.dataset.hora); b.onclick = () => hora(b.dataset.h); });
-  $('[data-idioma]').onclick = e => { e.preventDefault(); idioma(e.currentTarget.dataset.idioma); }; $$('[data-volar]').forEach(b => b.onclick = () => volar(b));
+  $('[data-idioma]').onclick = e => { e.preventDefault(); idioma(e.currentTarget.dataset.idioma); }; $$('[data-volar]').forEach(b => b.onclick = () => volar(b)); estanteria();
   $$('[data-demo],[data-juego]').forEach(d => perezoso.observe(d)); $('#carta').onsubmit = enviar; $('#carta').noValidate = true;
   if (param.has('enviado')) { const s = $('#carta .estado'); s.textContent = t('Mensaje enviado. ¡Gracias!', 'Message sent. Thank you!'); s.className = 'estado bien'; }
   $$('.video button').forEach(b => b.onclick = () => { const v = b.parentElement; v.replaceChildren(el('iframe', { src: `https://www.youtube-nocookie.com/embed/${v.dataset.video}?autoplay=1&rel=0`, title: v.dataset.titulo, allow: 'autoplay; encrypted-media; picture-in-picture; fullscreen', allowfullscreen: true })); });
@@ -103,6 +109,6 @@ function alHash() { const h = location.hash.slice(1); document.getElementById({ 
 if (location.hash === '#word') alHash(); for (const e of ['wheel', 'touchstart', 'keydown', 'pointerdown']) addEventListener(e, () => { tocado = true; }, { once: true, passive: true });
 const pedido = param.get('lang'), guardado = lee('cq_lang'), robot = /bot|crawl|spider|lighthouse|preview/i.test(navigator.userAgent);
 if (pedido === 'en' || pedido === 'es') idioma(pedido); else if (location.pathname === '/' && !robot) { const l = guardado || (/^(es|ca|gl|eu)\b/i.test(navigator.language || 'es') ? 'es' : 'en'); if (l !== 'es') idioma(l, false); }
-if (location.hash === '#volar') volar($('[data-volar]'));
+const entrada = { '#pasear': 'pie', '#conducir': 'coche', '#volar': 'dron' }[location.hash]; if (entrada) volar($('[data-volar]'), entrada);
 const empieza = () => (window.requestIdleCallback || (f => setTimeout(f, 200)))(() => carga3d(), { timeout: 1500 }); if (document.readyState === 'complete') empieza(); else addEventListener('load', empieza);
 window.__cc = { get mundo() { return mundo; }, volar, hora, get vuelo() { return vuelo; } };

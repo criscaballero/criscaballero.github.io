@@ -1,0 +1,22 @@
+def degrade(self, amount):
+    """
+    amount: carga de degradación proporcional al tiempo * carga
+    aplica no-linealidad: degradación acelerada cuando health baja.
+    """
+    # non-linear term: more degradation as tires get older
+    non_linear = 1.0 + (1.0 - self.health) * 2.0
+    noise = np.random.normal(0.0, self.noise_std)
+    delta = amount * self.degradation_rate * non_linear + noise
+    self.health = max(0.0, self.health - delta)
+
+def performance_multiplier(self):
+    """
+    Relación no-lineal entre health y rendimiento. Ejemplo cúbico/sigmoide.
+    """
+    # map health [0,1] to multiplier ~[0.85,1.0]
+    # performance decays faster por debajo de 0.4
+    h = self.health
+    if h > 0.5:
+        return 0.9 + 0.1 * h  # suave cuando sano
+    else:
+        return 0.85 + 0.15 * (h**1.5)

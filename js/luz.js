@@ -13,7 +13,7 @@ export const HORAS = {
 };
 const CLAVES = Object.keys(HORAS.dia);
 
-export const U = { uT: { value: 0 }, uMezcla: { value: 0 }, uMacro: { value: null }, uCostaTex: { value: null }, uAguaN: { value: null }, uReflejo: { value: null }, uReflejoM: { value: new THREE.Matrix4() }, uHayReflejo: { value: 0 }, uFaro: { value: v(0, 0, 0) } };
+export const U = { uT: { value: 0 }, uCerca: { value: 0 }, uMezcla: { value: 0 }, uMacro: { value: null }, uCostaTex: { value: null }, uAguaN: { value: null }, uReflejo: { value: null }, uReflejoM: { value: new THREE.Matrix4() }, uHayReflejo: { value: 0 }, uFaro: { value: v(0, 0, 0) } };
 for (const k of CLAVES) { const x = HORAS.dia[k]; U['u_' + k] = { value: x.clone ? x.clone() : x }; }
 
 export function mezclarHoras(a, b, k) {
@@ -102,24 +102,25 @@ export function matFijo(nombre, atlas, luces, tex) {
 // luz: 'uv' (por vértice, detalle fijo), 'inst' (por instancia) o 'libre' (al sol)
 export function matUtil(luz, extra = '') {
   const m = new THREE.MeshStandardMaterial({ vertexColors: true, side: extra === 'doble' ? THREE.DoubleSide : THREE.FrontSide });
+  if (extra === 'sitio') m.userData.sitio = { value: new THREE.Vector4(1, 1, 1, .15) };  // sol de día, sol de tarde, cielo abierto y farolas cercanas
   m.onBeforeCompile = sh => {
-    base(sh);
+    base(sh); if (extra === 'sitio') sh.uniforms.uSitio = m.userData.sitio;
     sh.vertexShader = sh.vertexShader.replace('#include <common>', /* glsl */`#include <common>
-      varying vec2 vCod; varying vec4 vLuz; uniform float uT;
+      varying vec2 vCod; varying vec4 vLuz; uniform float uT; ${extra === 'sitio' ? 'uniform vec4 uSitio;' : ''}
       ${luz === 'inst' ? 'attribute vec4 aLuz; attribute vec3 aTinte; varying vec3 vTinte;' : ''}
       ${luz === 'uv' ? 'attribute vec2 uv1; attribute vec2 uv2;' : ''}`)
       .replace('#include <begin_vertex>', /* glsl */`#include <begin_vertex>
-        vCod = uv; vLuz = ${luz === 'inst' ? 'aLuz' : luz === 'uv' ? 'vec4(uv1, uv2)' : 'vec4(1.0, 1.0, 1.0, 0.15)'}; ${luz === 'inst' ? 'vTinte = aTinte;' : ''}
+        vCod = uv; vLuz = ${luz === 'inst' ? 'aLuz' : luz === 'uv' ? 'vec4(uv1, uv2)' : extra === 'sitio' ? 'uSitio' : 'vec4(1.0, 1.0, 1.0, 0.15)'}; ${luz === 'inst' ? 'vTinte = aTinte;' : ''}
         ${extra === 'anda' ? /* glsl */`{ float f = instanceMatrix[3][0]*3.1 + instanceMatrix[3][2]*2.3; float s = sin(uT*7.0 + f); if (position.y < 0.86 || abs(position.x) > 0.175) transformed.z *= s; transformed.y += abs(s)*0.03; }` : ''}
         ${extra === 'flota' ? /* glsl */`{ float f = instanceMatrix[3][0]*0.7 + instanceMatrix[3][2]; float a = sin(uT*0.9 + f)*0.035, b = sin(uT*0.7 + f*1.7)*0.02; transformed.z += transformed.y*a; transformed.x += transformed.y*b; transformed.y += sin(uT*0.8 + f)*0.10; }` : ''}
         ${extra === 'ala' ? /* glsl */`{ float f = instanceMatrix[3][0]*0.4; transformed.y += abs(position.z)*sin(uT*6.5 + f)*0.55*(0.6 + 0.4*sin(uT*0.7 + f)); }` : ''}`);
     sh.fragmentShader = sh.fragmentShader.replace('//@propio', /* glsl */`
-      varying vec2 vCod; varying vec4 vLuz; ${luz === 'inst' ? 'varying vec3 vTinte;' : ''} float oclEsp;
+      varying vec2 vCod; varying vec4 vLuz; ${luz === 'inst' ? 'varying vec3 vTinte; uniform float uCerca;' : ''} float oclEsp;
       vec3 irradianciaPropia(vec3 nv){ vec3 n = inverseTransformDirection(nv, viewMatrix); float d = max(dot(n, u_sol), 0.0);
         float vis = mix(vLuz.x, vLuz.y, smoothstep(0.0, 0.5, u_noche)); vis = mix(vis, 1.0, smoothstep(0.7, 1.0, u_noche));
         oclEsp = vLuz.z; return u_dina*(u_solCol*d*vis + PI*vLuz.z*mix(u_rebote, u_amb, 0.5 + 0.5*n.y) + vec3(1.0,.66,.34)*vLuz.w*u_noche*2.6); }`)
       .replace('#include <color_fragment>', /* glsl */`
-        vec3 tinte = vColor.rgb * vColor.rgb; diffuseColor.rgb *= tinte; ${luz === 'inst' ? 'if (vCod.x > 1.5) diffuseColor.rgb *= vTinte;' : ''}
+        vec3 tinte = vColor.rgb * vColor.rgb; diffuseColor.rgb *= tinte; ${luz === 'inst' ? 'if (vCod.x > 1.5) diffuseColor.rgb *= vTinte; { float dc = distance(cameraPosition, vMundo), lc = uCerca*0.72; if (dc < lc && fract(52.9829189*fract(dot(gl_FragCoord.xy, vec2(0.06711056, 0.00583715)))) > smoothstep(lc*0.4, lc, dc)) discard; }' : ''}
         float cat = floor(vCod.y*0.5 + 0.02); vec3 brillo = vec3(0.0);
         if (cat > 3.5) brillo = tinte*(0.6 + 7.0*u_noche); else if (cat > 2.5) brillo = tinte*u_noche*(2.6 + 1.6*sin(uT*0.6 + vMundo.y*0.35)); else if (cat > 1.5) brillo = tinte*(0.55 + 1.9*u_noche); else if (cat > 0.5) brillo = tinte*u_noche*7.0;`)
       .replace('#include <roughnessmap_fragment>', 'float roughnessFactor = vCod.x > 1.5 ? vCod.x - 2.0 : vCod.x;')
@@ -140,12 +141,12 @@ export function matHoja(tex) {
       .replace('#include <begin_vertex>', /* glsl */`#include <begin_vertex>
         vLuz = aLuz; { float f = instanceMatrix[3][0]*0.35 + instanceMatrix[3][2]*0.5; float k = max(0.0, position.y - 1.0)*0.012; transformed.x += k*(sin(uT*1.1 + f) + 0.5*sin(uT*2.7 + position.z*2.0 + f)); transformed.z += k*0.7*sin(uT*1.4 + f*1.3 + position.x*1.5); }`);
     sh.fragmentShader = sh.fragmentShader.replace('//@propio', /* glsl */`
-      varying vec4 vLuz; float oclEsp;
+      varying vec4 vLuz; uniform float uCerca; float oclEsp;
       vec3 irradianciaPropia(vec3 nv){ vec3 n = inverseTransformDirection(nv, viewMatrix); float d = dot(n, u_sol);
         float vis = mix(vLuz.x, vLuz.y, smoothstep(0.0, 0.5, u_noche)); vis = mix(vis, 1.0, smoothstep(0.7, 1.0, u_noche)); oclEsp = 0.0;
         vec3 vista = normalize(cameraPosition - vMundo); float tras = pow(max(dot(-vista, u_sol), 0.0), 3.0);
         return u_dina*1.12*(u_solCol*vis*(max(d, 0.0)*0.8 + 0.22*max(0.0, 0.5 - 0.5*d) + 0.5*tras) + PI*vLuz.z*mix(u_rebote, u_amb, 0.5 + 0.5*n.y)*0.95 + vec3(1.0,.7,.38)*vLuz.w*u_noche*1.9); }`)
-      .replace('#include <color_fragment>', 'diffuseColor.rgb *= vColor.rgb*vColor.rgb; ')
+      .replace('#include <color_fragment>', 'diffuseColor.rgb *= vColor.rgb*vColor.rgb; { float dc = distance(cameraPosition, vMundo), lc = uCerca*1.0; if (dc < lc && fract(52.9829189*fract(dot(gl_FragCoord.xy, vec2(0.06711056, 0.00583715)))) > smoothstep(lc*0.4, lc, dc)) discard; }')
       .replace('#include <normal_fragment_begin>', 'vec3 normal = normalize(vNormal); vec3 nonPerturbedNormal = normal; float faceDirection = 1.0;')
       .replace('#include <lights_fragment_maps>', luzPropia);
   };

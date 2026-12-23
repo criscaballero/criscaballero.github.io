@@ -98,6 +98,37 @@ for n, rr in (('frondoso', 2.4), ('frondoso2', 2.2), ('pino', 3), ('cipres', .8)
     for x, y, z, r, s, t in D['inst'].get(n, []):
         i, j = int(x - x0), int(y1 - y); k = int(math.ceil(rr * s)); hh = z + dict(frondoso=8, frondoso2=7.4, pino=10, cipres=8.6, palmera=8.6, velero=10)[n] * s; sl = np.s_[max(0, j - k):j + k + 1, max(0, i - k):i + k + 1]; Z[sl] = np.maximum(Z[sl], hh)
 Image.fromarray(np.clip((nd.maximum_filter(Z, 2) + 3) * 2.5, 0, 255).astype(np.uint8)).save(T + '/alturas.png')
+# ---------- mapa para andar y conducir, a 0,5 m por píxel ----------
+# R = altura del suelo ((z+4)*10) · G = 128 no se pisa, 64 calzada, 32 macizo · B = sol de día (4 bits altos) y de tarde (4 bajos)
+import ciudad; from shapely.prepared import prep; from shapely.geometry import Point as Pt
+E = .5; w2, h2 = int(W / E), int(H / E); sue = np.zeros((h2, w2), np.float32) - 4; no = np.ones((h2, w2), bool); cal = np.zeros((h2, w2), bool); lz = np.ones((2, h2, w2), np.float32); up = Vector((0, 0, 1)); HO = [Vector(v) for v in ((1, 0, 0), (-1, 0, 0), (0, 1, 0), (0, -1, 0))]; caz = prep(ciudad.CALZ); isl = prep(ciudad.ISLA.buffer(6)); pin = isl.contains
+for j in range(h2):
+    y = y1 - (j + .5) * E
+    for i in range(w2):
+        x = x0 + (i + .5) * E
+        if Z0[j // 2, i // 2] <= -2.05: continue
+        b = ciudad.cerro(x, y); h, *_ = B.ray_cast(Vector((x, y, b + 2.05)), dn)
+        if h is None or h.z < -1.3: continue
+        g = h.z; sue[j, i] = g
+        if g > b + .5: continue
+        a, n, *_ = B.ray_cast(Vector((x, y, g + .9)), up)
+        if a is not None and n.z > .1: continue  # dentro de un edificio
+        if any(B.ray_cast(Vector((x, y, g + z)), v, .3)[0] for z in (.55, 1.15) for v in HO): continue
+        no[j, i] = False; cal[j, i] = caz.contains(Pt(x, y)); p = Vector((x, y, g + .9))
+        for k in (0, 1): lz[k, j, i] = 0 if B.ray_cast(p, SOL[k], 400)[0] else 1
+mz = no.copy()  # macizo: paredes y edificios, para que la cámara no los atraviese
+def disco(m, x, y, r, v, op=None):
+    a, b, k = (x - x0) / E, (y1 - y) / E, int(r / E) + 2; jj, ii = np.mgrid[max(0, int(b) - k):min(h2, int(b) + k + 1), max(0, int(a) - k):min(w2, int(a) + k + 1)]; d = np.hypot(ii + .5 - a, jj + .5 - b) * E <= r; s = m[jj, ii]; m[jj, ii] = np.where(d, v if op is None else op(s, v), s)
+for n, r in dict(frondoso=.42, frondoso2=.42, pino=.5, cipres=.6, palmera=.45, farola=.35, terraza=.85, terraza2=.85).items():
+    for x, y, z, _, s, _ in D['inst'].get(n, []): disco(no, x, y, r, True)
+for x, y, z, r, s, _ in D['inst'].get('banco', []): [disco(no, x + math.cos(r) * k, y + math.sin(r) * k, .36, True) for k in (-.6, -.2, .2, .6)]
+for n, (hc, r) in dict(frondoso=(5.6, 2.6), frondoso2=(5.2, 2.3), pino=(9, 3.2), palmera=(8, 1.8)).items():  # sombra de las copas
+    for x, y, z, _, s, _ in D['inst'].get(n, []):
+        for k in (0, 1):
+            d = SOL[k]; q = hc * s / d.z
+            if q < 40: disco(lz[k], x - d.x * q, y - d.y * q, r * s, .35, np.minimum)
+lab, _ = nd.label(~no); no |= lab != lab[int((y1 + 40) / E), int((1 - x0) / E)]  # solo queda libre lo que se alcanza andando desde la plaza
+lz = np.stack([nd.uniform_filter(l, 3) for l in lz]); o = np.zeros((h2, w2, 3), np.uint8); o[..., 0] = np.clip((sue + 4) * 10 + .5, 0, 255); o[..., 1] = no * 128 + cal * 64 + mz * 32; o[..., 2] = np.where(no, 0, np.round(lz[0] * 15) * 16 + np.round(lz[1] * 15)); Image.fromarray(o).save(T + '/paso.png', optimize=True); print('paso', os.path.getsize(T + '/paso.png') >> 10, 'KB', round(time.time() - t0, 1))
 # ---------- costa: distancia a tierra a 512 px sobre 700 m ----------
 from shapely.geometry import Polygon, Point
 from PIL import ImageDraw

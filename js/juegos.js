@@ -1,4 +1,4 @@
-// Dos juegos pequeños: diez tiros a una diana de aire y la palabra del día.
+// Tres juegos pequeños: diez tiros a una diana de aire, la palabra del día y el buscaminas.
 import { t, el, lee, guarda, lang, num, lienzo } from './comun.js';
 import { PALABRAS } from './palabras.js';
 
@@ -35,7 +35,7 @@ export function palabra(sitio) {
   const orden = LISTA.map((w, i) => [((i * 7919 + 9301) % 104729) * 2654435761 % 4294967296, w]).sort((a, b) => a[0] - b[0]).map(x => x[1]), sol = orden[((n % orden.length) + orden.length) % orden.length], cl = `cq_word_${LG}_${n}`, ce = `cq_wstats_${LG}`;
   const lj = (k, d) => { try { return JSON.parse(lee(k, 'null')) || d; } catch { return d; } }; let int = lj(cl, []), est = lj(ce, { played: 0, won: 0, streak: 0, best: 0, last: -1, dist: [0, 0, 0, 0, 0, 0] }), cur = '', av = '';
   const pun = g => { const r = Array(5).fill('x'), q = {}; for (let i = 0; i < 5; i++) if (g[i] === sol[i]) r[i] = 'g'; else q[sol[i]] = (q[sol[i]] || 0) + 1; for (let i = 0; i < 5; i++) if (r[i] !== 'g' && q[g[i]]) { r[i] = 'y'; q[g[i]]--; } return r; }, fin = () => int.includes(sol) || int.length > 5;
-  const caja = el('div', { tabindex: 0, 'aria-label': t('Palabra del día. Escribe cinco letras y pulsa Intro.', 'Word of the day. Type five letters and press Enter.') }), voz = el('p', { role: 'status', class: 'resumen', style: 'text-align:center;margin:.8rem 0;min-height:1.6em' });
+  const caja = el('div', { tabindex: 0, role: 'group', 'aria-label': t('Palabra del día. Escribe cinco letras y pulsa Intro.', 'Word of the day. Type five letters and press Enter.') }), voz = el('p', { role: 'status', class: 'resumen', style: 'text-align:center;margin:.8rem 0;min-height:1.6em' });
   function cierra() { if (est.last === n) return; est.played++; est.last = n; if (int.includes(sol)) { est.won++; est.streak = (est.lastWin === n - 1 ? est.streak : 0) + 1; est.lastWin = n; est.best = Math.max(est.best, est.streak); est.dist[int.length - 1]++; } else est.streak = 0; guarda(ce, JSON.stringify(est)); }
   function pulsa(k) { if (fin()) return; av = ''; if (k === '<') cur = cur.slice(0, -1); else if (k === '>') { if (cur.length < 5) av = t('Faltan letras', 'Not enough letters'); else { int.push(cur); cur = ''; guarda(cl, JSON.stringify(int)); if (fin()) cierra(); } } else if (cur.length < 5) cur += k; pinta(); }
   async function comparte(e) { const x = `${t('Palabra del día', 'Word of the day')} #${n} ${int.includes(sol) ? int.length : 'X'}/6\n${int.map(g => pun(g).map(r => ({ g: '🟩', y: '🟨', x: '⬛' })[r]).join('')).join('\n')}\nhttps://criscaballero.github.io/#palabra`; try { if (navigator.share && matchMedia('(pointer:coarse)').matches) await navigator.share({ text: x }); else { await navigator.clipboard.writeText(x); e.target.textContent = t('Copiado', 'Copied'); } } catch { /* cancelado */ } }
@@ -46,4 +46,39 @@ export function palabra(sitio) {
   }
   caja.addEventListener('keydown', e => { if (e.ctrlKey || e.metaKey || e.altKey) return; const k = e.key.toLowerCase(), b = e.target.dataset?.k; if (k === 'enter' && !b) { e.preventDefault(); pulsa('>'); } else if (k === 'backspace') { e.preventDefault(); pulsa('<'); } else if (/^[a-zñ]$/.test(k)) { e.preventDefault(); pulsa(k); } });
   (sitio.querySelector('.aqui') || sitio).replaceChildren(caja); pinta();
+}
+
+// ---------- buscaminas ----------
+export function minas(sitio) {
+  const NIV = innerWidth < 600 ? { facil: [9, 9, 10], medio: [10, 14, 22], dificil: [10, 21, 38] } : { facil: [9, 9, 10], medio: [12, 12, 24], dificil: [16, 14, 40] }, TX = { facil: t('Fácil', 'Easy'), medio: t('Medio', 'Medium'), dificil: t('Difícil', 'Hard') };
+  let niv = lee('cq_minas_nivel', 'facil'), C, F, M, B = [], estado, t0 = 0, reloj = 0, foco = 0, bandera = false, largo = 0, tocado = false; if (!NIV[niv]) niv = 'facil';
+  const reja = el('div', { class: 'minas', role: 'grid', 'aria-label': t('Buscaminas. Flechas para moverte, Intro para abrir, F para marcar.', 'Minesweeper. Arrow keys to move, Enter to open, F to flag.') }), voz = el('p', { class: 'resumen', role: 'status' }), marc = el('span'), cro = el('span');
+  const bN = Object.keys(NIV).map(k => el('button', { type: 'button', class: 'opcion', 'aria-pressed': String(k === niv), onclick: () => { niv = k; guarda('cq_minas_nivel', k); bN.forEach((b, i) => b.setAttribute('aria-pressed', Object.keys(NIV)[i] === k)); nueva(); } }, TX[k])), bM = el('button', { type: 'button', class: 'opcion', 'aria-pressed': 'false', onclick: () => { bandera = !bandera; bM.setAttribute('aria-pressed', bandera); } }, t('Poner banderas', 'Plant flags')), bO = el('button', { type: 'button', class: 'opcion', onclick: () => nueva() }, t('Otra partida', 'New game'));
+  const vec = i => { const x = i % C, y = (i / C) | 0, r = []; for (let b = -1; b < 2; b++) for (let a = -1; a < 2; a++) if ((a || b) && x + a >= 0 && x + a < C && y + b >= 0 && y + b < F) r.push((y + b) * C + x + a); return r; };
+  const rec = () => +lee('cq_minas_' + niv, 0), pasa = () => Math.floor((performance.now() - t0) / 1000);
+  function nueva() {
+    [C, F, M] = NIV[niv]; clearInterval(reloj); estado = 'lista'; foco = 0; B = Array.from({ length: C * F }, () => ({ mina: false, n: 0, ab: false, ba: false })); reja.style.setProperty('--c', C); reja.dataset.nivel = niv;
+    reja.replaceChildren(...Array.from({ length: F }, (_, y) => el('div', { role: 'row' }, Array.from({ length: C }, (_, x) => { const b = el('button', { type: 'button', role: 'gridcell', tabindex: x + y ? -1 : 0, 'data-i': y * C + x }); B[y * C + x].b = b; return b; })))); B.forEach((_, i) => pinta(i));
+    cro.textContent = '0 s'; voz.textContent = rec() ? t(`Tu mejor tiempo aquí: ${rec()} s.`, `Your best time here: ${rec()} s.`) : t('La primera casilla nunca tiene mina.', 'The first square is never a mine.'); cuenta();
+  }
+  // las minas se reparten después del primer clic, lejos de él
+  function reparte(i) { const no = new Set([i, ...vec(i)]), L = [...B.keys()].filter(k => !no.has(k)); for (let k = 0; k < M; k++) B[L.splice(Math.floor(Math.random() * L.length), 1)[0]].mina = true; B.forEach((c, k) => { c.n = vec(k).filter(q => B[q].mina).length; }); estado = 'juego'; t0 = performance.now(); reloj = setInterval(() => { if (!reja.isConnected) return clearInterval(reloj); cro.textContent = pasa() + ' s'; }, 500); }
+  function pinta(i) { const c = B[i], b = c.b, pos = t(`fila ${((i / C) | 0) + 1}, columna ${i % C + 1}`, `row ${((i / C) | 0) + 1}, column ${i % C + 1}`); b.className = c.ab ? (c.mina ? 'mina' : 'ab n' + c.n) : c.ba ? 'ba' : ''; b.textContent = c.ab ? (c.mina ? '✹' : c.n || '') : c.ba ? '⚑' : ''; b.setAttribute('aria-label', pos + ': ' + (c.ab ? (c.mina ? t('mina', 'mine') : c.n ? t(`${c.n} alrededor`, `${c.n} nearby`) : t('vacía', 'empty')) : c.ba ? t('bandera', 'flag') : t('cerrada', 'closed'))); }
+  function cuenta() { marc.textContent = '⚑ ' + (M - B.filter(c => c.ba).length); }
+  function marca(i) { const c = B[i]; if (c.ab || estado === 'fin') return; c.ba = !c.ba; pinta(i); cuenta(); }
+  function abre(i) {
+    if (estado === 'fin') return; const c = B[i]; if (c.ba) return; if (estado === 'lista') reparte(i);
+    if (c.ab) { if (c.n && vec(i).filter(k => B[k].ba).length === c.n) for (const k of vec(i)) if (!B[k].ab && !B[k].ba) { if (B[k].mina) return pierde(k); destapa(k); } return gana(); }
+    if (c.mina) return pierde(i); destapa(i); gana();
+  }
+  function destapa(i) { const cola = [i]; while (cola.length) { const k = cola.pop(), c = B[k]; if (c.ab || c.ba) continue; c.ab = true; pinta(k); if (!c.n) cola.push(...vec(k)); } }
+  function pierde(i) { estado = 'fin'; clearInterval(reloj); B.forEach((c, k) => { if (c.mina && !c.ba) { c.ab = true; pinta(k); } }); B[i].b.classList.add('pum'); voz.textContent = t('Había una mina. Otra vez será.', 'That was a mine. Better luck next time.'); }
+  function gana() { if (B.some(c => !c.mina && !c.ab)) return; estado = 'fin'; clearInterval(reloj); const s = Math.max(1, pasa()), mejor = !rec() || s < rec(); if (mejor) guarda('cq_minas_' + niv, s); B.forEach((c, k) => { if (c.mina) { c.ba = true; pinta(k); } }); cuenta(); cro.textContent = s + ' s'; voz.textContent = t(`Campo limpio en ${s} s. `, `Field cleared in ${s} s. `) + (mejor ? t('Es tu mejor tiempo.', 'Your best time.') : t(`Tu mejor tiempo sigue en ${rec()} s.`, `Your best is still ${rec()} s.`)); }
+  const de = e => { const b = e.target.closest?.('button'); return b && reja.contains(b) ? +b.dataset.i : -1; };
+  reja.addEventListener('click', e => { const i = de(e); if (i < 0) return; if (tocado) { tocado = false; return; } va(i); bandera && !B[i].ab ? marca(i) : abre(i); }); reja.addEventListener('contextmenu', e => { e.preventDefault(); const i = de(e); if (i >= 0 && !largo) marca(i); });
+  reja.addEventListener('pointerdown', e => { const i = de(e); tocado = false; if (i < 0 || e.pointerType === 'mouse') return; clearTimeout(largo); largo = setTimeout(() => { tocado = true; marca(i); navigator.vibrate?.(15); largo = -1; setTimeout(() => { if (largo === -1) largo = 0; }, 700); }, 380); }); for (const x of ['pointerup', 'pointercancel', 'pointerleave']) reja.addEventListener(x, () => { if (largo > 0) { clearTimeout(largo); largo = 0; } });
+  function va(i) { B[foco].b.tabIndex = -1; foco = i; B[i].b.tabIndex = 0; }
+  reja.addEventListener('focusin', e => { const i = de(e); if (i >= 0) va(i); });
+  reja.addEventListener('keydown', e => { const x = foco % C, y = (foco / C) | 0, d = { ArrowLeft: [-1, 0], ArrowRight: [1, 0], ArrowUp: [0, -1], ArrowDown: [0, 1] }[e.key]; if (d) { e.preventDefault(); const a = x + d[0], b = y + d[1]; if (a >= 0 && a < C && b >= 0 && b < F) { va(b * C + a); B[foco].b.focus(); } } else if (e.key.toLowerCase() === 'f') { e.preventDefault(); marca(foco); } });
+  (sitio.querySelector('.aqui') || sitio).replaceChildren(el('div', { class: 'fila', role: 'group', 'aria-label': t('Dificultad', 'Difficulty') }, bN), el('p', { class: 'marcador tele' }, marc, cro), reja, voz, el('div', { class: 'fila' }, bO, bM)); nueva();
 }

@@ -2,7 +2,7 @@
 // node tools/mundo/estampas.js <hora> <carpeta de salida> [vistas,separadas,por,comas] [d|m|''] [escala]  (sirve el repo en http://localhost:8123)
 const { chromium } = require('playwright'), fs = require('fs');
 (async () => {
-  const [hora, sal, lista, f, k = 1] = process.argv.slice(2), V = (lista || 'inicio,ttd,ey,arena,lab,uc3m,singapur,vacante,hobbies,prosper,post').split(',');
+  const [hora, sal, lista, f, k = 1] = process.argv.slice(2), V = (lista || 'inicio,ttd,ey,arena,lab,uc3m,biblioteca,singapur,vacante,hobbies,prosper,post').split(',');
   const b = await chromium.launch({ args: ['--use-gl=angle', '--use-angle=swiftshader', '--enable-unsafe-swiftshader', '--ignore-gpu-blocklist'] });
   await Promise.all((f ? [f] : ['d', 'm']).map(async f => {
     const p = await (await b.newContext({ viewport: f === 'd' ? { width: 1600 * k, height: 1000 * k } : { width: 620 * k, height: 1100 * k }, isMobile: f === 'm' })).newPage();

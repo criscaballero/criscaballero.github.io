@@ -234,3 +234,125 @@ def gato():
     k.lathe('pintura', (0, 0, 0), [(0, 0), (.17, .02), (.2, .16), (.15, .36), (.09, .46), (0, .5)], 12, o, sy=.8); k.sphere('pintura', (.05, 0, .56), .125, 12, 8, o); k.sphere('pintura', (.14, 0, .52), .055, 8, 6, w)
     for sd in (-1, 1): k.face('pintura', [Vector((.03, sd * .03, .65)), Vector((.03, sd * .12, .63)), Vector((.02, sd * .09, .76))][::sd], [(0, 0)] * 3, None, None, o); k.face('pintura', [Vector((.03, sd * .03, .65)), Vector((.03, sd * .12, .63)), Vector((.02, sd * .09, .76))][::-sd], [(0, 0)] * 3, None, None, o); k.box('pintura', (.15, sd * .07, 0), (.1, .07, .2), 0, w); k.sphere('pintura', (.165, sd * .045, .585), .016, 6, 4, lin('#10140c'))
     k.tube('pintura', [(-.15, 0, .05), (-.35, .1, .08), (-.42, .25, .2), (-.35, .33, .34)], .045, 6, o, .03, True); return k
+
+# ---------- parque infantil: lo que se mueve. Origen en el eje de giro ----------
+def columpio():
+    k = Kit(False); L = 2.32
+    for x in (-.27, .27): k.tube('metal', [(x, 0, 0), (x, 0, -L + .02)], .017, 4, lin('#9aa0a5'))
+    k.box('pintura', (0, 0, -L - .03), (.62, .27, .05), 0, lin('#1f6fb5'), True); return k
+def balancin():
+    k = Kit(False); am, ro = lin('#f0b429'), lin('#d4483b'); k.box('pintura', (0, 0, -.05), (3.7, .28, .09), 0, am, True)
+    for s in (-1, 1): k.box('pintura', (s * 1.6, 0, .04), (.42, .36, .06), 0, ro, True); k.tube('metal', [(s * 1.22, -.16, .03), (s * 1.22, -.16, .42), (s * 1.22, .16, .42), (s * 1.22, .16, .03)], .025, 6, lin('#e9ecee'))
+    return k
+def carrusel():
+    k = Kit(False); cols = [lin(c) for c in ('#d4483b', '#f0b429', '#2d8f6f', '#1f6fb5')]; n = 24
+    k.lathe('pintura', (0, 0, 0), [(1.45, 0), (1.5, .05), (1.45, .1), (0, .1)], n, colf=lambda i, j: cols[(j // 3) % 4] if i == 2 else lin('#e9ecee'), smooth=False); k.lathe('pintura', (0, 0, 0), [(0, 0), (1.45, 0)][::-1], n, lin('#8d9498'))
+    k.lathe('metal', (0, 0, .1), [(.07, 0), (.07, .75)], 10, lin('#e9ecee')); k.lathe('pintura', (0, 0, .85), [(.0, -.02), (.3, 0), (.3, .05), (0, .07)], 16, lin('#f0b429'))
+    for i in range(4): a = math.tau * i / 4 + .4; c, s = math.cos(a), math.sin(a); k.tube('metal', [(c * .5, s * .5, .1), (c * .5, s * .5, .8), (c * .62, s * .62, .9), (c * 1.25, s * 1.25, .9), (c * 1.36, s * 1.36, .8), (c * 1.36, s * 1.36, .1)], .028, 6, lin('#e9ecee'))
+    return k
+def pelota():
+    k = Kit(False); R = .2; b, n = lin('#f6f6f2'), lin('#1b1e26'); P = []
+    fi = (1 + 5 ** .5) / 2
+    for a in (-1, 1):
+        for c in (-fi, fi): P += [Vector((0, a, c)).normalized(), Vector((a, c, 0)).normalized(), Vector((c, 0, a)).normalized()]
+    S, T = 20, 14
+    for i in range(T):
+        for j in range(S):
+            v = [Vector((math.sin(math.pi * u / T) * math.cos(math.tau * w / S), math.sin(math.pi * u / T) * math.sin(math.tau * w / S), -math.cos(math.pi * u / T))) for u, w in ((i, j), (i, j + 1), (i + 1, j + 1), (i + 1, j))]
+            q = [v[0]] + ([v[1]] if i else []) + ([v[2]] if i < T - 1 else []) + [v[3]]; q = v if 0 < i < T - 1 else ([v[0], v[2], v[3]] if i == 0 else [v[0], v[1], v[2]])
+            m = sum(v, Vector()).normalized(); k.face('pintura', [p * R for p in q], [(0, 0)] * len(q), None, q, n if max(m.dot(p) for p in P) > .93 else b)
+    return k
+# ---------- quien pasea. Mira hacia +x; cada pieza tiene su origen en la articulación ----------
+PIEL, JERSEY, VAQ, PELO = lin('#d9a380'), lin('#59606a'), lin('#2c4166'), lin('#1f1512')
+def bola(k, mat, c, r, t, sx=1, sy=1, sz=1, seg=12, n=8): k.lathe(mat, c, [(r * math.sin(math.pi * i / n), -r * sz * math.cos(math.pi * i / n)) for i in range(n + 1)], seg, t, sx, sy)
+def yo_cuerpo():
+    k = Kit(False); r = random.Random(12)
+    k.lathe('pintura', (0, 0, -.1), [(.6, 0), (.95, .05), (1.0, .14), (.86, .24)], 16, VAQ, .125, .168); k.lathe('ropa', (0, 0, .06), [(.93, 0), (1.0, .02), (.9, .14), (1.0, .28), (1.05, .36), (.86, .44), (.42, .485), (.3, .49)], 18, JERSEY, .118, .172)
+    k.lathe('pintura', (0, 0, .055), [(1.0, 0), (1.03, .02), (1.0, .045)], 18, lin('#1d2340'), .118, .172)
+    for d, t, w in ((0, '#f3f1ea', .012), (.022, '#1d2340', .012)):  # ribete del cuello en pico
+        for s in (-1, 1): k.tube('pintura', [(.03, s * (.085 + d), .53), (.108, s * (.052 + d), .455), (.126, s * (.004 + d * .6), .365 - d * 1.3)], w, 5, lin(t))
+    k.tube('pintura', [(0, 0, .5), (.012, 0, .63)], .047, 9, PIEL); k.face('pintura', [(.108, -.045, .46), (.124, 0, .372), (.108, .045, .46), (.05, 0, .535)], [(0, 0)] * 4, None, [(1, 0, .4)] * 4, PIEL)
+    c = (.02, 0, .735); bola(k, 'pintura', c, .1, PIEL, .96, .82, 1.26, 16, 12); bola(k, 'pintura', (.045, 0, .665), .06, PIEL, .95, .85, .8)
+    for s in (-1, 1): bola(k, 'pintura', (.103, s * .034, .748), .0135, lin('#f3efe8'), .6, 1.15, .75, 8, 6); bola(k, 'pintura', (.1095, s * .033, .748), .0075, lin('#4a4a38'), .6, 1, 1, 8, 6); k.tube('pintura', [(.105, s * .014, .772), (.107, s * .034, .78), (.09, s * .056, .772)], .0052, 4, PELO)
+    bola(k, 'pintura', (.118, 0, .722), .012, tuple(v * .96 for v in PIEL), .8, .8, 1.3, 8, 6); k.tube('pintura', [(.1, -.026, .695), (.112, -.012, .686), (.114, 0, .684), (.112, .012, .686), (.1, .026, .695)], .0055, 5, lin('#f6efe9')); k.tube('pintura', [(.101, -.028, .693), (.112, 0, .678), (.101, .028, .693)], .005, 5, lin('#b8605a'))
+    # melena larga y ondulada
+    bola(k, 'pintura', (-.004, 0, .757), .112, PELO, .97, .93, 1.16, 16, 10); 
+    for i in range(26):
+        a = math.radians(62 + 236 * i / 25); x0, y0 = math.cos(a) * .088, math.sin(a) * .09; L = r.uniform(.34, .43) * (.82 if abs(a - math.pi) > 1.5 else 1); ph = r.random() * 6; am = .013; pts = []
+        for j in range(8): t = j / 7; o = 1.03 + .32 * t if t < .6 else 1.22 - .1 * (t - .6); w = am * math.sin(t * 9 + ph); pts.append((-.004 + x0 * o + w * .5 - (.02 * t if x0 < 0 else -.012 * t), y0 * (o + .15 * t) + w, .8 - .06 * (1 - t) - L * t))
+        k.tube('pintura', pts, .027, 6, tuple(v * r.uniform(.8, 1.7) for v in PELO), .012, True)
+    # mochila
+    am = lin('#ffc93c'); k.lathe('ropa', (-.185, 0, .1), [(.0, -.01), (.9, 0), (1.0, .05), (1.0, .24), (.86, .33), (.5, .37), (0, .38)], 20, am, .075, .13, sup=3.4); k.lathe('ropa', (-.262, 0, .12), [(0, -.005), (.95, 0), (1, .03), (1, .13), (.9, .155), (0, .16)], 16, tuple(v * .82 for v in am), .03, .095, sup=3.4)
+    for s in (-1, 1): k.tube('ropa', [(-.12, s * .085, .47), (-.02, s * .1, .535), (.09, s * .1, .47), (.125, s * .105, .33), (.06, s * .14, .16), (-.12, s * .12, .13)], .014, 5, tuple(v * .8 for v in am))
+    return k
+def yo_brazo():
+    k = Kit(False); bola(k, 'ropa', (0, 0, -.005), .058, JERSEY); k.tube('ropa', [(0, 0, 0), (-.006, 0, -.14), (0, 0, -.26), (.022, 0, -.38), (.05, 0, -.49)], .054, 9, JERSEY, .04); k.tube('pintura', [(.048, 0, -.475), (.053, 0, -.5)], .042, 9, lin('#1d2340')); bola(k, 'pintura', (.066, 0, -.545), .038, PIEL, .8, .62, 1.35, 9, 7); return k
+def yo_muslo():
+    k = Kit(False); k.tube('pintura', [(0, 0, .02), (.008, 0, -.2), (0, 0, -.43)], .088, 10, VAQ, .06); bola(k, 'pintura', (0, 0, -.43), .061, VAQ, 1, 1, 1, 10, 6); return k
+def yo_pierna():
+    k = Kit(False); z = lin('#f4f3ef'); k.tube('pintura', [(0, 0, .01), (-.012, 0, -.14), (0, 0, -.4)], .06, 10, VAQ, .05); k.lathe('pintura', (.045, 0, -.475), [(.9, 0), (1.02, .012), (1.0, .03)], 14, lin('#ffffff'), .135, .05, sup=2.6); k.lathe('pintura', (.04, 0, -.445), [(1.0, 0), (.96, .035), (.62, .075), (.45, .1)], 14, z, .128, .047, sup=2.4); k.box('pintura', (-.085, 0, -.42), (.02, .04, .05), 0, lin('#ff5fa8')); return k
+def perro():
+    """Perro color canela; las patas y el rabo van aparte."""
+    k = Kit(False); o, w, n = lin('#c98a48'), lin('#f3e6cf'), lin('#1b1512')
+    k.tube('pintura', [(-.3, 0, .43), (-.1, 0, .455), (.1, 0, .445), (.24, 0, .47)], .125, 14, o, .145); bola(k, 'pintura', (-.3, 0, .43), .126, o, .8, 1, 1); bola(k, 'pintura', (.25, 0, .465), .147, o, .75, 1, 1.05); bola(k, 'pintura', (.285, 0, .43), .115, w, .8, .8, 1.15)
+    k.tube('pintura', [(.24, 0, .5), (.36, 0, .66)], .1, 12, o, .08); bola(k, 'pintura', (.4, 0, .71), .104, o, 1.05, .95, .95, 14, 10); k.lathe('pintura', (.51, 0, .68), [(0, -.045), (.8, -.035), (1, 0), (.8, .035), (0, .045)], 12, w, .09, .05); bola(k, 'pintura', (.595, 0, .7), .02, n, .8, 1.1, .8, 8, 6); k.tube('pintura', [(.33, -.1, .57), (.375, 0, .535), (.33, .1, .57)], .016, 6, lin('#e64d8b'))
+    for s in (-1, 1): bola(k, 'pintura', (.482, s * .048, .738), .0135, n, .7, 1, 1.1, 8, 6); k.lathe('pintura', (.36, s * .098, .71), [(0, -.12), (.8, -.085), (1, -.02), (.7, .06), (0, .075)], 10, tuple(v * .62 for v in o), .05, .02)
+    return k
+def perro_pata():
+    k = Kit(False); o, w = lin('#c98a48'), lin('#f3e6cf'); k.tube('pintura', [(0, 0, .03), (-.012, 0, -.15), (.004, 0, -.31)], .055, 9, o, .032); bola(k, 'pintura', (.014, 0, -.335), .042, w, 1.25, .95, .7, 10, 6); return k
+def perro_rabo(): k = Kit(False); k.tube('pintura', [(0, 0, 0), (-.1, 0, .06), (-.17, 0, .17), (-.17, 0, .28)], .035, 8, lin('#c98a48'), .02, True); bola(k, 'pintura', (-.17, 0, .28), .024, lin('#f3e6cf'), 1, 1, 1, 8, 6); return k
+# ---------- el coche que se conduce: utilitario redondeado; las ruedas van aparte ----------
+def loft(k, mat, est, n, tint, colf=None, e=(.5, .55)):
+    """Piel suave entre secciones (x, semiancho, z bajo, z alto)."""
+    R = []
+    for x, w, z0, z1 in est:
+        c = (z0 + z1) / 2; h = (z1 - z0) / 2; ring = []
+        for i in range(n): a = math.tau * i / n; ca, sa = math.cos(a), math.sin(a); ring.append(Vector((x, math.copysign(abs(ca) ** e[0], ca) * w, c + math.copysign(abs(sa) ** e[1], sa) * h)))
+        R.append(ring)
+    m = len(R); N = [[None] * n for _ in range(m)]
+    for i in range(m):
+        for j in range(n): u = R[min(m - 1, i + 1)][j] - R[max(0, i - 1)][j]; v = R[i][(j + 1) % n] - R[i][j - 1]; q = v.cross(u) * -1; q = u.cross(v) * -1; N[i][j] = q.normalized() if q.length > 1e-9 else Vector((1, 0, 0))
+    for i in range(m - 1):
+        for j in range(n):
+            q = [(i, j), (i + 1, j), (i + 1, (j + 1) % n), (i, (j + 1) % n)]; p = [R[a][b] for a, b in q]; nn = [N[a][b] for a, b in q]; g = (p[2] - p[0]).cross(p[3] - p[1])
+            if g.dot(p[0] + p[2] - Vector((p[0].x + p[2].x, 0, sum(est[i][2:4])))) < 0: p, nn = p[::-1], nn[::-1]
+            f = sum(nn, Vector()); ce = (p[0] + p[2]) / 2; out = Vector((0, ce.y, ce.z - sum(est[i][2:4]) / 2)); nn = [v if v.dot(out) >= -1e-6 else -v for v in nn]; k.face(mat, p, [(0, 0)] * 4, None, nn, colf(i, j) if colf else tint)
+    for ring, s in ((R[0], -1), (R[-1], 1)):
+        q = ring if (ring[1] - ring[0]).cross(ring[2] - ring[1]).x * s > 0 else ring[::-1]; k.face(mat, q, [(0, 0)] * n, None, [Vector((s, 0, 0))] * n, colf(0 if s < 0 else m - 2, 0) if colf else tint)
+def coche_yo(letras=None):
+    k = Kit(False); am = lin('#ffc21f'); vi = lin('#10161c'); cr = lin('#d9dee2'); ne = lin('#15171a')
+    loft(k, 'carroceria', [(-1.80, .52, .42, .70), (-1.78, .66, .33, .80), (-1.70, .755, .27, .90), (-1.45, .80, .24, .97), (-.9, .82, .22, .985), (0, .825, .22, .975), (.7, .82, .22, .955), (1.15, .81, .23, .925), (1.5, .775, .26, .86), (1.70, .69, .31, .76), (1.80, .54, .37, .66)], 28, am, e=(.42, .62))
+    loft(k, 'vidrio', [(-1.52, .60, .86, 1.0), (-1.38, .66, .86, 1.22), (-1.1, .69, .86, 1.42), (-.6, .695, .86, 1.485), (0, .69, .86, 1.47), (.3, .675, .86, 1.36), (.72, .64, .86, 1.10), (.98, .58, .86, .955)], 28, vi, e=(.36, .5))
+    loft(k, 'carroceria', [(-1.36, .50, 1.30, 1.335), (-1.1, .585, 1.36, 1.455), (-.6, .60, 1.39, 1.512), (0, .595, 1.385, 1.495), (.2, .55, 1.37, 1.43)], 24, am, e=(.5, .7))
+    for s in (-1, 1):
+        for a, b, t in (((-.36, .69, .93), (-.36, .62, 1.44), am), ((-1.16, .69, .95), (-1.2, .60, 1.40), am), ((.86, .655, .95), (.2, .60, 1.42), am), ((-1.62, .62, .93), (-1.3, .55, 1.34), am)): k.tube('carroceria', [(a[0], s * (a[1] + .02), a[2]), ((a[0] + b[0]) / 2, s * ((a[1] + b[1]) / 2 + .035), (a[2] + b[2]) / 2), (b[0], s * (b[1] + .012), b[2])], .03, 6, t)
+        k.tube('metal', [(-1.62, s * .765, .945), (-.9, s * .80, .975), (.2, s * .803, .965), (.95, s * .79, .935)], .012, 5, cr)
+        for wx in (-1.12, 1.12):  # paso de rueda y aleta
+            y = s * .83; ci = [Vector((wx + math.cos(math.tau * i / 26) * .375, y - s * (.012 + (0.02 if abs(wx + math.cos(math.tau * i / 26) * .375) > 1.4 else 0)), .32 + math.sin(math.tau * i / 26) * .375)) for i in range(26)]; k.face('pintura', ci if s < 0 else ci[::-1], [(0, 0)] * 26, None, [Vector((0, s, 0))] * 26, ne)
+            k.tube('carroceria', [(wx + math.cos(t) * .39, y - s * .015, .32 + math.sin(t) * .39) for t in (math.pi * i / 14 for i in range(15))], .035, 6, am)
+        k.box('pintura', (0, s * .805, .24), (1.5, .06, .09), 0, ne, True); k.box('metal', (-.22, s * .828, .80), (.17, .02, .028), 0, cr, True); k.tube('carroceria', [(.62, s * .70, 1.0), (.62, s * .84, 1.04)], .028, 6, am); bola(k, 'carroceria', (.60, s * .89, 1.06), .085, am, .6, .9, .75); k.face('vidrio', [Vector((.552, s * .89 + math.cos(math.tau * i / 12) * .06 * -s, 1.06 + math.sin(math.tau * i / 12) * .048)) for i in range(12)][::1], [(0, 0)] * 12, None, None, lin('#7d8c96'))
+        # faros redondos, intermitentes y pilotos
+        for x, y, z, r, m, t, n in ((1.735, .545, .70, .125, 'metal', cr, (1, .22 * s, .3)), (1.748, .547, .703, .1, 'faro', lin('#fff3d8'), (1, .22 * s, .3)), (1.765, .50, .50, .055, 'faro', lin('#fff3d8'), (1, .2 * s, 0)), (-1.752, .60, .77, .085, 'metal', cr, (-1, .3 * s, .15)), (-1.768, .602, .772, .068, 'piloto', lin('#ff2a1a'), (-1, .3 * s, .15))):
+            nn = Vector(n).normalized(); u = nn.cross(Vector((0, 0, 1))).normalized(); v = u.cross(nn) * -1; v = nn.cross(u); c = Vector((x, s * y, z)); q = [c + u * math.cos(math.tau * i / 20) * r + v * math.sin(math.tau * i / 20) * r for i in range(20)]
+            if (q[1] - q[0]).cross(q[2] - q[1]).dot(nn) < 0: q = q[::-1]
+            ba = [p - nn * .05 for p in q]; k.face(m, q, [(0, 0)] * 20, None, [nn] * 20, t); [k.face(m, [ba[i], ba[(i + 1) % 20], q[(i + 1) % 20], q[i]], [(0, 0)] * 4, None, None, t) for i in range(20)]
+    k.tube('metal', [(1.75, -.62, .40), (1.84, -.3, .40), (1.85, 0, .40), (1.84, .3, .40), (1.75, .62, .40)], .035, 7, cr, None, True); k.tube('metal', [(-1.76, -.62, .44), (-1.85, -.3, .44), (-1.86, 0, .44), (-1.85, .3, .44), (-1.76, .62, .44)], .035, 7, cr, None, True)
+    for x, s in ((1.872, 1), (-1.882, -1)): k.box('pintura', (x, 0, .345 if s > 0 else .52), (.014, .46, .11), 0, lin('#fbfbf8'), True); k.box('pintura', (x + s * .002, .205 * s * -1, .345 if s > 0 else .52), (.014, .05, .11), 0, lin('#1f4fa3'), True)
+    # portaequipajes con libros
+    for y in (-.4, .4): k.tube('metal', [(-1.0, y, 1.5), (-.95, y, 1.565), (-.05, y, 1.565), (0, y, 1.5)], .015, 5, cr)
+    for i in range(5): k.tube('metal', [(-.95 + i * .22, -.4, 1.565), (-.95 + i * .22, .4, 1.565)], .011, 4, cr)
+    z = 1.58
+    for c, w, d, h, r in (('#22305c', .5, .36, .1, .1), ('#c8352b', .46, .34, .085, -.12), ('#0f7f72', .42, .3, .075, .22)): k.box('pintura', (-.52, 0, z), (w, d, h), r, lin(c)); k.box('pintura', (-.515, .006, z + .012), (w - .01, d - .01, h - .024), r, lin('#f3ead6')); z += h
+    for y in (-.13, .13): k.tube('pintura', [(-.52 + (y * .2), -.39 * 1, 1.565), (-.52 + y, -.12, z + .012), (-.52 + y, .12, z + .012), (-.52 + (y * .2), .39, 1.565)], .012, 4, lin('#8a4a2c'))
+    return k
+def rueda():
+    k = Kit(False); R, w = .3, .095; n = 26; ne, cr = lin('#17181a'), lin('#d9dee2'); P = [(R * .68, -w), (R * .94, -w), (R, -w * .7), (R, w * .7), (R * .94, w), (R * .68, w)]
+    for (r0, y0), (r1, y1) in zip(P, P[1:]):
+        for i in range(n):
+            t0, t1 = math.tau * i / n, math.tau * (i + 1) / n; q = [Vector((math.cos(t0) * r0, y0, math.sin(t0) * r0)), Vector((math.cos(t1) * r0, y0, math.sin(t1) * r0)), Vector((math.cos(t1) * r1, y1, math.sin(t1) * r1)), Vector((math.cos(t0) * r1, y1, math.sin(t0) * r1))]; g = (q[2] - q[0]).cross(q[3] - q[1]); o = Vector((math.cos(t0) * (abs(y1 - y0) + 1e-3), 0 if y1 != y0 else 0, math.sin(t0) * (abs(y1 - y0) + 1e-3))) if abs(y1 - y0) > 1e-6 else Vector((0, y0, 0))
+            if g.dot(o) < 0: q = q[::-1]
+            k.face('pintura', q, [(0, 0)] * 4, None, None, ne)
+    for s in (-1, 1):
+        for r, y, t, m in ((R * .7, .8, cr, 'metal'), (R * .2, .95, cr, 'metal')): q = [Vector((math.cos(math.tau * i / 20) * r, s * w * y, math.sin(math.tau * i / 20) * r)) for i in range(20)]; k.face(m, q if s < 0 else q[::-1], [(0, 0)] * 20, None, None, t)
+        for i in range(8): a = math.tau * i / 8; c = Vector((math.cos(a) * R * .45, s * w * .84, math.sin(a) * R * .45)); q = [c + Vector((math.cos(math.tau * j / 8) * .034, 0, math.sin(math.tau * j / 8) * .034)) for j in range(8)]; k.face('pintura', q if s < 0 else q[::-1], [(0, 0)] * 8, None, None, lin('#2a2d31'))
+    return k

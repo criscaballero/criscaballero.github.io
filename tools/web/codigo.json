@@ -1,0 +1,109 @@
+{
+  "vortex": {
+    "repo": "jferreiros/vortex",
+    "commit": "640245a4ef12ce069c829984a5744ca3000daaf1",
+    "archivos": [
+      {
+        "ruta": "vortex/line/pathways.py",
+        "lineas": [
+          112,
+          162
+        ],
+        "texto": "vortex-1.py.txt",
+        "que": [
+          "Cuando se reserva o se cancela una cita, decide qué llamada sale y a quién.",
+          "When a visit is booked or cancelled, it decides which call goes out and to whom."
+        ]
+      },
+      {
+        "ruta": "vortex/line/confirmation_calls.py",
+        "lineas": [
+          1386,
+          1407
+        ],
+        "texto": "vortex-2.py.txt",
+        "que": [
+          "Deja los teléfonos de las fichas en el formato que acepta Twilio.",
+          "Turns the phone numbers on file into the format Twilio accepts."
+        ]
+      }
+    ]
+  },
+  "preply": {
+    "repo": "centenohugo/project-barcelona",
+    "commit": "2bc51fd901b37ac94e581499df818ef75863dbe6",
+    "archivos": [
+      {
+        "ruta": "src/preprocessing_scripts/build_vocabulary_processed.py",
+        "lineas": [
+          113,
+          127
+        ],
+        "texto": "preply-1.py.txt",
+        "que": [
+          "Puntúa la riqueza del vocabulario con los niveles CEFR, de A1 a C2.",
+          "Scores how rich the vocabulary is, using CEFR levels from A1 to C2."
+        ]
+      },
+      {
+        "ruta": "src/preprocessing_scripts/build_vocabulary_processed.py",
+        "lineas": [
+          90,
+          95
+        ],
+        "texto": "preply-2.py.txt",
+        "que": [
+          "Busca el nivel de cada palabra: primero por el lema y luego tal como se dijo.",
+          "Finds the level of each word: by lemma first, then as it was said."
+        ]
+      }
+    ]
+  },
+  "bidatia": {
+    "privado": true,
+    "archivos": [
+      {
+        "ruta": "equipoB_volumetria/dq_volumetria/alertas.py",
+        "lineas": [
+          32,
+          62
+        ],
+        "texto": "bidatia-1.py.txt",
+        "que": [
+          "Decide si el volumen de un periodo es normal, merece un aviso o es crítico.",
+          "Decides whether the volume of a period is normal, deserves a warning or is critical."
+        ]
+      }
+    ]
+  },
+  "carrera": {
+    "repo": "criscaballero/race-strategy-sim",
+    "commit": "e98001befa7221aeceabd6c0a68698f94885ee67",
+    "archivos": [
+      {
+        "ruta": "src/race_env.py",
+        "lineas": [
+          89,
+          114
+        ],
+        "texto": "carrera-1.py.txt",
+        "que": [
+          "Lo que puede elegir el agente: mantener, apretar o conservar.",
+          "What the agent can choose: hold the pace, push or conserve."
+        ]
+      },
+      {
+        "ruta": "src/models.py",
+        "lineas": [
+          16,
+          37
+        ],
+        "texto": "carrera-2.py.txt",
+        "que": [
+          "Cómo se gasta el neumático. Cuanto más viejo, más rápido.",
+          "How the tyre wears. The older it is, the faster it goes."
+        ]
+      }
+    ]
+  }
+}

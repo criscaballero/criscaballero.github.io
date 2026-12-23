@@ -2,19 +2,40 @@
 
 Web personal de Cristina Caballero Rivas: [criscaballero.github.io](https://criscaballero.github.io/) ([in English](https://criscaballero.github.io/en/)).
 
-El CV es HTML normal. Detrás hay una ciudad en miniatura que se recorre al hacer scroll o pilotando un dron. Si el equipo no tiene gráficos 3D, la página enseña fotografías de cada parada.
+El CV es HTML normal. Detrás hay una ciudad en miniatura que se recorre al hacer scroll, a pie, en coche o con un dron. Si el equipo no tiene gráficos 3D, la página enseña fotografías de cada parada.
 
 ## Cómo está hecha
 
 | Carpeta | Contenido |
 | --- | --- |
 | `index.html`, `en/index.html` | Páginas generadas. No se editan a mano. |
-| `tools/web/` | Plantilla bilingüe (`[[español||inglés]]`) y su generador. |
+| `bidatia/` | Informe de resultados de BiDATiA, con datos sintéticos (español e inglés). |
+| `tools/web/` | Plantilla bilingüe (`[[español||inglés]]`), su generador y los fragmentos de código de los proyectos (`codigo.json`). |
 | `css/`, `js/` | Estilos y módulos, sin compilación. three.js va incluido en `js/vendor/`. |
 | `tools/mundo/` | La ciudad en Python con Blender (`bpy`): piezas, materiales, luz y exportación. |
-| `assets/mundo/` | Modelo comprimido, texturas y luz precalculada de día, al atardecer y de noche. |
+| `assets/mundo/` | Modelo comprimido, texturas, mapa de paso y luz precalculada de día, al atardecer y de noche. |
+| `lecturas.json` | Los artículos recomendados de la biblioteca. |
 | `assets/fotos/` | Fotografías fijas de la ciudad. |
 | `pixel/` | La versión anterior de la web, un juego en pixel art. |
+
+## Añadir una lectura a la biblioteca
+
+Añade una entrada a `lecturas.json`. No hay que regenerar nada:
+
+```json
+[
+  {
+    "titulo": "Título del artículo",
+    "url": "https://ejemplo.com/articulo",
+    "autor": "Autor o medio",
+    "nota": "Por qué me gustó, en una frase.",
+    "nota_en": "Why I liked it, in one sentence.",
+    "idioma": "es"
+  }
+]
+```
+
+Solo son obligatorios `titulo` y `url`.
 
 ## Cambiar un texto
 
@@ -31,6 +52,17 @@ python3 -m http.server 8123
 ```
 
 Con `?3d=1` se fuerza el 3D y con `?3d=0` se ven las fotografías.
+
+## El paseo
+
+| Archivo | Contenido |
+| --- | --- |
+| `js/explorar.js` | Modos a pie, coche y dron, cámara, mandos y paneles. |
+| `js/terreno.js` | Suelo, choques y rutas, a partir de `assets/mundo/paso.png`. |
+| `js/personajes.js`, `js/coche.js` | El personaje, el perro y el coche. |
+| `js/cosas.js` | Todo lo que se puede usar: columpios, noria, globo, pelotas, faro... |
+
+Las direcciones `#pasear`, `#conducir` y `#volar` abren cada modo.
 
 ## Cambiar la ciudad
 
