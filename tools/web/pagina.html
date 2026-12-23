@@ -92,28 +92,15 @@
 
 <section id="ttd" class="parada" data-vista="ttd">
   <article class="hoja">
-    <header><h2>The Trade Desk</h2><p class="cargo">[[Software Engineering Intern, High Performance Computing||Software Engineering Intern, High Performance Computing]]<span>[[jun – sep 2026 · Madrid||Jun – Sep 2026 · Madrid]]</span></p></header>
-    <p class="entrada">[[Diseñé y construí la capa de observabilidad de los pipelines de ingesta de Targeting Data Search. Antes, encontrar un fallo podía llevar horas, revisando cada etapa a mano. Con el índice de trazas es una consulta de segundos.||I designed and built the observability layer for the Targeting Data Search ingestion pipelines. Finding a failure used to mean checking every stage by hand, which could take hours. With the trace index it is a query that takes seconds.]]</p>
-    <dl class="cifras">
-      <div><dt>[[jobs de Flink con trazas||Flink jobs with tracing]]</dt><dd>24</dd></div>
-      <div><dt>[[señales sintéticas||synthetic signals]]</dt><dd>10</dd></div>
-      <div><dt>[[estrategias de verificación||verification strategies]]</dt><dd>4</dd></div>
-    </dl>
-    <h3>[[Lo que construí||What I built]]</h3>
+    <header><h2>The Trade Desk</h2><p class="cargo">Software Engineering Intern<span>[[jun – sep 2026 · Madrid||Jun – Sep 2026 · Madrid]]</span></p></header>
+    <p class="entrada">[[Trabajé en la observabilidad de pipelines de datos en tiempo real: que un fallo se vea pronto y se sepa dónde mirar.||I worked on observability for real-time data pipelines, so that a failure shows up early and people know where to look.]]</p>
     <ul class="hechos">
-      <li>[[<b>Paneles y alertas</b> en Grafana y Prometheus con métricas que Flink, Kafka y Elasticsearch ya ofrecían. No hizo falta tocar el código de los jobs.||<b>Dashboards and alerts</b> in Grafana and Prometheus, using metrics that Flink, Kafka and Elasticsearch already offered. No job code had to change.]]</li>
-      <li>[[<b>Monitorización sintética.</b> Registros de prueba entran por los mismos caminos que los reales, por SQL y por API, y otro servicio comprueba que llegan al buscador a tiempo. Al desplegarla encontré y arreglé fallos que no daban ningún error.||<b>Synthetic monitoring.</b> Test records enter through the same paths as real ones, over SQL and the API, and a separate service checks that they reach the search index on time. Rolling it out, I found and fixed failures that raised no error at all.]]</li>
-      <li>[[<b>Exportador de Elasticsearch a Prometheus</b>, en Python con FastAPI, con métricas de drift, datos obsoletos y cobertura.||<b>Elasticsearch-to-Prometheus exporter</b>, in Python with FastAPI, with drift, staleness and coverage metrics.]]</li>
-      <li>[[<b>Índice de trazas.</b> 24 jobs de Flink apuntan por dónde ha pasado cada registro. Todos se despliegan en Kubernetes con un único chart de Helm.||<b>Trace index.</b> 24 Flink jobs record where each record has been. They all deploy to Kubernetes from a single Helm chart.]]</li>
+      <li>[[<b>Paneles y alertas</b> que muestran si el sistema va bien.||<b>Dashboards and alerts</b> that show whether the system is healthy.]]</li>
+      <li>[[<b>Comprobaciones automáticas</b> de que los datos llegan completos y a tiempo.||<b>Automatic checks</b> that data arrives complete and on time.]]</li>
+      <li>[[<b>Métricas</b> sobre la calidad de los datos.||<b>Metrics</b> on data quality.]]</li>
     </ul>
-    <h3>[[Decisiones de diseño||Design decisions]]</h3>
-    <ul class="hechos">
-      <li>[[<b>Quien envía la prueba y quien la comprueba no se comunican.</b> Si uno de los dos falla, no tapa un fallo del pipeline.||<b>The sender and the checker never talk to each other.</b> If one of them breaks, it can't hide a pipeline failure.]]</li>
-      <li>[[<b>Calcular el volumen antes de crear un índice.</b> El primer diseño crecía demasiado, así que lo cambié. En el definitivo, los datos antiguos se borran solos.||<b>Work out the volume before creating an index.</b> The first design grew too fast, so I changed it. In the final one, old data deletes itself.]]</li>
-      <li>[[<b>Un job por cada fuente de datos.</b> Son más piezas que mantener, pero cambiar una no para las demás.||<b>One job per data source.</b> There are more pieces to maintain, but changing one doesn't stop the others.]]</li>
-    </ul>
-    <p class="con">Python · FastAPI · SQL · Apache Flink · Kafka · Elasticsearch · Prometheus · Grafana · Kubernetes · Helm</p>
-    <p class="nota">[[Mi trabajo de fin de grado trata de este proyecto. Aquí lo resumo sin código ni datos internos.||My bachelor's thesis is about this project. This is a summary, with no internal code or data.]]</p>
+    <p class="con">Python · Apache Flink · Kafka · Elasticsearch · Prometheus · Grafana</p>
+    <p class="nota">[[Es una descripción general, sin nombres, cifras ni datos internos de la empresa.||This is a general description, with no internal names, figures or data from the company.]]</p>
   </article>
   <article class="hoja demo" id="demo-pipeline" data-demo="pipeline" data-vista="ttd">
     <header><h3>[[Rompe el pipeline||Break the pipeline]]</h3><p>[[Provoca un fallo y mira cómo se encuentra con observabilidad y sin ella. Es una simulación mía, sin datos ni código de la empresa.||Cause a failure and see how it is found with and without observability. This is my own simulation, with no company data or code.]]</p></header>

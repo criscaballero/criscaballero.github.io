@@ -139,7 +139,7 @@ textarea{resize:vertical;line-height:1.5}
 .nodo{border:1.5px solid var(--linea);border-radius:4px;padding:.6rem .7rem;transition:border-color .3s,background .3s}
 .nodo b{display:block}.nodo .tele{color:var(--tinta2)}
 .nodo.mal{border-color:var(--mal);background:color-mix(in srgb,var(--mal) 12%,transparent)}.nodo.mal .tele{color:var(--mal)}
-.senales{display:grid;grid-template-columns:repeat(10,1fr);gap:4px}
+.senales{display:grid;grid-template-columns:repeat(8,1fr);gap:4px}
 .senales i{height:1.5rem;border-radius:2px;background:color-mix(in srgb,var(--bien) 55%,transparent);transition:background .25s}
 .senales i.mal{background:var(--mal)}
 .cara{display:grid;grid-template-columns:1fr 1fr;gap:1rem}

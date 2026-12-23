@@ -92,28 +92,15 @@
 
 <section id="ttd" class="parada" data-vista="ttd">
   <article class="hoja">
-    <header><h2>The Trade Desk</h2><p class="cargo">Software Engineering Intern, High Performance Computing<span>Jun – Sep 2026 · Madrid</span></p></header>
-    <p class="entrada">I designed and built the observability layer for the Targeting Data Search ingestion pipelines. Finding a failure used to mean checking every stage by hand, which could take hours. With the trace index it is a query that takes seconds.</p>
-    <dl class="cifras">
-      <div><dt>Flink jobs with tracing</dt><dd>24</dd></div>
-      <div><dt>synthetic signals</dt><dd>10</dd></div>
-      <div><dt>verification strategies</dt><dd>4</dd></div>
-    </dl>
-    <h3>What I built</h3>
+    <header><h2>The Trade Desk</h2><p class="cargo">Software Engineering Intern<span>Jun – Sep 2026 · Madrid</span></p></header>
+    <p class="entrada">I worked on observability for real-time data pipelines, so that a failure shows up early and people know where to look.</p>
     <ul class="hechos">
-      <li><b>Dashboards and alerts</b> in Grafana and Prometheus, using metrics that Flink, Kafka and Elasticsearch already offered. No job code had to change.</li>
-      <li><b>Synthetic monitoring.</b> Test records enter through the same paths as real ones, over SQL and the API, and a separate service checks that they reach the search index on time. Rolling it out, I found and fixed failures that raised no error at all.</li>
-      <li><b>Elasticsearch-to-Prometheus exporter</b>, in Python with FastAPI, with drift, staleness and coverage metrics.</li>
-      <li><b>Trace index.</b> 24 Flink jobs record where each record has been. They all deploy to Kubernetes from a single Helm chart.</li>
+      <li><b>Dashboards and alerts</b> that show whether the system is healthy.</li>
+      <li><b>Automatic checks</b> that data arrives complete and on time.</li>
+      <li><b>Metrics</b> on data quality.</li>
     </ul>
-    <h3>Design decisions</h3>
-    <ul class="hechos">
-      <li><b>The sender and the checker never talk to each other.</b> If one of them breaks, it can't hide a pipeline failure.</li>
-      <li><b>Work out the volume before creating an index.</b> The first design grew too fast, so I changed it. In the final one, old data deletes itself.</li>
-      <li><b>One job per data source.</b> There are more pieces to maintain, but changing one doesn't stop the others.</li>
-    </ul>
-    <p class="con">Python · FastAPI · SQL · Apache Flink · Kafka · Elasticsearch · Prometheus · Grafana · Kubernetes · Helm</p>
-    <p class="nota">My bachelor's thesis is about this project. This is a summary, with no internal code or data.</p>
+    <p class="con">Python · Apache Flink · Kafka · Elasticsearch · Prometheus · Grafana</p>
+    <p class="nota">This is a general description, with no internal names, figures or data from the company.</p>
   </article>
   <article class="hoja demo" id="demo-pipeline" data-demo="pipeline" data-vista="ttd">
     <header><h3>Break the pipeline</h3><p>Cause a failure and see how it is found with and without observability. This is my own simulation, with no company data or code.</p></header>
