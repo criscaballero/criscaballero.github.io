@@ -1,0 +1,248 @@
+<!doctype html>
+<html lang="[[es||en]]">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>[[Cristina Caballero Rivas · Ingeniera de datos y backend||Cristina Caballero Rivas · Data & backend engineer]]</title>
+<meta name="description" content="[[Cristina Caballero Rivas, ingeniera de datos y backend en Madrid. Observabilidad para Flink, Kafka y Elasticsearch en The Trade Desk, IA en EY y dos hackatones ganados en 2026. Busco puesto desde 2027.||Cristina Caballero Rivas, data and backend engineer in Madrid. Observability for Flink, Kafka and Elasticsearch at The Trade Desk, AI at EY and two hackathons won in 2026. Open to roles from 2027.]]">
+<meta name="author" content="Cristina Caballero Rivas">
+<meta name="theme-color" content="#12183a">
+<link rel="canonical" href="https://criscaballero.github.io/[[||en/]]">
+<link rel="alternate" hreflang="es" href="https://criscaballero.github.io/">
+<link rel="alternate" hreflang="en" href="https://criscaballero.github.io/en/">
+<link rel="alternate" hreflang="x-default" href="https://criscaballero.github.io/">
+<link rel="icon" href="/assets/icono.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/assets/icono-180.png">
+<meta property="og:type" content="profile">
+<meta property="og:locale" content="[[es_ES||en_GB]]">
+<meta property="og:url" content="https://criscaballero.github.io/[[||en/]]">
+<meta property="og:title" content="[[Cristina Caballero Rivas · Ingeniera de datos y backend||Cristina Caballero Rivas · Data & backend engineer]]">
+<meta property="og:description" content="[[Mi trabajo, contado en una ciudad en 3D que puedes recorrer o sobrevolar con un dron.||My work, told through a 3D city you can scroll through or fly over with a drone.]]">
+<meta property="og:image" content="https://criscaballero.github.io/og.png">
+<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="[[Ciudad en miniatura junto al mar al atardecer||Miniature city by the sea at dusk]]">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preload" href="/assets/fuentes/mona-sans.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/css/estilo.css">
+<script>
+// la ciudad arranca a la hora que es donde estás
+(function (d) {
+  var h, g = null; try { g = sessionStorage.getItem('cc_hora'); } catch (e) {}
+  h = new Date().getHours(); d.dataset.hora = g || (h >= 8 && h < 18 ? 'dia' : h >= 18 && h < 21 || h === 7 ? 'atardecer' : 'noche'); d.classList.add('js');
+})(document.documentElement);
+</script>
+<script type="importmap">{"imports":{"three":"/js/vendor/three.module.min.js"}}</script>
+<script type="module" src="/js/principal.js"></script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"ProfilePage","mainEntity":{"@type":"Person","name":"Cristina Caballero Rivas","url":"https://criscaballero.github.io/","image":"https://criscaballero.github.io/assets/foto.webp","email":"mailto:cristina.caballero.rivas@gmail.com","jobTitle":"[[Ingeniera de datos y backend||Data & backend engineer]]","address":{"@type":"PostalAddress","addressLocality":"Madrid","addressCountry":"ES"},"alumniOf":[{"@type":"CollegeOrUniversity","name":"Universidad Carlos III de Madrid"},{"@type":"CollegeOrUniversity","name":"Nanyang Technological University"}],"knowsLanguage":["es","en","fr"],"knowsAbout":["Apache Flink","Apache Kafka","Elasticsearch","Prometheus","Python","PyTorch","Observability","Machine Learning"],"award":["HackSpain 2026 · Prosper track","Project Europe Hackathon 2026 · Preply challenge"],"sameAs":["https://linkedin.com/in/cristina-caballero-rivas","https://github.com/criscaballero"]}}</script>
+</head>
+<body>
+<a class="saltar" href="#contenido">[[Saltar al contenido||Skip to content]]</a>
+<div id="escena" aria-hidden="true"><div class="cartel"></div><canvas id="lienzo"></canvas><div class="velo"></div></div>
+
+<header class="barra">
+  <a class="marca" href="#inicio">Cristina Caballero</a>
+  <nav aria-label="[[Secciones||Sections]]">
+    <a href="#ttd">[[Experiencia||Experience]]</a><a href="#arena">[[Hackatones||Hackathons]]</a><a href="#lab">[[Proyectos||Projects]]</a><a href="#uc3m">[[Estudios||Education]]</a><a href="#encaje">[[¿Encajo?||Fit check]]</a><a href="#post">[[Contacto||Contact]]</a>
+  </nav>
+  <div class="mandos">
+    <div class="horas" role="group" aria-label="[[Hora de la ciudad||Time of day in the city]]">
+      <button type="button" data-h="dia" aria-label="[[De día||Daytime]]" title="[[De día||Daytime]]"><svg viewBox="0 0 20 20"><circle cx="10" cy="10" r="3.6"/><path d="M10 1.8v2.4M10 15.8v2.4M1.8 10h2.4M15.8 10h2.4M4.2 4.2l1.7 1.7M14.1 14.1l1.7 1.7M15.8 4.2l-1.7 1.7M5.9 14.1l-1.7 1.7"/></svg></button>
+      <button type="button" data-h="atardecer" aria-label="[[Al atardecer||Dusk]]" title="[[Al atardecer||Dusk]]"><svg viewBox="0 0 20 20"><path d="M1.8 14.5h16.4M5.8 14.5a4.2 4.2 0 0 1 8.4 0M10 4.2v2.6M3.6 7l1.8 1.8M16.4 7l-1.8 1.8M5.5 17.6h9"/></svg></button>
+      <button type="button" data-h="noche" aria-label="[[De noche||Night]]" title="[[De noche||Night]]"><svg viewBox="0 0 20 20"><path d="M16.6 12.2A7 7 0 0 1 7.8 3.4a7 7 0 1 0 8.8 8.8z"/></svg></button>
+    </div>
+    <a class="idioma" href="[[/en/||/]]" hreflang="[[en||es]]" lang="[[en||es]]" data-idioma="[[en||es]]">[[English||Español]]</a>
+    <a class="cv" href="/[[cv-es||cv-en]].pdf" download="Cristina-Caballero-CV-[[ES||EN]].pdf">[[CV en PDF||CV (PDF)]]</a>
+  </div>
+</header>
+
+<main id="contenido" data-lang="[[es||en]]">
+
+<section id="inicio" class="portada" data-vista="inicio">
+  <div class="presenta">
+    <img class="retrato" src="/assets/foto.webp" width="360" height="360" alt="[[Retrato de Cristina||Portrait of Cristina]]">
+    <h1>Cristina Caballero Rivas</h1>
+    <p class="lema">[[Ingeniera de datos y backend. Hago que los sistemas complejos se puedan ver por dentro.||Data and backend engineer. I make complex systems visible from the inside.]]</p>
+    <p class="busco">[[Termino la doble titulación en Ciencia de Datos y Telecomunicación en junio de 2027. Busco puesto de <b>backend, plataforma o IA desde 2027</b>. Vivo en Madrid.||I finish my double degree in Data Science and Telecommunication Engineering in June 2027. I'm looking for a <b>backend, platform or AI role from 2027</b>. Based in Madrid.]]</p>
+    <div class="acciones">
+      <a class="boton" href="/[[cv-es||cv-en]].pdf" download="Cristina-Caballero-CV-[[ES||EN]].pdf">[[Descargar CV||Download CV]]</a>
+      <button type="button" class="boton claro" data-volar>[[Pilotar el dron||Fly the drone]]</button>
+    </div>
+    <p class="enlaces"><a href="mailto:cristina.caballero.rivas@gmail.com">[[Correo||Email]]</a><a href="https://linkedin.com/in/cristina-caballero-rivas" rel="me noopener" target="_blank">LinkedIn</a><a href="https://github.com/criscaballero" rel="me noopener" target="_blank">GitHub</a></p>
+  </div>
+  <ul class="datos">
+    <li><a href="#ttd"><b>The Trade Desk</b><span>[[Prácticas de ingeniería de software, 2026||Software engineering intern, 2026]]</span></a></li>
+    <li><a href="#ey"><b>EY</b><span>[[Prácticas en IA y datos, 2025||AI & Data intern, 2025]]</span></a></li>
+    <li><a href="#arena"><b>[[2 hackatones ganados||2 hackathons won]]</b><span>[[HackSpain y Project Europe, 2026||HackSpain and Project Europe, 2026]]</span></a></li>
+    <li><a href="#uc3m"><b>[[8,56 sobre 10||8.56 out of 10]]</b><span>[[Top 5 de la clase en la UC3M||Top 5 of the class at UC3M]]</span></a></li>
+  </ul>
+</section>
+
+<section id="ttd" class="parada" data-vista="ttd">
+  <article class="hoja">
+    <header><h2>The Trade Desk</h2><p class="cargo">[[Software Engineering Intern, High Performance Computing||Software Engineering Intern, High Performance Computing]]<span>[[jun – sep 2026 · Madrid||Jun – Sep 2026 · Madrid]]</span></p></header>
+    <p class="entrada">[[Diseñé y entregué la capa de observabilidad de los pipelines de ingesta de Targeting Data Search. Antes, encontrar la causa de un fallo llevaba horas. Ahora lleva segundos.||I designed and shipped the observability layer for the Targeting Data Search ingestion pipelines. Finding the cause of a failure used to take hours. Now it takes seconds.]]</p>
+    <dl class="cifras">
+      <div><dt>[[jobs de Flink con trazas||Flink jobs with tracing]]</dt><dd>24</dd></div>
+      <div><dt>[[señales vigiladas||signals monitored]]</dt><dd>10</dd></div>
+      <div><dt>[[estrategias de verificación||verification strategies]]</dt><dd>4</dd></div>
+    </dl>
+    <ul class="hechos">
+      <li>[[<b>Monitorización sintética</b> en tiempo real, repartida en 3 repositorios, para detectar fallos de ingesta.||<b>Synthetic monitoring</b> in real time, across 3 repositories, to detect ingestion failures.]]</li>
+      <li>[[<b>Exportador de Elasticsearch a Prometheus</b> con métricas de drift, datos obsoletos y cobertura.||<b>Elasticsearch-to-Prometheus exporter</b> with drift, staleness and coverage metrics.]]</li>
+      <li>[[<b>Índice de trazas por registro</b>, ampliado a 24 jobs de Flink. Sacó a la luz errores reales de producción.||<b>Record-level trace index</b>, extended to 24 Flink jobs. It surfaced real production bugs.]]</li>
+    </ul>
+    <p class="con">Apache Flink · Kafka · Elasticsearch · Prometheus</p>
+  </article>
+  <article class="hoja demo" id="demo-pipeline" data-demo="pipeline" data-vista="ttd">
+    <header><h3>[[Rompe el pipeline||Break the pipeline]]</h3><p>[[Provoca un fallo y mira cómo se encuentra con observabilidad y sin ella. Es una simulación mía, sin datos ni código de la empresa.||Cause a failure and see how it is found with and without observability. This is my own simulation, with no company data or code.]]</p></header>
+    <div class="aqui"></div>
+  </article>
+</section>
+
+<section id="ey" class="parada" data-vista="ey">
+  <article class="hoja">
+    <header><h2>EY</h2><p class="cargo">[[Summer Intern, AI & Data Center of Excellence||Summer Intern, AI & Data Center of Excellence]]<span>[[verano de 2025 · Madrid||Summer 2025 · Madrid]]</span></p></header>
+    <p class="entrada">[[Pipelines de resumen de texto en Python que redujeron a la mitad el tiempo de procesar documentos.||Python text-summarisation pipelines that halved document processing time.]]</p>
+    <ul class="hechos">
+      <li>[[Despliegue de modelos de machine learning con <b>Docker y Azure</b>.||Machine learning models deployed with <b>Docker and Azure</b>.]]</li>
+      <li>[[Integración de <b>Neo4j</b> para extraer conocimiento de los documentos en forma de grafo.||<b>Neo4j</b> integration to extract knowledge from documents as a graph.]]</li>
+      <li>[[Soluciones de IA generativa dentro de un equipo ágil.||Generative AI solutions as part of an agile team.]]</li>
+    </ul>
+    <p class="con">Python · Docker · Azure · Neo4j</p>
+  </article>
+</section>
+
+<section id="arena" class="parada" data-vista="arena">
+  <article class="hoja">
+    <header><h2>Vortex</h2><p class="cargo">[[Ganadora del Prosper track en HackSpain||Prosper track winner at HackSpain]]<span>[[2026||2026]]</span></p></header>
+    <p class="entrada">[[Un agente de voz para clínicas que reserva, cambia y cancela citas en llamadas reales, con un panel para seguirlas en directo.||A voice agent for clinics that books, reschedules and cancels appointments over real calls, with a live monitoring dashboard.]]</p>
+    <div class="video" data-video="1qrWvk4LVIQ" data-titulo="Vortex"><button type="button"><img src="/assets/fotos/video-vortex.webp" width="640" height="360" alt="" loading="lazy" decoding="async"><span>[[Ver la demo||Watch the demo]]</span></button></div>
+    <div class="demo-dentro" data-demo="latencia"></div>
+    <p class="con">Python · FastAPI · Twilio · ElevenLabs · [[LLM con tool calling||LLM tool calling]]</p>
+    <p class="enlaces"><a href="https://github.com/jferreiros/vortex" target="_blank" rel="noopener">[[Código en GitHub||Code on GitHub]]</a><a href="https://youtu.be/1qrWvk4LVIQ" target="_blank" rel="noopener">YouTube</a></p>
+  </article>
+  <article class="hoja" id="preply" data-vista="arena">
+    <header><h2>Language Progress Tracker</h2><p class="cargo">[[Primer premio del reto de Preply en Project Europe||First prize in the Preply challenge at Project Europe]]<span>[[Barcelona, 2026||Barcelona, 2026]]</span></p></header>
+    <p class="entrada">[[Una web que mide cómo mejora un estudiante de idiomas a partir de sus propias clases. La hicimos entre tres.||A web app that measures how a language student improves, using their own lessons. Built in a team of three.]]</p>
+    <div class="video" data-video="6ZqDSOONAcM" data-titulo="Language Progress Tracker"><button type="button"><img src="/assets/fotos/video-lpt.webp" width="640" height="360" alt="" loading="lazy" decoding="async"><span>[[Ver la demo||Watch the demo]]</span></button></div>
+    <p class="enlaces"><a href="https://github.com/centenohugo/Project-Barcelona" target="_blank" rel="noopener">[[Código en GitHub||Code on GitHub]]</a><a href="https://youtu.be/6ZqDSOONAcM" target="_blank" rel="noopener">YouTube</a></p>
+    <p class="nota">[[¿Buscas equipo para el próximo hackatón? Aporto backend, datos en tiempo real e IA. <a href="#post">Escríbeme</a>.||Building a team for the next hackathon? I bring backend, real-time data and AI. <a href="#post">Write to me</a>.]]</p>
+  </article>
+</section>
+
+<section id="lab" class="parada" data-vista="lab">
+  <article class="hoja">
+    <header><h2>next-hop</h2><p class="cargo">[[Planificador de viajes, en producción||Travel planner, live in production]]<span>[[desde sep 2026||since Sep 2026]]</span></p></header>
+    <p class="entrada">[[Convierte una encuesta corta en un itinerario por la ciudad hecho para ti. Lo construí con Marta Sierra y puedes usarlo ya en <a href="https://next-hop.eu" target="_blank" rel="noopener">next-hop.eu</a>.||It turns a short survey into a city itinerary made for you. I built it with Marta Sierra and you can use it now at <a href="https://next-hop.eu" target="_blank" rel="noopener">next-hop.eu</a>.]]</p>
+    <ul class="hechos">
+      <li>[[Comparé <b>13 algoritmos de rutas</b> para elegir el del optimizador.||I benchmarked <b>13 routing algorithms</b> to pick the one in the optimiser.]]</li>
+      <li>[[Monté el <b>pipeline de datos</b> que mantiene un catálogo de lugares verificado.||I built the <b>data pipeline</b> behind a verified catalogue of places.]]</li>
+    </ul>
+    <p class="con">Next.js · TypeScript · PostgreSQL · Redis</p>
+  </article>
+  <article class="hoja demo" id="demo-rutas" data-demo="rutas" data-vista="lab">
+    <header><h3>[[Ordena la ruta||Order the route]]</h3><p>[[El problema de next-hop en pequeño: visitar todas las paradas andando lo menos posible. Prueba tú y luego compara.||next-hop's problem in miniature: visit every stop while walking as little as possible. Try it, then compare.]]</p></header>
+    <div class="aqui"></div>
+  </article>
+  <article class="hoja" id="mas-proyectos" data-vista="lab">
+    <header><h2>[[Más proyectos||More projects]]</h2></header>
+    <ul class="proyectos">
+      <li><h3>BiDATiA</h3><p>[[Predictor de calidad de datos, en equipo en la UC3M. Compara la tasa de fallos de cada regla con límites fijos y con su propio histórico, y avisa cuando la muestra es demasiado pequeña para opinar. En la prueba con datos sintéticos detectó los dos picos que metimos.||Data quality predictor, a UC3M team project. It compares each rule's failure rate with fixed limits and with its own history, and says so when a sample is too small to judge. In the synthetic test it caught both spikes we injected.]]</p></li>
+      <li><h3>[[Estrategia de carrera||Race strategy]]</h3><p>[[Agente de reinforcement learning (PPO) que decide la estrategia de carrera con incertidumbre, y un panel en Streamlit para revisar sus decisiones. <a href="https://github.com/criscaballero/race-strategy-sim" target="_blank" rel="noopener">Código</a>||Reinforcement learning agent (PPO) that plans race strategy under uncertainty, with a Streamlit dashboard to review its decisions. <a href="https://github.com/criscaballero/race-strategy-sim" target="_blank" rel="noopener">Code</a>]]</p></li>
+      <li><h3>[[Base de datos por columnas||Distributed column database]]</h3><p>[[Motor de almacenamiento en Python para consultas analíticas, con MapReduce. Un 50 % más de rendimiento que guardando por filas.||Python storage engine for analytical queries, with MapReduce. 50% better query performance than row storage.]]</p></li>
+      <li><h3>[[Anonimizador de caras||Face anonymizer]]</h3><p>[[Reconoce y oculta una cara a partir de un solo ejemplo, con transfer learning en PyTorch.||Recognises and hides a face from a single example, with transfer learning in PyTorch.]]</p></li>
+      <li><h3>[[Lengua de signos||Sign language]]</h3><p>[[Clasificador de gestos de la mano, con PCA y LDA para reducir dimensiones.||Hand gesture classifier, using PCA and LDA to reduce dimensions.]]</p></li>
+      <li><h3>Plan your adventure</h3><p>[[Web para organizar planes en grupo, con calendario y coordinación. JavaScript, HTML y CSS.||Web app to organise group plans, with calendar and coordination. JavaScript, HTML and CSS.]]</p></li>
+    </ul>
+  </article>
+</section>
+
+<section id="uc3m" class="parada" data-vista="uc3m">
+  <article class="hoja">
+    <header><h2>[[Universidad Carlos III de Madrid||Universidad Carlos III de Madrid]]</h2><p class="cargo">[[Doble grado en Ciencia de Datos e Ingeniería de Telecomunicación, con minor en Business||Double degree in Data Science & Telecommunication Engineering, with a minor in Business]]<span>[[2022 – jun 2027||2022 – Jun 2027]]</span></p></header>
+    <dl class="cifras">
+      <div><dt>[[nota media sobre 10||GPA out of 10]]</dt><dd>[[8,56||8.56]]</dd></div>
+      <div><dt>[[de la clase||of the class]]</dt><dd>top 5</dd></div>
+      <div><dt>[[becas de excelencia||excellence scholarships]]</dt><dd>4</dd></div>
+    </dl>
+    <p>[[Machine learning, redes neuronales, optimización, bases de datos, sistemas distribuidos, sistemas operativos y computación masiva.||Machine learning, neural networks, optimisation, databases, distributed systems, operating systems and massive computing.]]</p>
+  </article>
+  <article class="hoja" id="singapur" data-vista="singapur">
+    <header><h2>NTU [[Singapur||Singapore]]</h2><p class="cargo">[[Un curso de intercambio en Electrical & Electronic Engineering||A year of exchange in Electrical & Electronic Engineering]]<span>2024 – 2025</span></p></header>
+    <p>[[Sistemas distribuidos, cloud computing y gestión de datos a gran escala, a 11.000 km de casa.||Distributed systems, cloud computing and large-scale data management, 11,000 km from home.]]</p>
+    <h3>Business Analytics UC3M</h3>
+    <p>[[Como Content Leader coordiné a 10 estudiantes que creaban contenido de analítica y BI, y escribí 9 artículos con Emma Rodríguez.||As Content Leader I coordinated 10 students creating analytics and BI content, and wrote 9 articles with Emma Rodríguez.]]</p>
+    <details class="articulos"><summary>[[Leer los 9 artículos||Read the 9 articles (in Spanish)]]</summary><ul>
+      <li><a href="https://bauc3m.com/la-evolucion-y-el-futuro-de-los-roles-en-data-science/" target="_blank" rel="noopener" lang="es">La evolución y el futuro de los roles en Data Science</a></li>
+      <li><a href="https://bauc3m.com/la-consultoria-estrategica-un-dia-en-oliver-wyman/" target="_blank" rel="noopener" lang="es">La consultoría estratégica: un día en Oliver Wyman</a></li>
+      <li><a href="https://bauc3m.com/fintech-reinventando-el-mundo-de-las-finanzas" target="_blank" rel="noopener" lang="es">FinTech: reinventando el mundo de las finanzas</a></li>
+      <li><a href="https://bauc3m.com/la-etica-en-el-uso-de-datos-responsabilidad-en-la-era-digital" target="_blank" rel="noopener" lang="es">La ética en el uso de datos</a></li>
+      <li><a href="https://bauc3m.com/analisis-empresarial-sin-datos-masivos-gracias-a-la-ia/" target="_blank" rel="noopener" lang="es">Análisis empresarial sin datos masivos gracias a la IA</a></li>
+      <li><a href="https://bauc3m.com/del-servidor-a-la-nube-la-revolucion-de-cloud-computing/" target="_blank" rel="noopener" lang="es">Del servidor a la nube: la revolución del Cloud Computing</a></li>
+      <li><a href="https://bauc3m.com/la-personalizacion-de-los-productos-financieros/" target="_blank" rel="noopener" lang="es">La personalización de los productos financieros</a></li>
+      <li><a href="https://bauc3m.com/sports-data-campus-conexion-entre-los-datos-y-el-mundo-deportivo/" target="_blank" rel="noopener" lang="es">Sports Data Campus: los datos en el mundo deportivo</a></li>
+      <li><a href="https://bauc3m.com/startups-y-datos/" target="_blank" rel="noopener" lang="es">Startups y datos: la pareja perfecta</a></li>
+    </ul></details>
+  </article>
+</section>
+
+<section id="encaje" class="parada" data-vista="vacante">
+  <article class="hoja ancha">
+    <header><h2>[[¿Encajo en tu vacante?||Do I fit your role?]]</h2><p>[[Pega la descripción del puesto. Te digo qué tengo, dónde lo he usado y qué me falta. El texto no sale de tu navegador.||Paste the job description. I'll show what I have, where I used it and what I'm missing. The text never leaves your browser.]]</p></header>
+    <div class="aqui" data-demo="encaje"></div>
+    <h3>[[Con qué trabajo||What I work with]]</h3>
+    <dl class="pila">
+      <div><dt>[[Lenguajes||Languages]]</dt><dd>Python (FastAPI), SQL, TypeScript, Java, C++, R, MATLAB</dd></div>
+      <div><dt>[[Datos y observabilidad||Data & observability]]</dt><dd>Flink, Kafka, Spark, PostgreSQL, Elasticsearch, Prometheus, Grafana</dd></div>
+      <div><dt>[[IA||AI]]</dt><dd>[[LLM y agentes con tool calling, agentes de voz, PyTorch, TensorFlow, scikit-learn, reinforcement learning||LLMs and tool-calling agents, voice agents, PyTorch, TensorFlow, scikit-learn, reinforcement learning]]</dd></div>
+      <div><dt>[[Herramientas y cloud||Tools & cloud]]</dt><dd>Docker, Azure, Git, Linux, Twilio, ElevenLabs, Neo4j, Redis, Next.js</dd></div>
+      <div><dt>[[Programar con IA||AI-assisted coding]]</dt><dd>Cursor, Claude, Copilot</dd></div>
+      <div><dt>[[Idiomas||Spoken]]</dt><dd>[[Español nativo, inglés C1, francés B1||Spanish (native), English (C1), French (B1)]]</dd></div>
+    </dl>
+  </article>
+</section>
+
+<section id="range" class="parada" data-vista="hobbies">
+  <article class="hoja">
+    <header><h2>[[Tiro olímpico||Olympic shooting]]</h2></header>
+    <p class="entrada">[[Soy deportista de alto rendimiento en tiro olímpico en la Comunidad de Madrid. De ahí me llevo foco, precisión y calma cuando hay presión.||I'm a high-performance athlete in Olympic shooting in the Madrid region. It gives me focus, precision and calm under pressure.]]</p>
+    <div class="aqui" data-juego="tiro"></div>
+    <p>[[También juego a Touch, el rugby sin placajes.||I also play Touch, rugby without the tackles.]]</p>
+  </article>
+  <article class="hoja" id="palabra" data-vista="hobbies">
+    <header><h3>[[La palabra del día||Word of the day]]</h3><p>[[Cinco letras, seis intentos. Cambia cada día.||Five letters, six tries. A new one every day.]]</p></header>
+    <div class="aqui" data-juego="palabra"></div>
+    <p class="nota">[[¿Conocías la versión anterior de esta web? Era un juego de rol en píxeles y <a href="/pixel/">sigue abierto</a>.||Did you know the previous version of this site? It was a pixel RPG and <a href="/pixel/?lang=en">it's still open</a>.]]</p>
+  </article>
+</section>
+
+<section id="prosper" class="parada" data-vista="prosper">
+  <article class="hoja corta">
+    <header><h2>Prosper AI</h2><p class="cargo">[[Próximamente||Coming soon]]</p></header>
+    <p>[[Este edificio sigue en obras. Vuelve pronto y te enseño qué hay dentro.||This building is still under construction. Come back soon and I'll show you what's inside.]]</p>
+  </article>
+</section>
+
+<section id="post" class="parada ultima" data-vista="post">
+  <article class="hoja">
+    <header><h2>[[Hablemos||Let's talk]]</h2><p>[[Para un puesto desde 2027, un proyecto o el próximo hackatón.||About a role from 2027, a project or the next hackathon.]]</p></header>
+    <form id="carta" action="https://formsubmit.co/cristina.caballero.rivas@gmail.com" method="post">
+      <div class="dos"><label>[[Tu nombre||Your name]]<input name="nombre" autocomplete="name" maxlength="120"></label>
+      <label>[[Tu correo||Your email]]<input name="email" type="email" autocomplete="email" maxlength="160"></label></div>
+      <label>[[Asunto||Subject]]<input name="asunto" maxlength="160"></label>
+      <label>[[Mensaje||Message]]<textarea name="mensaje" rows="5" required maxlength="5000"></textarea></label>
+      <input class="miel" name="_honey" tabindex="-1" autocomplete="off" aria-hidden="true">
+      <div class="acciones"><button class="boton" type="submit">[[Enviar mensaje||Send message]]</button><p class="estado" role="status"></p></div>
+    </form>
+    <p class="directo"><a href="mailto:cristina.caballero.rivas@gmail.com">cristina.caballero.rivas@gmail.com</a><button type="button" class="mini" data-copiar="cristina.caballero.rivas@gmail.com">[[Copiar||Copy]]</button></p>
+    <p class="enlaces"><a href="https://linkedin.com/in/cristina-caballero-rivas" target="_blank" rel="me noopener">LinkedIn</a><a href="https://github.com/criscaballero" target="_blank" rel="me noopener">GitHub</a><a href="/[[cv-es||cv-en]].pdf" download="Cristina-Caballero-CV-[[ES||EN]].pdf">[[CV en PDF||CV (PDF)]]</a></p>
+  </article>
+</section>
+</main>
+
+<footer class="pie">
+  <p>[[Ciudad modelada e iluminada para esta web, sin plantillas. Funciona sin cookies ni rastreadores.||A city modelled and lit for this site, no templates. No cookies, no trackers.]]</p>
+  <p><button type="button" class="mini" data-pausa>[[Pausar el movimiento||Pause motion]]</button></p>
+</footer>
+</body>
+</html>
