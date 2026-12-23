@@ -33,7 +33,7 @@
 </script>
 <script type="importmap">{"imports":{"three":"/js/vendor/three.module.min.js"}}</script>
 <script type="module" src="/js/principal.js"></script>
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"ProfilePage","mainEntity":{"@type":"Person","name":"Cristina Caballero Rivas","url":"https://criscaballero.github.io/","image":"https://criscaballero.github.io/assets/foto.webp","email":"mailto:cristina.caballero.rivas@gmail.com","jobTitle":"Data & backend engineer","address":{"@type":"PostalAddress","addressLocality":"Madrid","addressCountry":"ES"},"alumniOf":[{"@type":"CollegeOrUniversity","name":"Universidad Carlos III de Madrid"},{"@type":"CollegeOrUniversity","name":"Nanyang Technological University"}],"knowsLanguage":["es","en","fr"],"knowsAbout":["Apache Flink","Apache Kafka","Elasticsearch","Prometheus","Python","PyTorch","Observability","Machine Learning"],"award":["HackSpain 2026 · Prosper track","Project Europe Hackathon 2026 · Preply challenge"],"sameAs":["https://linkedin.com/in/cristina-caballero-rivas","https://github.com/criscaballero"]}}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"ProfilePage","mainEntity":{"@type":"Person","name":"Cristina Caballero Rivas","url":"https://criscaballero.github.io/","image":"https://criscaballero.github.io/assets/foto.webp","email":"mailto:cristina.caballero.rivas@gmail.com","jobTitle":"Data & backend engineer","address":{"@type":"PostalAddress","addressLocality":"Madrid","addressCountry":"ES"},"alumniOf":[{"@type":"CollegeOrUniversity","name":"Universidad Carlos III de Madrid"},{"@type":"CollegeOrUniversity","name":"Nanyang Technological University"}],"knowsLanguage":["es","en","fr"],"knowsAbout":["Apache Flink","Apache Kafka","Elasticsearch","Prometheus","Kubernetes","Python","PyTorch","Observability","Machine Learning"],"award":["HackSpain 2026 · Prosper track","Project Europe Hackathon 2026 · Preply challenge"],"sameAs":["https://linkedin.com/in/cristina-caballero-rivas","https://github.com/criscaballero"]}}</script>
 </head>
 <body>
 <a class="saltar" href="#contenido">Skip to content</a>
@@ -93,18 +93,27 @@
 <section id="ttd" class="parada" data-vista="ttd">
   <article class="hoja">
     <header><h2>The Trade Desk</h2><p class="cargo">Software Engineering Intern, High Performance Computing<span>Jun – Sep 2026 · Madrid</span></p></header>
-    <p class="entrada">I designed and shipped the observability layer for the Targeting Data Search ingestion pipelines. Finding the cause of a failure used to take hours. Now it takes seconds.</p>
+    <p class="entrada">I designed and built the observability layer for the Targeting Data Search ingestion pipelines. Finding a failure used to mean checking every stage by hand, which could take hours. With the trace index it is a query that takes seconds.</p>
     <dl class="cifras">
       <div><dt>Flink jobs with tracing</dt><dd>24</dd></div>
-      <div><dt>signals monitored</dt><dd>10</dd></div>
+      <div><dt>synthetic signals</dt><dd>10</dd></div>
       <div><dt>verification strategies</dt><dd>4</dd></div>
     </dl>
+    <h3>What I built</h3>
     <ul class="hechos">
-      <li><b>Synthetic monitoring</b> in real time, across 3 repositories, to detect ingestion failures.</li>
-      <li><b>Elasticsearch-to-Prometheus exporter</b> with drift, staleness and coverage metrics.</li>
-      <li><b>Record-level trace index</b>, extended to 24 Flink jobs. It surfaced real production bugs.</li>
+      <li><b>Dashboards and alerts</b> in Grafana and Prometheus, using metrics that Flink, Kafka and Elasticsearch already offered. No job code had to change.</li>
+      <li><b>Synthetic monitoring.</b> Test records enter through the same paths as real ones, over SQL and the API, and a separate service checks that they reach the search index on time. Rolling it out, I found and fixed failures that raised no error at all.</li>
+      <li><b>Elasticsearch-to-Prometheus exporter</b>, in Python with FastAPI, with drift, staleness and coverage metrics.</li>
+      <li><b>Trace index.</b> 24 Flink jobs record where each record has been. They all deploy to Kubernetes from a single Helm chart.</li>
     </ul>
-    <p class="con">Apache Flink · Kafka · Elasticsearch · Prometheus</p>
+    <h3>Design decisions</h3>
+    <ul class="hechos">
+      <li><b>The sender and the checker never talk to each other.</b> If one of them breaks, it can't hide a pipeline failure.</li>
+      <li><b>Work out the volume before creating an index.</b> The first design grew too fast, so I changed it. In the final one, old data deletes itself.</li>
+      <li><b>One job per data source.</b> There are more pieces to maintain, but changing one doesn't stop the others.</li>
+    </ul>
+    <p class="con">Python · FastAPI · SQL · Apache Flink · Kafka · Elasticsearch · Prometheus · Grafana · Kubernetes · Helm</p>
+    <p class="nota">My bachelor's thesis is about this project. This is a summary, with no internal code or data.</p>
   </article>
   <article class="hoja demo" id="demo-pipeline" data-demo="pipeline" data-vista="ttd">
     <header><h3>Break the pipeline</h3><p>Cause a failure and see how it is found with and without observability. This is my own simulation, with no company data or code.</p></header>
@@ -418,7 +427,7 @@ dist = speed * <i class="k">self</i>.dt
       <div><dt>Languages</dt><dd>Python (FastAPI), SQL, TypeScript, Java, C++, R, MATLAB</dd></div>
       <div><dt>Data & observability</dt><dd>Flink, Kafka, Spark, PostgreSQL, Elasticsearch, Prometheus, Grafana</dd></div>
       <div><dt>AI</dt><dd>LLMs and tool-calling agents, voice agents, PyTorch, TensorFlow, scikit-learn, reinforcement learning</dd></div>
-      <div><dt>Tools & cloud</dt><dd>Docker, Azure, Git, Linux, Twilio, ElevenLabs, Neo4j, Redis, Next.js</dd></div>
+      <div><dt>Tools & cloud</dt><dd>Docker, Kubernetes, Helm, Azure, Git, GitLab CI, Linux, Twilio, ElevenLabs, Neo4j, Redis, Next.js</dd></div>
       <div><dt>AI-assisted coding</dt><dd>Cursor, Claude, Copilot</dd></div>
       <div><dt>Spoken</dt><dd>Spanish (native), English (C1), French (B1)</dd></div>
     </dl>

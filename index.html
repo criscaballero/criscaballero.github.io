@@ -33,7 +33,7 @@
 </script>
 <script type="importmap">{"imports":{"three":"/js/vendor/three.module.min.js"}}</script>
 <script type="module" src="/js/principal.js"></script>
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"ProfilePage","mainEntity":{"@type":"Person","name":"Cristina Caballero Rivas","url":"https://criscaballero.github.io/","image":"https://criscaballero.github.io/assets/foto.webp","email":"mailto:cristina.caballero.rivas@gmail.com","jobTitle":"Ingeniera de datos y backend","address":{"@type":"PostalAddress","addressLocality":"Madrid","addressCountry":"ES"},"alumniOf":[{"@type":"CollegeOrUniversity","name":"Universidad Carlos III de Madrid"},{"@type":"CollegeOrUniversity","name":"Nanyang Technological University"}],"knowsLanguage":["es","en","fr"],"knowsAbout":["Apache Flink","Apache Kafka","Elasticsearch","Prometheus","Python","PyTorch","Observability","Machine Learning"],"award":["HackSpain 2026 · Prosper track","Project Europe Hackathon 2026 · Preply challenge"],"sameAs":["https://linkedin.com/in/cristina-caballero-rivas","https://github.com/criscaballero"]}}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"ProfilePage","mainEntity":{"@type":"Person","name":"Cristina Caballero Rivas","url":"https://criscaballero.github.io/","image":"https://criscaballero.github.io/assets/foto.webp","email":"mailto:cristina.caballero.rivas@gmail.com","jobTitle":"Ingeniera de datos y backend","address":{"@type":"PostalAddress","addressLocality":"Madrid","addressCountry":"ES"},"alumniOf":[{"@type":"CollegeOrUniversity","name":"Universidad Carlos III de Madrid"},{"@type":"CollegeOrUniversity","name":"Nanyang Technological University"}],"knowsLanguage":["es","en","fr"],"knowsAbout":["Apache Flink","Apache Kafka","Elasticsearch","Prometheus","Kubernetes","Python","PyTorch","Observability","Machine Learning"],"award":["HackSpain 2026 · Prosper track","Project Europe Hackathon 2026 · Preply challenge"],"sameAs":["https://linkedin.com/in/cristina-caballero-rivas","https://github.com/criscaballero"]}}</script>
 </head>
 <body>
 <a class="saltar" href="#contenido">Saltar al contenido</a>
@@ -93,18 +93,27 @@
 <section id="ttd" class="parada" data-vista="ttd">
   <article class="hoja">
     <header><h2>The Trade Desk</h2><p class="cargo">Software Engineering Intern, High Performance Computing<span>jun – sep 2026 · Madrid</span></p></header>
-    <p class="entrada">Diseñé y entregué la capa de observabilidad de los pipelines de ingesta de Targeting Data Search. Antes, encontrar la causa de un fallo llevaba horas. Ahora lleva segundos.</p>
+    <p class="entrada">Diseñé y construí la capa de observabilidad de los pipelines de ingesta de Targeting Data Search. Antes, encontrar un fallo podía llevar horas, revisando cada etapa a mano. Con el índice de trazas es una consulta de segundos.</p>
     <dl class="cifras">
       <div><dt>jobs de Flink con trazas</dt><dd>24</dd></div>
-      <div><dt>señales vigiladas</dt><dd>10</dd></div>
+      <div><dt>señales sintéticas</dt><dd>10</dd></div>
       <div><dt>estrategias de verificación</dt><dd>4</dd></div>
     </dl>
+    <h3>Lo que construí</h3>
     <ul class="hechos">
-      <li><b>Monitorización sintética</b> en tiempo real, repartida en 3 repositorios, para detectar fallos de ingesta.</li>
-      <li><b>Exportador de Elasticsearch a Prometheus</b> con métricas de drift, datos obsoletos y cobertura.</li>
-      <li><b>Índice de trazas por registro</b>, ampliado a 24 jobs de Flink. Sacó a la luz errores reales de producción.</li>
+      <li><b>Paneles y alertas</b> en Grafana y Prometheus con métricas que Flink, Kafka y Elasticsearch ya ofrecían. No hizo falta tocar el código de los jobs.</li>
+      <li><b>Monitorización sintética.</b> Registros de prueba entran por los mismos caminos que los reales, por SQL y por API, y otro servicio comprueba que llegan al buscador a tiempo. Al desplegarla encontré y arreglé fallos que no daban ningún error.</li>
+      <li><b>Exportador de Elasticsearch a Prometheus</b>, en Python con FastAPI, con métricas de drift, datos obsoletos y cobertura.</li>
+      <li><b>Índice de trazas.</b> 24 jobs de Flink apuntan por dónde ha pasado cada registro. Todos se despliegan en Kubernetes con un único chart de Helm.</li>
     </ul>
-    <p class="con">Apache Flink · Kafka · Elasticsearch · Prometheus</p>
+    <h3>Decisiones de diseño</h3>
+    <ul class="hechos">
+      <li><b>Quien envía la prueba y quien la comprueba no se comunican.</b> Si uno de los dos falla, no tapa un fallo del pipeline.</li>
+      <li><b>Calcular el volumen antes de crear un índice.</b> El primer diseño crecía demasiado, así que lo cambié. En el definitivo, los datos antiguos se borran solos.</li>
+      <li><b>Un job por cada fuente de datos.</b> Son más piezas que mantener, pero cambiar una no para las demás.</li>
+    </ul>
+    <p class="con">Python · FastAPI · SQL · Apache Flink · Kafka · Elasticsearch · Prometheus · Grafana · Kubernetes · Helm</p>
+    <p class="nota">Mi trabajo de fin de grado trata de este proyecto. Aquí lo resumo sin código ni datos internos.</p>
   </article>
   <article class="hoja demo" id="demo-pipeline" data-demo="pipeline" data-vista="ttd">
     <header><h3>Rompe el pipeline</h3><p>Provoca un fallo y mira cómo se encuentra con observabilidad y sin ella. Es una simulación mía, sin datos ni código de la empresa.</p></header>
@@ -418,7 +427,7 @@ dist = speed * <i class="k">self</i>.dt
       <div><dt>Lenguajes</dt><dd>Python (FastAPI), SQL, TypeScript, Java, C++, R, MATLAB</dd></div>
       <div><dt>Datos y observabilidad</dt><dd>Flink, Kafka, Spark, PostgreSQL, Elasticsearch, Prometheus, Grafana</dd></div>
       <div><dt>IA</dt><dd>LLM y agentes con tool calling, agentes de voz, PyTorch, TensorFlow, scikit-learn, reinforcement learning</dd></div>
-      <div><dt>Herramientas y cloud</dt><dd>Docker, Azure, Git, Linux, Twilio, ElevenLabs, Neo4j, Redis, Next.js</dd></div>
+      <div><dt>Herramientas y cloud</dt><dd>Docker, Kubernetes, Helm, Azure, Git, GitLab CI, Linux, Twilio, ElevenLabs, Neo4j, Redis, Next.js</dd></div>
       <div><dt>Programar con IA</dt><dd>Cursor, Claude, Copilot</dd></div>
       <div><dt>Idiomas</dt><dd>Español nativo, inglés C1, francés B1</dd></div>
     </dl>

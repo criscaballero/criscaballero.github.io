@@ -6,16 +6,19 @@ let mundo = null, cargando = null, vuelo = null, marcas = [];
 // ---------- idioma: se cambia el contenido sin recargar ----------
 const ruta = l => l === 'en' ? '/en/' : '/';
 let tocado = false;
+// lo escrito se devuelve a su sitio; las demos crean sus campos más tarde, así que lo que no lo tenga aún espera
+const escrito = new Map();
+function repon() { for (const e of $$('main input:not([type=hidden]), main textarea')) { const n = e.name || e.id; if (escrito.has(n)) { e.value = escrito.get(n); escrito.delete(n); e.dispatchEvent(new Event('input')); } } }
 async function idioma(l, recuerda = true) {
   if (recuerda) guarda('cq_lang', l);
   if (l === lang()) return;
   try {
     const r = await fetch(ruta(l)); if (!r.ok) throw 0; const d = new DOMParser().parseFromString(await r.text(), 'text/html');
-    const campos = $$('main input, main textarea').map(e => [e.name || e.id, e.value]), y = scrollY, abiertos = $$('main details').map(x => x.open);
+    $$('main input:not([type=hidden]), main textarea').forEach(e => { const n = e.name || e.id; if (n && e.value) escrito.set(n, e.value); }); const y = scrollY, abiertos = $$('main details').map(x => x.open);
     raiz.lang = l; document.title = d.title; $('meta[name=description]').content = $('meta[name=description]', d).content; $('link[rel=canonical]').href = $('link[rel=canonical]', d).getAttribute('href');
     for (const s of ['main', '.barra', '.pie', '.saltar']) $(s).replaceWith(document.adoptNode($(s, d)));
     history.replaceState(history.state, '', ruta(l) + location.hash); prepara();
-    campos.forEach(([n, v]) => { const e = n && $$('main input, main textarea').find(x => (x.name || x.id) === n); if (e && v) { e.value = v; e.dispatchEvent(new Event('input')); } }); $$('main details').forEach((x, i) => x.open = abiertos[i]);
+    repon(); $$('main details').forEach((x, i) => x.open = abiertos[i]);
     if (location.hash && !tocado) alHash(); else scrollTo({ top: y, behavior: 'instant' });
   } catch { location.href = ruta(l) + location.hash; }
 }
@@ -65,11 +68,13 @@ function carga3d(forzar) {
 
 // ---------- pasear por la ciudad: a pie, en coche o con el dron ----------
 async function volar(b, modo) {
-  if (vuelo) return; const txt = b?.textContent; if (b) { b.disabled = true; if (!mundo) b.textContent = t('Preparando la ciudad…', 'Getting the city ready…'); }
-  const [w, m] = await Promise.all([carga3d(true), import('./explorar.js')]); if (b) { b.disabled = false; b.textContent = txt; }
-  if (!w) { b?.parentElement.append(el('p', { class: 'estado mal', role: 'status' }, t('Este navegador no puede mostrar gráficos 3D.', 'This browser cannot show 3D graphics.'))); return; }
-  if (vuelo) return; const y = scrollY; raiz.classList.add('vuelo'); vuelo = {};
-  vuelo = await m.explorar(w, { hora, modo, alSalir(id) { vuelo = null; raiz.classList.remove('vuelo'); mide(); const d = id && document.getElementById(id); if (d) d.scrollIntoView({ behavior: 'instant' }); else scrollTo({ top: y, behavior: 'instant' }); mide(); $('[data-volar]')?.focus({ preventScroll: true }); } });
+  if (vuelo) return; const txt = b?.textContent, caja = b?.parentElement; if (b) { b.disabled = true; if (!mundo) b.textContent = t('Preparando la ciudad…', 'Getting the city ready…'); }
+  const avisa = x => { if (!caja) return; $('.estado', caja)?.remove(); caja.append(el('p', { class: 'estado mal', role: 'status' }, x)); }, falla = e => { console.warn('El paseo no ha podido empezar:', e); avisa(t('No se ha podido empezar el paseo. Comprueba la conexión y recarga la página.', 'The walk could not start. Check your connection and reload the page.')); };
+  let w, m; try { [w, m] = await Promise.all([carga3d(true), import('./explorar.js')]); } catch (e) { return falla(e); } finally { if (b) { b.disabled = false; b.textContent = txt; } }
+  if (!w) return avisa(t('Este navegador no puede mostrar gráficos 3D.', 'This browser cannot show 3D graphics.'));
+  if (vuelo) return; const y = scrollY; if (caja) $('.estado', caja)?.remove(); raiz.classList.add('vuelo'); vuelo = {};
+  try { vuelo = await m.explorar(w, { hora, modo, alSalir(id) { vuelo = null; raiz.classList.remove('vuelo'); mide(); const d = id && document.getElementById(id); if (d) d.scrollIntoView({ behavior: 'instant' }); else scrollTo({ top: y, behavior: 'instant' }); mide(); $('[data-volar]')?.focus({ preventScroll: true }); } }); }
+  catch (e) { vuelo = null; w.control(null); $('#mando')?.remove(); raiz.classList.remove('vuelo', 'tactil'); mide(); scrollTo({ top: y, behavior: 'instant' }); falla(e); }
 }
 
 // ---------- lecturas: la lista se edita en lecturas.json ----------
@@ -92,6 +97,7 @@ function enviar(e) {
 const perezoso = new IntersectionObserver(es => es.forEach(async e => {
   if (!e.isIntersecting) return; perezoso.unobserve(e.target); const d = e.target, sitio = $('.aqui', d) || d;
   if (d.dataset.demo === 'encaje') (await import('./encaje.js')).encaje(d); else if (d.dataset.demo) (await import('./demos.js'))[d.dataset.demo](sitio); else (await import('./juegos.js'))[d.dataset.juego](d);
+  repon();
 }), { rootMargin: '60% 0px' });
 function textoPausa() { const p = $('[data-pausa]'); if (p) p.textContent = (mundo ? mundo.pausa : quieto()) ? t('Activar el movimiento', 'Turn motion on') : t('Pausar el movimiento', 'Pause motion'); }
 function prepara() {

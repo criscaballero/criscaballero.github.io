@@ -109,7 +109,7 @@ export async function explorar(w, { hora, alSalir, modo: inicial = null }) {
   const cancelaSi = n => { if (carrera && n !== 'dron') cancela(); };
 
   // ---------- ir a un sitio ----------
-  function ir(k) { quitaAyuda(); cierraPan(); para(); quieta(); ficha.hidden = true; const L = LUGARES[k] || sitios[k]; if (modo === 'dron') { cancela(); vuela(k, L.ir, L.mira); } else if (modo === 'coche') { const c = tr.cerca(...L.puerta, 1.2, tr.calzada); if (coche.ir(...c)) { coche.gps.k = k; avisa(t('Sigue los puntos amarillos.', 'Follow the yellow dots.')); } } else anda(...L.puerta, k); chips[k]?.classList.add('rumbo'); }
+  function ir(k) { quitaAyuda(); cierraPan(); para(); quieta(); ficha.hidden = true; const L = LUGARES[k] || sitios[k]; if (modo === 'dron') { cancela(); vuela(k, L.ir, L.mira); } else if (modo === 'coche') { const c = tr.cerca(...L.puerta, 1.2, tr.calzada); if (coche.ir(...c, k)) { avisa(t('Sigue los puntos amarillos.', 'Follow the yellow dots.')); } } else anda(...L.puerta, k); chips[k]?.classList.add('rumbo'); }
   function anda(x, z, k) { const R = tr.ruta(yo.pos.x, yo.pos.z, x, z, 'pie'); if (!R) return avisa(t('Hasta ahí no se llega andando.', 'You can’t get there on foot.')); camino = { R, i: 1, k, L: 0, t: 0 }; const f = R.at(-1); destino.position.set(f[0], tr.suelo(...f) + .05, f[1]); destino.visible = true; }
   // Ruta del dron: curva que rodea los edificios altos y sube lo justo sobre los demás.
   function traza(a, b) {
@@ -139,7 +139,7 @@ export async function explorar(w, { hora, alSalir, modo: inicial = null }) {
     for (const k of ids) { const p = LUGARES[k].puerta, d = Math.hypot(yo.pos.x - p[0], yo.pos.z - p[1]); if (!camino && d < 3.4 && !ya.has(k) && (!ult || ult.distanceTo(yo.pos) > 5)) capta(k); if (abierta === k && !ficha.hidden && d > 15) ficha.hidden = true; }
   }
   function conduce(dt) { const [x, z] = quiere(), fre = has('Space'), r = pan ? coche.quieto(dt) : coche.conduce(dt, z, -x, fre); tDrag += dt; if (tDrag > 1.6) off = mezcla(off, coche.v < -1.5 ? off : 0, k_(dt, 2.4)); cy += giro(coche.yaw + off - cy) * k_(dt, 4.2); yo.pos.copy(coche.pos); yo.v = 0;
-    if (r === 'llega') { const k = coche.ultimo; for (const c in chips) chips[c].classList.remove('rumbo'); avisa(t('Has llegado.', 'You have arrived.')); if (k && LUGARES[k]) capta(k); } else coche.ultimo = coche.gps?.k ?? coche.ultimo;
+    if (r === 'llega') { const k = coche.destino; for (const c in chips) chips[c].classList.remove('rumbo'); avisa(t('Has llegado.', 'You have arrived.')); if (k && LUGARES[k]) capta(k); }
     for (const k of ids) { const p = LUGARES[k].puerta, d = Math.hypot(coche.pos.x - p[0], coche.pos.z - p[1]); if (d < 9 && Math.abs(coche.v) < 6 && !coche.gps && !ya.has(k) && (!ult || ult.distanceTo(coche.pos) > 9)) capta(k); if (abierta === k && !ficha.hidden && d > 34) ficha.hidden = true; } }
   const cima = (x, z) => Math.max(w.altura(x, z), w.altura(x + 1.4, z), w.altura(x - 1.4, z), w.altura(x, z + 1.4), w.altura(x, z - 1.4), -1.4);
   function vola(dt, T) {

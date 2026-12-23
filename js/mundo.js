@@ -244,8 +244,8 @@ export async function crearMundo(lienzo, opc = {}) {
   }
 
   // ---------- hora ----------
-  let camb = null;
-  async function ponHora(h, ya) { if (h === hora && !camb) return; let l; try { l = await cargaLuz(h); } catch { return; } if (camb) { luces.suelo.a.value = luces.suelo.b.value; luces.edif.a.value = luces.edif.b.value; hora = camb.a; } camb = { de: hora, a: h, k: 0 }; luces.suelo.b.value = l[0]; luces.edif.b.value = l[1]; if (ya || reducido) camb.k = 1; objetivo = h; }
+  let camb = null, pedida = 0;
+  async function ponHora(h, ya) { const n = ++pedida; if (h === hora && !camb) return; let l; try { l = await cargaLuz(h); } catch { return; } if (n !== pedida) return; if (camb) { luces.suelo.a.value = luces.suelo.b.value; luces.edif.a.value = luces.edif.b.value; hora = camb.a; } camb = { de: hora, a: h, k: 0 }; luces.suelo.b.value = l[0]; luces.edif.b.value = l[1]; if (ya || reducido) camb.k = 1; objetivo = h; }
   let objetivo = hora, envT = 0;
   function avanzaHora(dt) { if (!camb) return; camb.k = Math.min(1, camb.k + dt / 2.4); mezclarHoras(camb.de, camb.a, suave(camb.k)); envT -= dt; if (envT <= 0 && nivel) { envT = .3; entorno(); } if (camb.k >= 1) { luces.suelo.a.value = luces.suelo.b.value; luces.edif.a.value = luces.edif.b.value; hora = camb.a; mezclarHoras(hora, hora, 0); camb = null; entorno(); } }
 
