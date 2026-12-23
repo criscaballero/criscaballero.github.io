@@ -215,7 +215,13 @@ textarea{resize:vertical;line-height:1.5}
 .palanca span{position:absolute;left:50%;top:-1.5rem;translate:-50% 0;font-size:.82rem;white-space:nowrap;text-shadow:0 1px 3px #000}
 .tactil .v-tele dl,.tactil .v-tele canvas{display:none}
 
-@media (max-width:1120px){.barra nav{display:none}.marca{margin-right:auto}}
+@media (max-width:1120px){
+  .barra{flex-wrap:wrap;row-gap:0}.barra .marca{margin-right:auto}
+  .barra nav{display:flex;order:3;flex:1 0 100%;gap:1.25rem;margin:0 calc(-1*var(--izq));padding:0 var(--izq);overflow-x:auto;scrollbar-width:none;max-height:0;opacity:0;visibility:hidden;transition:max-height .25s,opacity .25s,visibility .25s}
+  .barra nav::-webkit-scrollbar{display:none}.barra nav a{white-space:nowrap;padding:.5rem 0 .55rem}
+  .bajando .barra nav{max-height:3.2rem;opacity:1;visibility:visible}
+  html{scroll-padding-top:7.4rem}
+}
 @media (max-width:760px){
   body{font-size:1rem}
   .barra{gap:.6rem;padding-block:.45rem}.mandos{gap:.55rem}.mandos .cv{display:none}
@@ -242,11 +248,7 @@ textarea{resize:vertical;line-height:1.5}
 }
 @media (max-width:760px){
   h1{font-size:min(2.75rem,12vw)}
-  .barra{flex-wrap:wrap;row-gap:0}.barra .marca{margin-right:auto}
-  .barra nav{display:flex;order:3;flex:1 0 100%;gap:1.25rem;margin:0 calc(-1*var(--izq));padding:0 var(--izq);overflow-x:auto;scrollbar-width:none;max-height:0;opacity:0;visibility:hidden;transition:max-height .25s,opacity .25s,visibility .25s}
-  .barra nav::-webkit-scrollbar{display:none}.barra nav a{white-space:nowrap;padding:.5rem 0 .55rem}
-  .bajando .barra nav{max-height:3.2rem;opacity:1;visibility:visible}
-  html{scroll-padding-top:7.4rem}.teclas button.w{font-size:.7rem}
+  .teclas button.w{font-size:.7rem}
 }
 @media (max-width:380px){.mandos{gap:.25rem!important}.horas button{width:2.1rem}.barra .marca{font-size:.95rem}}
 @media (max-width:760px) and (max-height:700px){.portada{padding-top:26svh}}
