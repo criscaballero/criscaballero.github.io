@@ -41,8 +41,8 @@ html[data-hora=noche] .cartel{background-color:#0d1230;background-image:url(/ass
 .barra{position:fixed;inset:0 0 auto;z-index:20;display:flex;align-items:center;gap:1.8rem;padding:.7rem var(--izq);transition:background .3s,box-shadow .3s}
 .bajando .barra{background:var(--papel);box-shadow:0 1px 0 var(--linea)}
 .marca{font-weight:720;font-stretch:108%;text-decoration:none;white-space:nowrap}
-.barra nav{display:flex;gap:1.35rem;margin-right:auto}
-.barra nav a{text-decoration:none;font-size:.95rem;font-weight:520;padding:.45rem 0;border-bottom:2px solid transparent}
+.barra nav{display:flex;gap:clamp(.9rem,calc(5.6vw - 3.1rem),1.35rem);margin-right:auto}
+.barra nav a{text-decoration:none;white-space:nowrap;font-size:.95rem;font-weight:520;padding:.45rem 0;border-bottom:2px solid transparent}
 .barra nav a:hover,.barra nav a[aria-current]{border-color:currentColor}
 .mandos{display:flex;align-items:center;gap:1rem;font-size:.95rem;font-weight:560}
 .mandos .idioma{padding:.45rem 0;text-decoration:none}
@@ -247,7 +247,7 @@ html[data-hora=atardecer] .minas .n1,html[data-hora=noche] .minas .n1,.vuelo .mi
 .v-ayuda .opcion{color:var(--tinta)}.v-como{min-height:8.6rem}.tactil .v-como{min-height:5.5rem}
 .tactil .v-tele{display:none}
 
-@media (max-width:1120px){
+@media (max-width:1260px){
   .barra{flex-wrap:wrap;row-gap:0}.barra .marca{margin-right:auto}
   .barra nav{display:flex;order:3;flex:1 0 100%;gap:1.25rem;margin:0 calc(-1*var(--izq));padding:0 var(--izq);overflow-x:auto;scrollbar-width:none;max-height:0;opacity:0;visibility:hidden;transition:max-height .25s,opacity .25s,visibility .25s}
   .barra nav::-webkit-scrollbar{display:none}.barra nav a{white-space:nowrap;padding:.5rem 0 .55rem}
