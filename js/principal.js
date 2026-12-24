@@ -9,13 +9,13 @@ const ruta = l => l === 'en' ? '/en/' : '/';
 let tocado = false;
 // lo escrito se devuelve a su sitio; las demos crean sus campos más tarde, así que lo que no lo tenga aún espera
 const escrito = new Map();
-function repon() { for (const e of $$('main input:not([type=hidden]), main textarea')) { const n = e.name || e.id; if (escrito.has(n)) { e.value = escrito.get(n); escrito.delete(n); e.dispatchEvent(new Event('input')); } } }
+function repon() { for (const e of $$('main input:not([type=hidden]), main textarea')) { const n = e.name || e.id; if (escrito.has(n)) { const [v, a] = escrito.get(n); e.value = v; if (a !== undefined) e.dataset.auto = a; escrito.delete(n); e.dispatchEvent(new Event('input')); } } }
 async function idioma(l, recuerda = true) {
   if (recuerda) guarda('cq_lang', l);
   if (l === lang()) return;
   try {
     const r = await fetch(ruta(l)); if (!r.ok) throw 0; const d = new DOMParser().parseFromString(await r.text(), 'text/html');
-    $$('main input:not([type=hidden]), main textarea').forEach(e => { const n = e.name || e.id; if (n && e.value) escrito.set(n, e.value); }); const y = scrollY, abiertos = $$('main details').map(x => x.open);
+    $$('main input:not([type=hidden]), main textarea').forEach(e => { const n = e.name || e.id; if (n && e.value) escrito.set(n, [e.value, e.dataset.auto]); }); const y = scrollY, abiertos = $$('main details').map(x => x.open);
     raiz.lang = l; document.title = d.title; $('meta[name=description]').content = $('meta[name=description]', d).content; $('link[rel=canonical]').href = $('link[rel=canonical]', d).getAttribute('href');
     for (const s of ['main', '.barra', '.pie', '.saltar']) $(s).replaceWith(document.adoptNode($(s, d)));
     history.replaceState(history.state, '', ruta(l) + location.hash); prepara();
@@ -35,7 +35,7 @@ let turno = 0; async function foto(v = vistaFoto) {
 
 // ---------- scroll → cámara ----------
 function mide() {
-  const h = innerHeight; marcas = $$('.portada, .hoja').map(e => { const r = e.getBoundingClientRect(), a = r.top + scrollY, s = e.closest('section'); return { v: e.dataset.vista || s.dataset.vista, id: s.id, i: a - h * .42, f: Math.max(a - h * .4, a + r.height - h * .62), w: r.right / innerWidth }; });
+  const h = innerHeight; marcas = $$('main .portada, main .hoja').map(e => { const r = e.getBoundingClientRect(), a = r.top + scrollY, s = e.closest('section'); return { v: e.dataset.vista || s.dataset.vista, id: s.id, i: a - h * .42, f: Math.max(a - h * .4, a + r.height - h * .62), w: r.right / innerWidth }; });
   if (marcas[0]) { marcas[0].i = -1e4; marcas[0].f = innerHeight * .12; } alScroll();
 }
 let actual = '';
@@ -102,6 +102,6 @@ function alHash() { const h = location.hash.slice(1); document.getElementById(h)
 for (const e of ['wheel', 'touchstart', 'keydown', 'pointerdown']) addEventListener(e, () => { tocado = true; }, { once: true, passive: true });
 const pedido = param.get('lang'), guardado = lee('cq_lang'), robot = /bot|crawl|spider|lighthouse|preview/i.test(navigator.userAgent);
 if (pedido === 'en' || pedido === 'es') idioma(pedido); else if (location.pathname === '/' && !robot) { const l = guardado || (/^(es|ca|gl|eu)\b/i.test(navigator.language || 'es') ? 'es' : 'en'); if (l !== 'es') idioma(l, false); }
-const entrada = { '#historia': 'historia', '#visita': 'visita', '#pasear': 'pie', '#conducir': 'coche', '#volar': 'dron' }[location.hash]; if (entrada) volar($('[data-volar]'), entrada);
+const entrada = { '#historia': 'historia', '#visita': 'visita', '#pasear': 'pie', '#conducir': 'coche', '#volar': 'dron' }[location.hash]; if (entrada) history.replaceState(history.state, '', location.pathname + location.search); /* así, recargar tras salir no vuelve a entrar */ if (entrada) volar($('[data-volar]'), entrada);
 const empieza = () => (window.requestIdleCallback || (f => setTimeout(f, 200)))(() => carga3d(), { timeout: 1500 }); if (document.readyState === 'complete') empieza(); else addEventListener('load', empieza);
 window.__cc = { get mundo() { return mundo; }, volar, hora, get vuelo() { return vuelo; } };

@@ -14,7 +14,7 @@ export function enviar(e) {
 export const monta = async d => { const s = $('.aqui', d) || d; if (d.dataset.demo === 'encaje') (await import('./encaje.js')).encaje(d); else if (d.dataset.demo) (await import('./demos.js'))[d.dataset.demo](s); else (await import({ carrera: './carrera.js', subasta: './empresas.js', llamada: './empresas.js', grafo: './empresas.js' }[d.dataset.juego] || './juegos.js'))[d.dataset.juego](s); };
 export function botones(r) {
   $$('.video[data-video] button', r).forEach(b => b.onclick = () => { const v = b.parentElement; v.replaceChildren(el('iframe', { src: `https://www.youtube-nocookie.com/embed/${v.dataset.video}?autoplay=1&rel=0`, title: v.dataset.titulo, allow: 'autoplay; encrypted-media; picture-in-picture; fullscreen', allowfullscreen: true })); });
-  $$('[data-abre]', r).forEach(d => $('button', d).onclick = async () => { const c = el('div', { 'data-juego': d.dataset.abre }); d.replaceWith(c); await monta(c); });
+  $$('[data-abre]', r).forEach(d => $('button', d).onclick = async () => { const c = el('div', { 'data-juego': d.dataset.abre }); d.replaceWith(c); await monta(c); $('.boton', c)?.focus({ preventScroll: true }); });
   $$('[data-copiar]', r).forEach(b => b.onclick = async () => { const o = b.textContent; try { await navigator.clipboard.writeText(b.dataset.copiar); b.textContent = t('Copiado', 'Copied'); } catch { const q = document.createRange(); q.selectNodeContents(b.previousElementSibling); getSelection().removeAllRanges(); getSelection().addRange(q); b.textContent = t('Seleccionado', 'Selected'); } setTimeout(() => b.textContent = o, 1800); });
   $$('form.carta', r).forEach(f => { f.onsubmit = enviar; f.noValidate = true; });
 }

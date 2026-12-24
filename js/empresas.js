@@ -20,9 +20,10 @@ export function subasta(sitio) {
   let i = 0, din, vis, maq, mvis, L; const PUJAS = [0, 3, 8, 16], MIL = 10, cab = el('div', { class: 'marcador' }), cu = el('div', { class: 'subasta' }), st = el('p', { class: 'resumen', role: 'status' }), bs = el('div', { class: 'fila' });
   const pasos = [t('Se abre la página', 'Page opens'), t('Se anuncia el hueco', 'Slot is announced'), t('Pujas', 'Bids'), t('Sale el anuncio', 'Ad is shown')], pista = el('ol', { class: 'pasos' }, pasos.map(p => el('li', {}, p))), marca = k => [...pista.children].forEach((li, j) => li.classList.toggle('ya', j <= k));
   const euros = v => lang() === 'en' ? '€' + num(v) : num(v) + ' €', pie = () => cab.replaceChildren(el('span', {}, t('Presupuesto: ', 'Budget: ') + euros(din)), el('span', {}, t(`${num(vis)} visitas`, `${num(vis)} visits`)));
-  function ronda() {
+  function ronda(e) {
+    const t0 = performance.now(); // un doble clic en «Siguiente hueco» no debe pujar en el siguiente
     const [a, b, q] = L[i]; pie(); marca(1); const barras = Math.max(1, Math.round(q / 2)); st.textContent = ''; cu.replaceChildren(el('p', { class: 'tele' }, t(`Hueco ${i + 1} de ${L.length}`, `Slot ${i + 1} of ${L.length}`)), el('h3', {}, a), el('p', {}, b), el('p', { class: 'interes', 'aria-label': t(`Interés por unas zapatillas: ${barras} de 5`, `Interest in trainers: ${barras} out of 5`) }, el('span', {}, t('Interés por unas zapatillas', 'Interest in trainers')), Array.from({ length: 5 }, (_, k) => el('i', { class: k < barras ? 'si' : null }))));
-    bs.replaceChildren(...PUJAS.map(p => el('button', { type: 'button', class: 'opcion', disabled: p * MIL > din, onclick: () => puja(p) }, p ? t(`Pujar ${p} €`, `Bid €${p}`) : t('Pasar', 'Skip'))));
+    bs.replaceChildren(...PUJAS.map(p => el('button', { type: 'button', class: 'opcion', disabled: p * MIL > din, onclick: () => { if (performance.now() - t0 > 350) puja(p); } }, p ? t(`Pujar ${p} €`, `Bid €${p}`) : t('Pasar', 'Skip')))); if (e) bs.firstChild.focus({ preventScroll: true });
   }
   const valor = q => q * 1.35; // lo que de verdad compensa pagar
   async function puja(p) {
@@ -32,10 +33,10 @@ export function subasta(sitio) {
     bs.replaceChildren(el('button', { type: 'button', class: 'boton', onclick: i < L.length && din >= 30 ? ronda : fin }, i < L.length && din >= 30 ? t('Siguiente hueco', 'Next slot') : t('Ver el resultado', 'See the result'))); bs.firstChild.focus({ preventScroll: true });
   }
   function fin() {
-    const g = 1000 - din, c = vis ? g / vis : 0; marca(3); cu.replaceChildren(el('h3', {}, t(`${num(vis)} visitas con ${euros(g)}`, `${num(vis)} visits for ${euros(g)}`)), el('p', {}, vis ? t(`Cada visita te ha costado ${num(c, 2)} €. Un programa que calcula cuánto vale cada hueco habría conseguido unas ${num(mvis)} en la misma subasta.`, `Each visit cost you €${num(c, 2)}. A program that works out what each slot is worth would have got about ${num(mvis)} in the same auction.`) : t('Sin ganar huecos no hay visitas. Prueba a pujar donde el interés es alto.', 'No slots won, no visits. Try bidding where interest is high.')), el('p', {}, t('Eso es lo que hace una plataforma de compra de anuncios: decide en cada hueco si pujar y cuánto, en unas centésimas de segundo.', 'That is what an ad-buying platform does: for every slot it decides whether to bid and how much, within a few hundredths of a second.')));
+    const g = 1000 - din, c = vis ? g / vis : 0; marca(3); cu.replaceChildren(el('h3', {}, t(`${num(vis)} visitas con ${euros(g)}`, `${num(vis)} visits for ${euros(g)}`)), el('p', {}, vis && vis >= mvis ? t(`Cada visita te ha costado ${num(c, 2)} €. Has sacado más visitas que un programa que calcula cuánto vale cada hueco: se queda en unas ${num(mvis)}.`, `Each visit cost you €${num(c, 2)}. You got more visits than a program that works out what each slot is worth: it stops at about ${num(mvis)}.`) : vis ? t(`Cada visita te ha costado ${num(c, 2)} €. Un programa que calcula cuánto vale cada hueco habría conseguido unas ${num(mvis)} en la misma subasta.`, `Each visit cost you €${num(c, 2)}. A program that works out what each slot is worth would have got about ${num(mvis)} in the same auction.`) : t('Sin ganar huecos no hay visitas. Prueba a pujar donde el interés es alto.', 'No slots won, no visits. Try bidding where interest is high.')), el('p', {}, t('Eso es lo que hace una plataforma de compra de anuncios: decide en cada hueco si pujar y cuánto, en unas centésimas de segundo.', 'That is what an ad-buying platform does: for every slot it decides whether to bid and how much, within a few hundredths of a second.')));
     st.textContent = ''; bs.replaceChildren(el('button', { type: 'button', class: 'boton', onclick: empieza }, t('Otra campaña', 'Another campaign'))); bs.firstChild.focus({ preventScroll: true });
   }
-  function empieza() { i = 0; din = maq = 1000; vis = mvis = 0; L = SITIOS().sort(() => Math.random() - .5); ronda(); }
+  function empieza(e) { i = 0; din = maq = 1000; vis = mvis = 0; L = SITIOS().sort(() => Math.random() - .5); ronda(e); }
   sitio.replaceChildren(cab, pista, cu, st, bs); empieza();
 }
 
@@ -53,14 +54,15 @@ export function llamada(sitio) {
   });
   const chat = el('div', { class: 'llamada', 'aria-live': 'polite' }), dentro = el('ul', { class: 'por-dentro' }), ops = el('div', { class: 'fila' }), habla = 'speechSynthesis' in window; let voz = false, turno = 0;
   const bV = habla && el('button', { type: 'button', class: 'mini', 'aria-pressed': false, onclick: () => { voz = !voz; bV.setAttribute('aria-pressed', voz); bV.textContent = voz ? t('Silenciar', 'Mute') : t('Oír la voz', 'Hear the voice'); if (voz) dice(chat.querySelector('.ia:last-of-type')?.textContent); else speechSynthesis.cancel(); } }, t('Oír la voz', 'Hear the voice'));
-  function dice(s) { if (!voz || !s) return; speechSynthesis.cancel(); const u = new SpeechSynthesisUtterance(s); u.lang = lang() === 'en' ? 'en-GB' : 'es-ES'; speechSynthesis.speak(u); }
-  async function va(k, dicho) {
+  function dice(s) { if (!voz || !s || !chat.isConnected) return; speechSynthesis.cancel(); const u = new SpeechSynthesisUtterance(s); u.lang = lang() === 'en' ? 'en-GB' : 'es-ES'; speechSynthesis.speak(u); }
+  async function va(k, dicho, foco = dicho) {
     const n = ++turno, N = G()[k]; if (dicho) chat.append(el('p', { class: 'pa' }, dicho)); ops.replaceChildren(); const p = el('p', { class: 'ia espera' }, '···'); chat.append(p); chat.scrollTop = 1e6; for (const h of N.h) { await espera(.38); if (n !== turno) return; dentro.append(el('li', {}, h)); while (dentro.children.length > 6) dentro.firstChild.remove(); } p.classList.remove('espera'); p.textContent = N.a; dice(N.a); chat.scrollTop = 1e6;
-    ops.replaceChildren(...(N.fin ? [el('button', { type: 'button', class: 'boton', onclick: empieza }, t('Otra llamada', 'Another call'))] : N.o.map(([x, s]) => el('button', { type: 'button', class: 'opcion', onclick: () => va(s, x) }, x)))); if (dicho) ops.firstChild?.focus({ preventScroll: true });
+    ops.replaceChildren(...(N.fin ? [el('button', { type: 'button', class: 'boton', onclick: empieza }, t('Otra llamada', 'Another call'))] : N.o.map(([x, s]) => el('button', { type: 'button', class: 'opcion', onclick: () => va(s, x) }, x)))); if (foco) ops.firstChild?.focus({ preventScroll: true });
   }
-  function empieza() { chat.replaceChildren(); dentro.replaceChildren(); va('inicio'); }
+  function empieza(e) { chat.replaceChildren(); dentro.replaceChildren(); va('inicio', null, !!e); }
   sitio.replaceChildren(el('div', { class: 'telefono' }, el('div', {}, chat, ops), el('div', {}, el('h4', {}, t('Lo que hace por dentro', 'What it does behind the scenes')), dentro, bV || null)));
-  new IntersectionObserver((e, o) => { if (e[0].isIntersecting) { o.disconnect(); empieza(); } }).observe(sitio);
+  sitio.closest('details')?.addEventListener('toggle', e => { if (!e.target.open) window.speechSynthesis?.cancel(); });
+  new IntersectionObserver((e, o) => { if (e[0].isIntersecting) { o.disconnect(); empieza(sitio.closest('.v-panel')); } }).observe(sitio);
 }
 
 // ---------- del texto al grafo ----------
@@ -73,7 +75,7 @@ export function grafo(sitio) {
   function pinta() {
     tx.querySelectorAll('button').forEach(b => b.classList.toggle('ya', ya.has(b.dataset.k))); const W = 640, H = 300, X = k => POS[k][0] * W, Y = k => POS[k][1] * H, R = REL.filter(r => ya.has(r[0]) && ya.has(r[1]));
     svg.setAttribute('aria-label', R.map(r => `${NOM[r[0]]} ${r[2]} ${NOM[r[1]]}`).join('. ')); svg.innerHTML = `<svg viewBox="0 0 ${W} ${H}">${R.map(([a, b, n]) => { const on = camino.includes(a) && camino.includes(b) && Math.abs(camino.indexOf(a) - camino.indexOf(b)) === 1, mx = (X(a) + X(b)) / 2, my = (Y(a) + Y(b)) / 2; return `<line x1="${X(a)}" y1="${Y(a)}" x2="${X(b)}" y2="${Y(b)}" class="${on ? 'on' : ''}"/><text class="rel" x="${mx}" y="${my - 5}">${n}</text>`; }).join('')}${K.filter(k => ya.has(k)).map(k => `<circle cx="${X(k)}" cy="${Y(k)}" r="${camino.includes(k) ? 17 : 13}" fill="${C[k]}"/><text x="${X(k)}" y="${Y(k) + 32}">${NOM[k]}</text>`).join('')}</svg>`;
-    const f = K.length - ya.size; st.textContent = f ? t(`Pulsa las palabras marcadas. ${f === 1 ? 'Falta 1' : 'Faltan ' + f}.`, `Tap the marked words. ${f} to go.`) : t('Ya se le puede preguntar.', 'Now you can ask it questions.'); bs.replaceChildren(...(f ? [el('button', { type: 'button', class: 'opcion', onclick: () => { K.forEach(k => ya.add(k)); pinta(); } }, t('Marcar todas', 'Mark them all'))] : PREG.map(([q, c, r]) => el('button', { type: 'button', class: 'opcion', onclick: () => { camino = c; pinta(); st.textContent = r; } }, q))));
+    const f = K.length - ya.size; st.textContent = f ? t(`Pulsa las palabras marcadas. ${f === 1 ? 'Falta 1' : 'Faltan ' + f}.`, `Tap the marked words. ${f} to go.`) : t('Ya se le puede preguntar.', 'Now you can ask it questions.'); bs.replaceChildren(...(f ? [el('button', { type: 'button', class: 'opcion', onclick: () => { K.forEach(k => ya.add(k)); pinta(); bs.firstChild.focus({ preventScroll: true }); } }, t('Marcar todas', 'Mark them all'))] : PREG.map(([q, c, r]) => el('button', { type: 'button', class: 'opcion', onclick: () => { camino = c; pinta(); st.textContent = r; bs.children[PREG.findIndex(p => p[0] === q)]?.focus({ preventScroll: true }); } }, q))));
   }
   const PREG = [[t('¿A quién pregunto por el dinero de Faro?', 'Who do I ask about Beacon’s funding?'), ['faro', 'c12', 'luis'], t('A Luis: revisa el contrato 12, que es el que paga el proyecto. El texto no lo dice en ninguna frase; sale de unir dos.', 'Luis, who reviews contract 12, the one that pays for the project. No sentence in the text says so; it comes from joining two.')], [t('¿Qué une a Marta con Puerto Norte?', 'What links Marta to North Harbour?'), ['marta', 'faro', 'c12', 'puerto'], t('El proyecto que dirige se paga con un contrato firmado con Puerto Norte. Son tres saltos en el grafo.', 'The project Marta leads is paid for by a contract signed with North Harbour. That is three hops in the graph.')]];
   sitio.replaceChildren(tx, svg, st, bs); pinta();

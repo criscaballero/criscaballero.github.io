@@ -38,9 +38,9 @@ export function creaCoche(w, tr, { golpe }) {
   function piloto(dt) {
     const av = Math.abs(v), [x, z, falta, fuera] = delante(3.6 + av * .55), [x2, z2] = delante(9 + av * 1.1), ang = giro(Math.atan2(-(z - pos.z), x - pos.x) - yaw), curva = Math.abs(giro(Math.atan2(-(z2 - z), x2 - x) - yaw)); let tope = clamp(15 - curva * 9 - Math.abs(ang) * 7, 3.2, 14); tope = Math.min(tope, 2.6 + falta * .55); const c = Math.cos(yaw), s = Math.sin(yaw);
     for (const o of w.coches) { const dx = o.x - pos.x, dz = o.z - pos.z, a = dx * c - dz * s, b = Math.abs(dx * s + dz * c); if (a > 1 && a < 13 && b < 1.9) { const mismo = Math.cos(o.r - yaw) > .3; tope = Math.min(tope, mismo ? Math.max(0, (a - 5.2) * 1.3) : a < 7 ? 1.2 : 5); } }
-    gps.quieto = av < .5 ? (gps.quieto || 0) + dt : 0; if (Math.abs(ang) > 2 && av < 2.5) { gps.atras = 1.1; }
+    if (!gps.hito || Math.hypot(pos.x - gps.hito[0], pos.z - gps.hito[1]) > 5) gps.hito = [pos.x, pos.z, 0]; gps.hito[2] += dt; if (gps.hito[2] > 7) { gps.hito[2] = 4; gps.quieto = 9; gps.saltos = 1; } else gps.quieto = av < .5 ? (gps.quieto || 0) + dt : 0; if (Math.abs(ang) > 2 && av < 2.5) { gps.atras = 1.1; }
     if (gps.atras > 0) { gps.atras -= dt; return [-.75, -Math.sign(ang), false]; }
-    if (gps.quieto > 3.2) { gps.quieto = 0; gps.saltos = (gps.saltos || 0) + 1; if (gps.saltos > 1) { const [a, b] = delante(5), q = delante(9), y = Math.atan2(-(q[1] - b), q[0] - a); if (!toca(a, b, y)) { pos.x = a; pos.z = b; yaw = y; v = 3; } } else gps.atras = 1.2; }
+    if (gps.quieto > 3.2) { gps.quieto = 0; gps.saltos = (gps.saltos || 0) + 1; if (gps.saltos > 1) for (const L of [5, 9, 13, 18]) { const [a, b] = delante(L), q = delante(L + 4), y = Math.atan2(-(q[1] - b), q[0] - a); if (!toca(a, b, y)) { pos.x = a; pos.z = b; yaw = y; v = 3; gps.hito = null; break; } } else gps.atras = 1.2; }
     return [v < tope ? clamp((tope - v) * .5, .15, 1) : v > tope + 1.5 ? -.7 : 0, clamp(ang * 2.1, -1, 1), v > tope + 4];
   }
 
@@ -72,7 +72,7 @@ export function creaCoche(w, tr, { golpe }) {
       const av = Math.abs(v), d = dir * mezcla(.62, .085, Math.min(1, av / 21) ** .62), w0 = v / EJE * Math.tan(d); yaw = giro(yaw + w0 * dt); gir = d; der = mezcla(der, clamp(w0 * v * .012, -.22, .22), 1 - Math.exp(-dt * 4)); const dd = yaw - der, ax = pos.x, az = pos.z, hx = Math.cos(dd), hz = -Math.sin(dd); pos.x += hx * v * dt; pos.z += hz * v * dt;
       const L = otros(pos.x, pos.z); let hubo = 0; for (let i = 0; i < 4 && empuje(pos.x, pos.z, yaw, L, e) > .004; i++) { const m = Math.min(1, .5 / (Math.hypot(e.x, e.z) || 1)); pos.x += e.x * m; pos.z += e.z * m; yaw = giro(yaw + clamp(e.g, -.05, .05)); hubo = 1; }
       if (hubo && dt) { const real = ((pos.x - ax) * hx + (pos.z - az) * hz) / dt, n = Math.abs(v) > .01 ? clamp(real / v, 0, 1) : 1, pierde = av * (1 - n); if (pierde > 2.2) { golpe(pierde); v = v * n - Math.sign(v) * Math.min(2.4, pierde * .22); } else v *= mezcla(1, n, .85); }
-      bal = mezcla(bal, clamp(w0 * v * .0042, -.07, .07), k); cab = mezcla(cab, freno && av > 1 ? -.03 : ac * (v > 0 ? .018 : .01), k * .6); if (gps) { tG -= dt; if (tG < 0) { tG = .7; const { quieto, atras, saltos } = gps; traza(); if (gps) Object.assign(gps, { quieto, atras, saltos }); } if (gps && Math.hypot(gps.x - pos.x, gps.z - pos.z) < 10) { api.destino = gps.k; gps = null; api.auto = false; traza(); return 'llega'; } } api.dibuja(dt, 1);
+      bal = mezcla(bal, clamp(w0 * v * .0042, -.07, .07), k); cab = mezcla(cab, freno && av > 1 ? -.03 : ac * (v > 0 ? .018 : .01), k * .6); if (gps) { tG -= dt; if (tG < 0) { tG = .7; const { quieto, atras, saltos, hito } = gps; traza(); if (gps) Object.assign(gps, { quieto, atras, saltos, hito }); } if (gps && Math.hypot(gps.x - pos.x, gps.z - pos.z) < 10) { api.destino = gps.k; gps = null; api.auto = false; traza(); return 'llega'; } } api.dibuja(dt, 1);
     },
     quieto(dt) { v = mezcla(v, 0, 1 - Math.exp(-dt * 5)); cab = bal = 0; api.dibuja(dt, 0); }, toca: () => toca(pos.x, pos.z, yaw),
     dibuja(dt, on) {
