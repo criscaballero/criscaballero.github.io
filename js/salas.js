@@ -13,7 +13,7 @@ export const COSAS = {
   uc3m: { titulo: ['El doble grado', 'The double degree', 'Leer la pizarra', 'Read the blackboard'], asignaturas: ['Asignaturas', 'Courses', 'Ver las asignaturas', 'See the courses'], club: ['Business Analytics UC3M', 'Business Analytics UC3M', 'Leer el cartel', 'Read the poster'] },
   singapur: { cursos: ['Asignaturas en NTU', 'NTU courses', 'Ver las asignaturas', 'See the courses'], intercambio: ['El intercambio', 'The exchange', 'Mirar el mapa', 'Look at the map'], mahjong: [null, null, 'Sentarse a jugar', 'Sit down and play'] },
   biblioteca: { articulos: ['Artículos que escribí', 'Articles I wrote', 'Hojear los artículos', 'Browse the articles'], palabra: ['La palabra del día', 'Word of the day', 'Jugar', 'Play'], revista: ['Business Analytics UC3M', 'Business Analytics UC3M', 'Leer', 'Read'] },
-  ttd: { que: ['Qué hace la empresa', 'What the company does', 'Ver la explicación', 'See how it works'], subasta: ['Subasta en 100 ms', 'Auction in 100 ms', 'Pujar por un anuncio', 'Bid for an ad'], trabajo: ['Mi mesa', 'My desk', 'Ver qué hice aquí', 'See what I did here'], panel: ['Rompe el pipeline', 'Break the pipeline', 'Provocar un fallo', 'Cause a failure'] },
+  ttd: { que: ['Qué hace la empresa', 'What the company does', 'Ver la explicación', 'See how it works'], subasta: ['Subasta en 100 ms', 'Auction in 100 ms', 'Pujar por un anuncio', 'Bid for an ad'], trabajo: ['Mi mesa', 'My desk', 'Ver qué hice aquí', 'See what I did here'] },
   ey: { que: ['Qué hace la empresa', 'What the company does', 'Ver la explicación', 'See how it works'], trabajo: ['Mi mesa', 'My desk', 'Ver qué hice aquí', 'See what I did here'], grafo: ['Del texto al grafo', 'From text to graph', 'Probar', 'Try it'] },
   prosper: { que: ['Qué hace la empresa', 'What the company does', 'Ver la explicación', 'See how it works'], llamada: ['Llamada con un agente de voz', 'Call with a voice agent', 'Contestar', 'Pick up'], fellowship: ['Excellence Fellowship 2027', 'Excellence Fellowship 2027', 'Leer', 'Read'] },
   arena: { vortex: ['Vortex', 'Vortex', 'Ver la demo de Vortex', 'Watch the Vortex demo'], preply: ['Language Progress Tracker', 'Language Progress Tracker', 'Ver la demo', 'Watch the demo'], equipo: ['Fotos', 'Photos', 'Ver las fotos', 'See the photos'] },
@@ -33,7 +33,7 @@ const GUIAS = {
   post: ['Puedes dejar una carta en el mostrador o llevarte el CV.', 'You can leave a letter at the counter or take a CV with you.'],
 };
 // las que cuelgan de la pared llevan el rótulo por debajo, para no taparlas
-const BAJAS = new Set(['uc3m.titulo', 'uc3m.asignaturas', 'uc3m.club', 'singapur.cursos', 'singapur.intercambio', 'ttd.que', 'ttd.panel', 'ey.que', 'prosper.que', 'prosper.fellowship', 'arena.equipo']);
+const BAJAS = new Set(['uc3m.titulo', 'uc3m.asignaturas', 'uc3m.club', 'singapur.cursos', 'singapur.intercambio', 'ttd.que', 'ey.que', 'prosper.que', 'prosper.fellowship', 'arena.equipo']);
 // hacia dónde da la ventana de cada sala: punto de vista en la ciudad, altura y giro
 const VENTANA = { ey: [66, 62, -24, 2.2], ttd: [-4, 21, -20, -1.2], singapur: [-120, 16, -14, -.5], uc3m: [-62, 5, -12, -.9], biblioteca: [-64, 4, 26, -1.2], prosper: [122, 6, -14, -1.9], post: [30, 4, 121, -2.4] };
 

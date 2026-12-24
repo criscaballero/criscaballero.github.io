@@ -205,7 +205,7 @@ def biblioteca():
 def ttd():
     H = 4.1; R = sala(16, 12, H, ('ropa', lin('#5b6670')), ('estuco', lin('#e9edee')), techo=lin('#dfe5e6'), huecos=dict(O=([(.7, 3.3), (4.35, 3.3), (8, 3.3)], .35, 3.1, 2)), zoc='#22252a'); P = R['N']; caja(P, 0, 0, 16, H, .03, 'pintura', lin('#0e4a55'))
     cuadro(P, 5.2, 1.0, 5.6, 2.35, 'ttd_que', NEG, .05, .1); cosa('que', 0, 5.0, 2.2, 2.2); rotulo('THE TRADE DESK', P, 2.55, 2.45, .3, 'pintura', (1, 1, 1), 'rotulo', .05, .06); rotulo('MADRID', P, 2.55, 1.95, .16, 'pintura', lin('#49e2c4'), 'rotulo', .05, .06)
-    P = R['E']; cuadro(P, 2.4, .95, 4.4, 2.1, 'ttd_panel', NEG, .05, .1); cosa('panel', 7.0, 1.4, 2.1, 2.1); [caja(P, 8.4 + i * .5, 0, .08, H, .06, 'madera', MAD) for i in range(7)]
+    P = R['E']; cuadro(P, 2.4, .95, 4.4, 2.1, 'ttd_panel', NEG, .05, .1); [caja(P, 8.4 + i * .5, 0, .08, H, .06, 'madera', MAD) for i in range(7)]
     totem(En(3.2, 4.4, 0), 'ttd_subasta', .9, 1.1); cosa('subasta', 3.2, 4.2, 2.2, 1.8)
     for x in (-4.6, -1.2): [puesto(En(x + a, y, r), 1.6, 'pc', True) for a in (-.82, .82) for y, r in ((.78, 0), (1.56, 180))]
     for x in (-4.6, -1.2): [puesto(En(x + a, y, r), 1.6, 'pc', True) for a in (-.82, .82) for y, r in ((-2.9, 0), (-2.12, 180))]

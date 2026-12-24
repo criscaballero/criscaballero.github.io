@@ -10,7 +10,7 @@ El CV es HTML normal. Detrás hay una ciudad en miniatura que se recorre al hace
 | --- | --- |
 | `index.html`, `en/index.html` | Páginas generadas. No se editan a mano. |
 | `bidatia/` | Informe de resultados de BiDATiA, con datos sintéticos (español e inglés). |
-| `tools/web/` | Plantilla bilingüe (`[[español||inglés]]`) y su generador. |
+| `tools/web/` | Plantilla bilingüe (`[[español||inglés]]`) y su generador. `sencilla.py` saca de ahí la versión sin 3D ni JavaScript (`cv/` y `en/cv/`). |
 | `css/`, `js/` | Estilos y módulos, sin compilación. three.js va incluido en `js/vendor/`. |
 | `tools/mundo/` | La ciudad en Python con Blender (`bpy`): piezas, materiales, luz y exportación. |
 | `assets/mundo/` | Modelo de la ciudad y de las salas (`salas/`), personas, texturas, mapa de paso y luz precalculada de día, al atardecer y de noche. |
@@ -39,7 +39,7 @@ Solo son obligatorios `titulo` y `url`.
 
 ## Cambiar un texto
 
-Edita `tools/web/pagina.html` y regenera las dos páginas:
+Edita `tools/web/pagina.html` y regenera las páginas, incluida la versión sencilla:
 
 ```bash
 python3 tools/web/generar.py

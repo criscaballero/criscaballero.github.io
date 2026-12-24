@@ -66,6 +66,7 @@
     <div class="acciones">
       <button type="button" class="boton" data-volar="historia">Empezar la historia</button>
       <a class="boton claro" href="/cv-es.pdf" download="Cristina-Caballero-CV-ES.pdf">Descargar CV</a>
+      <a class="boton claro" href="/cv/">Versión sencilla</a>
     </div>
     <p class="enlaces"><button type="button" class="enlace" data-volar="pie">Pasear por la ciudad a tu aire</button><a href="mailto:cristina.caballero.rivas@gmail.com">Correo</a><a href="https://linkedin.com/in/cristina-caballero-rivas" rel="me noopener" target="_blank">LinkedIn</a><a href="https://github.com/criscaballero" rel="me noopener" target="_blank">GitHub</a></p>
   </div>
@@ -110,7 +111,6 @@
       <li><b>Métricas</b> sobre la calidad de los datos.</li>
     </ul>
     <p class="con">Python · Apache Flink · Kafka · Elasticsearch · Prometheus · Grafana</p>
-    <p class="nota">Es una descripción general, sin nombres, cifras ni datos internos de la empresa.</p>
     <div class="empresa" data-cosa="ttd.que">
       <h3>Qué hace The Trade Desk</h3>
       <p>Cuando abres una página con anuncios, cada hueco se subasta en ese momento. The Trade Desk es la plataforma con la que las marcas y sus agencias compran esos huecos: en webs, vídeo, televisión conectada, pódcasts y pantallas en la calle.</p>
@@ -123,10 +123,6 @@
       <p>Cobra un porcentaje de lo que los anunciantes gastan. Con tantas subastas a la vez, saber enseguida si algo falla es parte del negocio, y ahí entraba mi trabajo.</p>
       <details class="prueba"><summary>Puja por un anuncio</summary><div data-juego="subasta"></div></details>
     </div>
-  </article>
-  <article class="hoja demo" id="demo-pipeline" data-demo="pipeline" data-vista="ttd" data-cosa="ttd.panel">
-    <header><h3>Rompe el pipeline</h3><p>Provoca un fallo y mira cómo se encuentra con observabilidad y sin ella. Es una simulación mía, sin datos ni código de la empresa.</p></header>
-    <div class="aqui"></div>
   </article>
 </section>
 
@@ -201,7 +197,7 @@
     <header><div class="nom"><h2>Estrategia de carrera</h2><a class="gh" href="https://github.com/criscaballero/race-strategy-sim" target="_blank" rel="noopener" aria-label="Código de Race strategy en GitHub" title="Ver el código en GitHub"><svg viewBox="0 0 16 16" aria-hidden="true"><path fill="currentColor" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27s1.36.09 2 .27c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8Z"/></svg></a></div><p class="cargo">Simulador con reinforcement learning<span>2025</span></p></header>
     <p class="entrada">Un agente (PPO) aprende cuándo apretar, cuándo cuidar el neumático y cuándo parar en boxes, con incertidumbre en cada vuelta.</p>
     <div class="video tapa" data-abre="carrera"><button type="button"><img src="/assets/fotos/portadas/carrera.webp" width="960" height="600" alt="" loading="lazy" decoding="async"><span>Correr veinte vueltas</span></button></div>
-    <p>La versión para jugar usa el mismo modelo de coche y de neumático que el repositorio. Uno de tus rivales sigue la mejor estrategia posible.</p>
+    <p data-solo-web>La versión para jugar usa el mismo modelo de coche y de neumático que el repositorio. Uno de tus rivales sigue la mejor estrategia posible.</p>
     <p class="con">Python · Gymnasium · Stable-Baselines3 · Streamlit</p>
   </article>
   <article class="hoja ancha" id="mas-proyectos" data-vista="lab">
@@ -308,7 +304,7 @@
   </article>
 </section>
 
-<section id="post" class="parada ultima" data-vista="post">
+<section id="post" class="parada" data-vista="post">
   <article class="hoja" data-cosa="post.carta">
     <header><h2>Hablemos</h2><p>Para un puesto, un proyecto o el próximo hackatón.</p></header>
     <form id="carta" class="carta" action="https://formsubmit.co/cristina.caballero.rivas@gmail.com" method="post">
@@ -322,7 +318,17 @@
     <div data-cosa="post.enlaces post.cv">
       <h3>También estoy aquí</h3>
       <p class="directo"><a href="mailto:cristina.caballero.rivas@gmail.com">cristina.caballero.rivas@gmail.com</a><button type="button" class="mini" data-copiar="cristina.caballero.rivas@gmail.com">Copiar</button></p>
-      <p class="enlaces"><a class="boton claro" href="/cv-es.pdf" download="Cristina-Caballero-CV-ES.pdf">CV en español</a><a class="boton claro" href="/cv-en.pdf" download="Cristina-Caballero-CV-EN.pdf">CV en inglés</a><a href="https://linkedin.com/in/cristina-caballero-rivas" target="_blank" rel="me noopener">LinkedIn</a><a href="https://github.com/criscaballero" target="_blank" rel="me noopener">GitHub</a></p>
+      <p class="enlaces"><a class="boton claro" href="/cv-es.pdf" download="Cristina-Caballero-CV-ES.pdf">CV en español</a><a class="boton claro" href="/cv-en.pdf" download="Cristina-Caballero-CV-EN.pdf">CV en inglés</a><a href="/cv/">Versión sencilla</a><a href="https://linkedin.com/in/cristina-caballero-rivas" target="_blank" rel="me noopener">LinkedIn</a><a href="https://github.com/criscaballero" target="_blank" rel="me noopener">GitHub</a></p>
+    </div>
+  </article>
+</section>
+
+<section id="ciudad" class="parada ultima" data-vista="inicio">
+  <article class="hoja">
+    <header><h2>Explora la ciudad</h2><p>Te la enseño yo: un dron te lleva por los diez sitios y te cuento qué hay en cada uno. Puedes parar y entrar donde quieras.</p></header>
+    <div class="acciones">
+      <button type="button" class="boton" data-volar="visita">Explorar la ciudad</button>
+      <button type="button" class="boton claro" data-volar="pie">Ir a mi aire</button>
     </div>
   </article>
 </section>
