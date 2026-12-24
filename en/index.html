@@ -1,0 +1,336 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Cristina Caballero Rivas · Data & backend engineer</title>
+<meta name="description" content="Cristina Caballero Rivas, data and backend engineer in Madrid. Joining Prosper AI as AI Product Manager in 2027. Before that, observability at The Trade Desk, AI at EY and two hackathons won.">
+<meta name="author" content="Cristina Caballero Rivas">
+<meta name="theme-color" content="#12183a">
+<link rel="canonical" href="https://criscaballero.github.io/en/">
+<link rel="alternate" hreflang="es" href="https://criscaballero.github.io/">
+<link rel="alternate" hreflang="en" href="https://criscaballero.github.io/en/">
+<link rel="alternate" hreflang="x-default" href="https://criscaballero.github.io/">
+<link rel="icon" href="/assets/icono.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/assets/icono-180.png">
+<meta property="og:type" content="profile">
+<meta property="og:locale" content="en_GB">
+<meta property="og:url" content="https://criscaballero.github.io/en/">
+<meta property="og:title" content="Cristina Caballero Rivas · Data & backend engineer">
+<meta property="og:description" content="My work, told through a 3D city you can explore on foot, by car or with a drone.">
+<meta property="og:image" content="https://criscaballero.github.io/og.jpg">
+<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Miniature city by the sea at dusk">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preload" href="/assets/fuentes/mona-sans.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/css/estilo.css">
+<script>
+// la ciudad arranca a la hora que es donde estás
+(function (d) {
+  var h, g = null; try { g = sessionStorage.getItem('cc_hora'); } catch (e) {}
+  h = new Date().getHours(); d.dataset.hora = g || (h >= 8 && h < 18 ? 'dia' : h >= 18 && h < 21 || h === 7 ? 'atardecer' : 'noche'); d.classList.add('js');
+})(document.documentElement);
+</script>
+<script type="importmap">{"imports":{"three":"/js/vendor/three.module.min.js"}}</script>
+<script type="module" src="/js/principal.js"></script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"ProfilePage","mainEntity":{"@type":"Person","name":"Cristina Caballero Rivas","url":"https://criscaballero.github.io/","image":"https://criscaballero.github.io/assets/foto.webp","email":"mailto:cristina.caballero.rivas@gmail.com","jobTitle":"Data & backend engineer","address":{"@type":"PostalAddress","addressLocality":"Madrid","addressCountry":"ES"},"alumniOf":[{"@type":"CollegeOrUniversity","name":"Universidad Carlos III de Madrid"},{"@type":"CollegeOrUniversity","name":"Nanyang Technological University"}],"knowsLanguage":["es","en","fr"],"knowsAbout":["Apache Flink","Apache Kafka","Elasticsearch","Prometheus","Kubernetes","Python","PyTorch","Observability","Machine Learning"],"award":["HackSpain 2026 · Prosper track","Project Europe Hackathon 2026 · Preply challenge"],"sameAs":["https://linkedin.com/in/cristina-caballero-rivas","https://github.com/criscaballero"]}}</script>
+</head>
+<body>
+<a class="saltar" href="#contenido">Skip to content</a>
+<div id="escena" aria-hidden="true"><div class="cartel"></div><canvas id="lienzo"></canvas><div class="velo"></div></div>
+
+<header class="barra">
+  <a class="marca" href="#inicio">Cristina Caballero</a>
+  <nav aria-label="Sections">
+    <a href="#prosper">Experience</a><a href="#arena">Hackathons</a><a href="#lab">Projects</a><a href="#uc3m">Education</a><a href="#biblioteca">Library</a><a href="#encaje">Fit check</a><a href="#post">Contact</a>
+  </nav>
+  <div class="mandos">
+    <div class="horas" role="group" aria-label="Time of day in the city">
+      <button type="button" data-h="dia" aria-label="Daytime" title="Daytime"><svg viewBox="0 0 20 20"><circle cx="10" cy="10" r="3.6"/><path d="M10 1.8v2.4M10 15.8v2.4M1.8 10h2.4M15.8 10h2.4M4.2 4.2l1.7 1.7M14.1 14.1l1.7 1.7M15.8 4.2l-1.7 1.7M5.9 14.1l-1.7 1.7"/></svg></button>
+      <button type="button" data-h="atardecer" aria-label="Dusk" title="Dusk"><svg viewBox="0 0 20 20"><path d="M1.8 14.5h16.4M5.8 14.5a4.2 4.2 0 0 1 8.4 0M10 4.2v2.6M3.6 7l1.8 1.8M16.4 7l-1.8 1.8M5.5 17.6h9"/></svg></button>
+      <button type="button" data-h="noche" aria-label="Night" title="Night"><svg viewBox="0 0 20 20"><path d="M16.6 12.2A7 7 0 0 1 7.8 3.4a7 7 0 1 0 8.8 8.8z"/></svg></button>
+    </div>
+    <a class="idioma" href="/" hreflang="es" lang="es" data-idioma="es">Español</a>
+    <a class="cv" href="/cv-en.pdf" download="Cristina-Caballero-CV-EN.pdf">CV (PDF)</a>
+  </div>
+</header>
+
+<main id="contenido" data-lang="en">
+
+<section id="inicio" class="portada" data-vista="inicio">
+  <div class="presenta">
+    <img class="retrato" src="/assets/foto.webp" width="360" height="360" alt="Portrait of Cristina">
+    <h1>Cristina Caballero Rivas</h1>
+    <p class="lema">Data and backend engineer. I make complex systems visible from the inside.</p>
+    <p class="busco">In 2027 I join <b>Prosper AI as AI Product Manager</b>, through its Excellence Fellowship, and in June I finish my double degree in Data Science and Telecommunication Engineering at UC3M. Based in Madrid.</p>
+    <div class="acciones">
+      <button type="button" class="boton" data-volar="historia">Start the story</button>
+      <a class="boton claro" href="/cv-en.pdf" download="Cristina-Caballero-CV-EN.pdf">Download CV</a>
+    </div>
+    <p class="enlaces"><button type="button" class="enlace" data-volar="pie">Explore the city on your own</button><a href="mailto:cristina.caballero.rivas@gmail.com">Email</a><a href="https://linkedin.com/in/cristina-caballero-rivas" rel="me noopener" target="_blank">LinkedIn</a><a href="https://github.com/criscaballero" rel="me noopener" target="_blank">GitHub</a></p>
+  </div>
+  <ul class="datos">
+    <li><a href="#prosper"><b>Prosper AI</b><span>AI Product Manager, from 2027</span></a></li>
+    <li><a href="#ttd"><b>The Trade Desk</b><span>Software engineering intern, 2026</span></a></li>
+    <li><a href="#ey"><b>EY</b><span>AI & Data intern, 2025</span></a></li>
+    <li><a href="#arena"><b>2 hackathons won</b><span>HackSpain and Project Europe, 2026</span></a></li>
+    <li><a href="#uc3m"><b>8.56 out of 10</b><span>Top 5 of the class at UC3M</span></a></li>
+  </ul>
+</section>
+
+<section id="prosper" class="parada" data-vista="prosper">
+  <article class="hoja" data-cosa="prosper.fellowship">
+    <header><h2>Prosper AI</h2><p class="cargo">AI Product Manager, Excellence Fellowship<span>starting in 2027</span></p></header>
+    <p class="entrada">I'll be working on the product behind their AI voice agents, which handle calls and paperwork for healthcare providers in the United States: scheduling, insurance and billing.</p>
+    <ul class="hechos">
+      <li>The <b>Excellence Fellowship</b> is their programme for final-year students: six full-time months in the AI Product Management team, with a mentor.</li>
+      <li>I already knew the problem: <a href="#arena">Vortex</a>, our voice agent for clinics, won the <b>Prosper track</b> at HackSpain.</li>
+    </ul>
+    <p class="con">Voice agents · LLMs · Product · Healthcare</p>
+    <div class="empresa" data-cosa="prosper.que">
+      <h3>What Prosper AI does</h3>
+      <p>Clinics spend hours on the phone about appointments, insurance and bills. Prosper AI makes voice agents that take care of those calls. It is a Y Combinator startup.</p>
+      <ol class="como">
+        <li>A patient calls, or the clinic needs to call an insurer.</li>
+        <li>The agent talks, asks for the details and checks the calendar or the coverage.</li>
+        <li>The outcome is written into the clinic's electronic records.</li>
+      </ol>
+      <details class="prueba"><summary>Try a pretend call</summary><div data-juego="llamada"></div></details>
+    </div>
+  </article>
+</section>
+
+<section id="ttd" class="parada" data-vista="ttd">
+  <article class="hoja" data-cosa="ttd.trabajo">
+    <header><h2>The Trade Desk</h2><p class="cargo">Software Engineering Intern<span>Jun – Sep 2026 · Madrid</span></p></header>
+    <p class="entrada">I worked on observability for real-time data pipelines, so that a failure shows up early and people know where to look.</p>
+    <ul class="hechos">
+      <li><b>Dashboards and alerts</b> that show whether the system is healthy.</li>
+      <li><b>Automatic checks</b> that data arrives complete and on time.</li>
+      <li><b>Metrics</b> on data quality.</li>
+    </ul>
+    <p class="con">Python · Apache Flink · Kafka · Elasticsearch · Prometheus · Grafana</p>
+    <p class="nota">This is a general description, with no internal names, figures or data from the company.</p>
+    <div class="empresa" data-cosa="ttd.que">
+      <h3>What The Trade Desk does</h3>
+      <p>When you open a page with ads, each slot is auctioned on the spot. The Trade Desk is the platform brands and their agencies use to buy those slots: on websites, video, connected TV, podcasts and outdoor screens.</p>
+      <ol class="como">
+        <li>A brand says who it wants to reach and how much it can spend.</li>
+        <li>Someone opens a page and the free slot goes up for auction.</li>
+        <li>The platform works out what that slot is worth to the brand and bids for it.</li>
+        <li>If it wins, the ad appears while the page finishes loading.</li>
+      </ol>
+      <p>It charges a percentage of what advertisers spend. With so many auctions at once, knowing quickly when something breaks is part of the business, and that is where my work came in.</p>
+      <details class="prueba"><summary>Bid for an ad</summary><div data-juego="subasta"></div></details>
+    </div>
+  </article>
+  <article class="hoja demo" id="demo-pipeline" data-demo="pipeline" data-vista="ttd" data-cosa="ttd.panel">
+    <header><h3>Break the pipeline</h3><p>Cause a failure and see how it is found with and without observability. This is my own simulation, with no company data or code.</p></header>
+    <div class="aqui"></div>
+  </article>
+</section>
+
+<section id="ey" class="parada" data-vista="ey">
+  <article class="hoja" data-cosa="ey.trabajo">
+    <header><h2>EY</h2><p class="cargo">Summer Intern, AI & Data Center of Excellence<span>Summer 2025 · Madrid</span></p></header>
+    <p class="entrada">Python text-summarisation pipelines that halved document processing time.</p>
+    <ul class="hechos">
+      <li>Machine learning models deployed with <b>Docker and Azure</b>.</li>
+      <li><b>Neo4j</b> integration to extract knowledge from documents as a graph.</li>
+      <li>Generative AI solutions as part of an agile team.</li>
+    </ul>
+    <p class="con">Python · Docker · Azure · Neo4j</p>
+    <div class="empresa" data-cosa="ey.que">
+      <h3>What EY does</h3>
+      <p>It is one of the Big Four professional services firms. Other companies hire it project by project: a team comes in, solves the problem with the client and moves on to the next one.</p>
+      <dl class="pila areas">
+        <div><dt>Assurance</dt><dd>Checks that a company's accounts can be trusted.</dd></div>
+        <div><dt>Consulting</dt><dd>Technology, data and AI so the client works better. I was in the AI and data centre of excellence.</dd></div>
+        <div><dt>Tax</dt><dd>Taxes and rules in each country.</dd></div>
+        <div><dt>Strategy and transactions</dt><dd>Buying or selling a company, or changing its course.</dd></div>
+      </dl>
+      <details class="prueba"><summary>Turn a text into a graph</summary><div data-juego="grafo"></div></details>
+    </div>
+  </article>
+</section>
+
+<section id="arena" class="parada" data-vista="arena">
+  <article class="hoja" data-cosa="arena.vortex">
+    <header><div class="nom"><h2>Vortex</h2><a class="gh" href="https://github.com/jferreiros/vortex" target="_blank" rel="noopener" aria-label="Vortex code on GitHub" title="View the code on GitHub"><svg viewBox="0 0 16 16" aria-hidden="true"><path fill="currentColor" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27s1.36.09 2 .27c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8Z"/></svg></a></div><p class="cargo">Prosper track winner at HackSpain<span>2026</span></p></header>
+    <p class="entrada">A voice agent for clinics that books, reschedules and cancels appointments over real calls, with a live monitoring dashboard.</p>
+    <div class="video" data-video="1qrWvk4LVIQ" data-titulo="Vortex"><button type="button"><img src="/assets/fotos/portadas/vortex.webp" width="960" height="600" alt="" loading="lazy" decoding="async"><span>Watch the demo</span></button></div>
+    <p class="enlaces"><a href="https://youtu.be/1qrWvk4LVIQ" target="_blank" rel="noopener">Watch the demo on YouTube</a></p>
+    <div class="demo-dentro" data-demo="latencia"></div>
+    <p class="con">Python · FastAPI · Twilio · ElevenLabs · LLM tool calling</p>
+  </article>
+  <article class="hoja" id="preply" data-vista="arena" data-cosa="arena.preply">
+    <header><div class="nom"><h2>Language Progress Tracker</h2><a class="gh" href="https://github.com/centenohugo/Project-Barcelona" target="_blank" rel="noopener" aria-label="Language Progress Tracker code on GitHub" title="View the code on GitHub"><svg viewBox="0 0 16 16" aria-hidden="true"><path fill="currentColor" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27s1.36.09 2 .27c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8Z"/></svg></a></div><p class="cargo">First prize in the Preply challenge at Project Europe<span>Barcelona, 2026</span></p></header>
+    <p class="entrada">A web app that measures how a language student improves, using their own lessons. Built in a team of three.</p>
+    <div class="video" data-video="6ZqDSOONAcM" data-titulo="Language Progress Tracker"><button type="button"><img src="/assets/fotos/portadas/preply.webp" width="960" height="600" alt="" loading="lazy" decoding="async"><span>Watch the demo</span></button></div>
+    <p class="enlaces"><a href="https://youtu.be/6ZqDSOONAcM" target="_blank" rel="noopener">Watch the demo on YouTube</a></p>
+    <p class="con">Python · spaCy · CEFR levels</p>
+    <p class="nota">Building a team for the next hackathon? I bring backend, real-time data and AI. <a href="#post">Write to me</a>.</p>
+  </article>
+</section>
+
+<section id="lab" class="parada" data-vista="lab">
+  <article class="hoja" data-cosa="lab.nexthop">
+    <img class="tapa" src="/assets/fotos/portadas/nexthop.webp" width="960" height="600" alt="Model of a neighbourhood with a route between several stops" loading="lazy" decoding="async">
+    <header><div class="nom"><h2>next-hop</h2><span class="gh priv"><svg viewBox="0 0 16 16" aria-hidden="true"><path fill="currentColor" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27s1.36.09 2 .27c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8Z"/></svg>private</span></div><p class="cargo">Travel planner. We're building it now<span>since Sep 2026</span></p></header>
+    <p class="entrada">It turns a short survey into a city itinerary made for you. I'm building it with Marta Sierra at <a href="https://next-hop.eu" target="_blank" rel="noopener">next-hop.eu</a>.</p>
+    <ul class="hechos">
+      <li>I benchmarked <b>13 routing algorithms</b> to pick the one in the optimiser.</li>
+      <li>I built the <b>data pipeline</b> behind a verified catalogue of places.</li>
+    </ul>
+    <p class="con">Next.js · TypeScript · PostgreSQL · Redis</p>
+    <p class="enlaces"><a class="boton" href="https://next-hop.eu" target="_blank" rel="noopener">Open next-hop.eu</a></p>
+  </article>
+  <article class="hoja" id="bidatia" data-vista="lab" data-cosa="lab.bidatia">
+    <img class="tapa" src="/assets/fotos/portadas/bidatia.webp" width="960" height="600" alt="Data bars watched over by a magnifying glass, one of them marked in red" loading="lazy" decoding="async">
+    <header><div class="nom"><h2>BiDATiA</h2><span class="gh priv"><svg viewBox="0 0 16 16" aria-hidden="true"><path fill="currentColor" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27s1.36.09 2 .27c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8Z"/></svg>private</span></div><p class="cargo">Data observability system<span>team project, UC3M, 2026</span></p></header>
+    <p class="entrada">It watches over a company's data and answers three questions: is it correct, does the expected data arrive and is it up to date?</p>
+    <a class="informe" href="/bidatia/" target="_blank" rel="noopener"><img src="/assets/fotos/bidatia-en.webp" width="800" height="450" alt="" loading="lazy" decoding="async"><span>Open the report</span></a>
+    <ul class="hechos">
+      <li>The report sums up <b>76 checks</b> on 1.26 million synthetic records.</li>
+      <li>I built the <b>volume alerts</b> and the error limits for each period.</li>
+      <li>When there is too little data to judge, the system says so.</li>
+    </ul>
+    <p class="con">Python · PostgreSQL · Spark</p>
+  </article>
+  <article class="hoja" id="carrera" data-vista="lab">
+    <header><div class="nom"><h2>Race strategy</h2><a class="gh" href="https://github.com/criscaballero/race-strategy-sim" target="_blank" rel="noopener" aria-label="Race strategy code on GitHub" title="View the code on GitHub"><svg viewBox="0 0 16 16" aria-hidden="true"><path fill="currentColor" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27s1.36.09 2 .27c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8Z"/></svg></a></div><p class="cargo">Simulator with reinforcement learning<span>2025</span></p></header>
+    <p class="entrada">An agent (PPO) learns when to push, when to look after the tyres and when to pit, with uncertainty on every lap.</p>
+    <div class="video tapa" data-abre="carrera"><button type="button"><img src="/assets/fotos/portadas/carrera.webp" width="960" height="600" alt="" loading="lazy" decoding="async"><span>Race twenty laps</span></button></div>
+    <p>The playable version uses the same car and tyre model as the repository. One of your rivals follows the best strategy possible.</p>
+    <p class="con">Python · Gymnasium · Stable-Baselines3 · Streamlit</p>
+  </article>
+  <article class="hoja ancha" id="mas-proyectos" data-vista="lab">
+    <header><h2>More projects</h2></header>
+    <ul class="proyectos rejilla">
+      <li data-cosa="lab.columnas"><img class="tapa" src="/assets/fotos/portadas/columnas.webp" width="960" height="600" alt="Columns of coloured cubes stored on shelves" loading="lazy" decoding="async"><h3>Distributed column database</h3><p>Python storage engine for analytical queries, with MapReduce. 50% better query performance than row storage.</p></li>
+      <li data-cosa="lab.caras"><img class="tapa" src="/assets/fotos/portadas/caras.webp" width="960" height="600" alt="A face hidden behind blocks of pixels" loading="lazy" decoding="async"><h3>Face anonymizer</h3><p>Recognises and hides a face from a single example, with transfer learning in PyTorch.</p></li>
+      <li data-cosa="lab.signos"><img class="tapa" src="/assets/fotos/portadas/signos.webp" width="960" height="600" alt="A hand making a sign, surrounded by coloured dots" loading="lazy" decoding="async"><h3>Sign language</h3><p>Hand gesture classifier, using PCA and LDA to reduce dimensions.</p></li>
+      <li data-cosa="lab.aventura"><img class="tapa" src="/assets/fotos/portadas/aventura.webp" width="960" height="600" alt="A calendar, a map and a backpack" loading="lazy" decoding="async"><h3>Plan your adventure</h3><p>Web app to organise group plans, with calendar and coordination. JavaScript, HTML and CSS.</p></li>
+      <li data-cosa="lab.web"><img class="tapa" src="/assets/fotos/portadas/web.webp" width="960" height="600" alt="This website's city, in miniature" loading="lazy" decoding="async"><div class="nom"><h3>This website</h3><a class="gh" href="https://github.com/criscaballero/criscaballero.github.io" target="_blank" rel="noopener" aria-label="criscaballero.github.io code on GitHub" title="View the code on GitHub"><svg viewBox="0 0 16 16" aria-hidden="true"><path fill="currentColor" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27s1.36.09 2 .27c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8Z"/></svg></a></div><p>A city modelled in Python with Blender and drawn with three.js, no frameworks.</p></li>
+    </ul>
+    <p class="enlaces"><a class="boton claro repo" href="https://github.com/criscaballero" target="_blank" rel="noopener"><svg viewBox="0 0 16 16" width="18" height="18" aria-hidden="true"><path fill="currentColor" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27s1.36.09 2 .27c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8Z"/></svg>My GitHub</a></p>
+  </article>
+</section>
+
+<section id="uc3m" class="parada" data-vista="uc3m">
+  <article class="hoja" data-cosa="uc3m.titulo">
+    <header><h2>Universidad Carlos III de Madrid</h2><p class="cargo">Double degree in Data Science & Telecommunication Engineering, with a minor in Business<span>2022 – Jun 2027</span></p></header>
+    <dl class="cifras">
+      <div><dt>GPA out of 10</dt><dd>8.56</dd></div>
+      <div><dt>of the class</dt><dd>top 5</dd></div>
+      <div><dt>excellence scholarships</dt><dd>4</dd></div>
+    </dl>
+    <p>Machine learning, neural networks, optimisation, databases, distributed systems, operating systems and massive computing.</p>
+  </article>
+  <article class="hoja ancha" id="asignaturas" data-vista="uc3m" data-cosa="uc3m.asignaturas">
+    <header><h2>Courses</h2><p>First to fifth year. The final one, 2026-27, is under way.</p></header>
+    <div class="materias">
+      <details open><summary>Data &amp; AI<span>12</span></summary><ul><li>Introduction to Data Science</li><li>Statistical Learning</li><li>Machine Learning I &amp; II</li><li>Machine Learning Applications</li><li>Neural Networks</li><li>Predictive Modeling</li><li>Bayesian Data Analysis</li><li>Optimization and Analytics</li><li>Massive Computing</li><li>Audio, Video &amp; Computer Vision</li><li>Web Analytics</li><li>Data Science Project</li></ul></details>
+      <details><summary>Maths &amp; statistics<span>7</span></summary><ul><li>Calculus I &amp; II</li><li>Linear Algebra</li><li>Probability and Data Analysis</li><li>Introduction to Statistical Modeling</li><li>Discrete Mathematics</li><li>Advanced Mathematics</li><li>Numerical Methods</li></ul></details>
+      <details><summary>Software &amp; systems<span>10</span></summary><ul><li>Programming</li><li>Systems Programming</li><li>Algorithms and Data Structures</li><li>Databases</li><li>Operating Systems</li><li>Systems Architecture</li><li>Web Applications</li><li>Telematic Applications</li><li>Microprocessor-based Digital Systems</li><li>Data Protection &amp; Cybersecurity</li></ul></details>
+      <details><summary>Networks &amp; telecom<span>11</span></summary><ul><li>Access Networks and Shared Media</li><li>Networks and Communication Services</li><li>Switching</li><li>Linear Systems</li><li>Statistical Signal Processing</li><li>Communication Theory</li><li>Digital Communications</li><li>Electromagnetic Fields</li><li>High-Frequency Technologies</li><li>Telecommunication Systems</li><li>Telecom Projects &amp; Regulation</li></ul></details>
+      <details><summary>Electronics &amp; physics<span>7</span></summary><ul><li>Physics</li><li>Systems and Circuits</li><li>Digital Electronics</li><li>Electronic Components and Circuits</li><li>Electronic Systems</li><li>Integrated Circuits and Microelectronics</li><li>Photonics</li></ul></details>
+      <details><summary>Business &amp; skills<span>5</span></summary><ul><li>Introduction to Business</li><li>Legal &amp; Ethical Aspects of Data</li><li>Skills: Humanities</li><li>Information Skills</li><li>Interpersonal Professional Skills</li></ul></details>
+    </div>
+  </article>
+  <article class="hoja" id="singapur" data-vista="singapur" data-cosa="singapur.cursos singapur.intercambio">
+    <header><h2>NTU Singapore</h2><p class="cargo">A year of exchange in Electrical & Electronic Engineering<span>2024 – 2025</span></p></header>
+    <p class="entrada">A whole year, 11,000 km from home.</p>
+    <h3>What I studied there</h3>
+    <ul class="hechos">
+      <li>Distributed systems</li>
+      <li>Cloud computing</li>
+      <li>Large-scale data management</li>
+    </ul>
+  </article>
+</section>
+
+<section id="biblioteca" class="parada" data-vista="biblioteca">
+  <article class="hoja ancha" id="lecturas" data-cosa="biblioteca.articulos">
+    <header><h2>Library</h2><p>Nine articles on data and business I wrote with Emma Rodríguez for the Business Analytics UC3M blog. They are in Spanish.</p></header>
+    <ul class="libros">
+      <li><a href="https://bauc3m.com/la-evolucion-y-el-futuro-de-los-roles-en-data-science/" target="_blank" rel="noopener" lang="es"><b>La evolución y el futuro de los roles en Data Science</b><span>bauc3m.com</span></a></li>
+      <li><a href="https://bauc3m.com/la-consultoria-estrategica-un-dia-en-oliver-wyman/" target="_blank" rel="noopener" lang="es"><b>La consultoría estratégica: un día en Oliver Wyman</b><span>bauc3m.com</span></a></li>
+      <li><a href="https://bauc3m.com/fintech-reinventando-el-mundo-de-las-finanzas" target="_blank" rel="noopener" lang="es"><b>FinTech: reinventando el mundo de las finanzas</b><span>bauc3m.com</span></a></li>
+      <li><a href="https://bauc3m.com/la-etica-en-el-uso-de-datos-responsabilidad-en-la-era-digital" target="_blank" rel="noopener" lang="es"><b>La ética en el uso de datos</b><span>bauc3m.com</span></a></li>
+      <li><a href="https://bauc3m.com/analisis-empresarial-sin-datos-masivos-gracias-a-la-ia/" target="_blank" rel="noopener" lang="es"><b>Análisis empresarial sin datos masivos gracias a la IA</b><span>bauc3m.com</span></a></li>
+      <li><a href="https://bauc3m.com/del-servidor-a-la-nube-la-revolucion-de-cloud-computing/" target="_blank" rel="noopener" lang="es"><b>Del servidor a la nube: la revolución del Cloud Computing</b><span>bauc3m.com</span></a></li>
+      <li><a href="https://bauc3m.com/la-personalizacion-de-los-productos-financieros/" target="_blank" rel="noopener" lang="es"><b>La personalización de los productos financieros</b><span>bauc3m.com</span></a></li>
+      <li><a href="https://bauc3m.com/sports-data-campus-conexion-entre-los-datos-y-el-mundo-deportivo/" target="_blank" rel="noopener" lang="es"><b>Sports Data Campus: los datos en el mundo deportivo</b><span>bauc3m.com</span></a></li>
+      <li><a href="https://bauc3m.com/startups-y-datos/" target="_blank" rel="noopener" lang="es"><b>Startups y datos: la pareja perfecta</b><span>bauc3m.com</span></a></li>
+    </ul>
+    <div class="empresa" data-cosa="biblioteca.revista uc3m.club">
+      <h3>Business Analytics UC3M</h3>
+      <p>It is the UC3M student association that brings data and business together. I was its Content Leader, coordinating 10 students who created analytics and BI content.</p>
+    </div>
+    <div data-estanteria hidden>
+      <h3>Articles I enjoyed</h3>
+      <ul class="lecturas" data-lecturas></ul>
+    </div>
+  </article>
+</section>
+
+<section id="encaje" class="parada" data-vista="vacante">
+  <article class="hoja ancha">
+    <header><h2>Do I fit your role?</h2><p>Paste the job description. I'll show what I have, where I used it and what I'm missing. The text never leaves your browser.</p></header>
+    <div class="aqui" data-demo="encaje"></div>
+    <h3>What I work with</h3>
+    <dl class="pila">
+      <div><dt>Languages</dt><dd>Python (FastAPI), SQL, TypeScript, Java, C++, R, MATLAB</dd></div>
+      <div><dt>Data & observability</dt><dd>Flink, Kafka, Spark, PostgreSQL, Elasticsearch, Prometheus, Grafana</dd></div>
+      <div><dt>AI</dt><dd>LLMs and tool-calling agents, voice agents, PyTorch, TensorFlow, scikit-learn, reinforcement learning</dd></div>
+      <div><dt>Tools & cloud</dt><dd>Docker, Kubernetes, Helm, Azure, Git, GitLab CI, Linux, Twilio, ElevenLabs, Neo4j, Redis, Next.js</dd></div>
+      <div><dt>AI-assisted coding</dt><dd>Cursor, Claude, Copilot</dd></div>
+      <div><dt>Spoken</dt><dd>Spanish (native), English (C1), French (B1)</dd></div>
+    </dl>
+  </article>
+</section>
+
+<section id="range" class="parada" data-vista="hobbies">
+  <article class="hoja" data-cosa="range.cartel">
+    <header><h2>Olympic shooting</h2></header>
+    <p class="entrada">I'm a high-performance athlete in Olympic shooting in the Madrid region. It gives me focus, precision and calm under pressure.</p>
+    <div class="aqui" data-juego="tiro"></div>
+    <p>I also play Touch, rugby without the tackles.</p>
+  </article>
+  <article class="hoja" id="palabra" data-vista="hobbies">
+    <header><h3>Word of the day</h3><p>Five letters, six tries. A new one every day.</p></header>
+    <div class="aqui" data-juego="palabra"></div>
+  </article>
+  <article class="hoja" id="buscaminas" data-vista="hobbies">
+    <header><h3>Minesweeper</h3><p>Open every square without a mine. Right-click, or long press, to plant a flag.</p></header>
+    <div class="aqui" data-juego="minas"></div>
+  </article>
+</section>
+
+<section id="post" class="parada ultima" data-vista="post">
+  <article class="hoja" data-cosa="post.carta">
+    <header><h2>Let's talk</h2><p>About a role, a project or the next hackathon.</p></header>
+    <form id="carta" class="carta" action="https://formsubmit.co/cristina.caballero.rivas@gmail.com" method="post">
+      <div class="dos"><label>Your name<input name="nombre" autocomplete="name" maxlength="120"></label>
+      <label>Your email<input name="email" type="email" autocomplete="email" maxlength="160"></label></div>
+      <label>Subject<input name="asunto" maxlength="160"></label>
+      <label>Message<textarea name="mensaje" rows="5" required maxlength="5000"></textarea></label>
+      <input class="miel" name="_honey" tabindex="-1" autocomplete="off" aria-hidden="true">
+      <div class="acciones"><button class="boton" type="submit">Send message</button><p class="estado" role="status"></p></div>
+    </form>
+    <div data-cosa="post.enlaces post.cv">
+      <h3>You can also find me here</h3>
+      <p class="directo"><a href="mailto:cristina.caballero.rivas@gmail.com">cristina.caballero.rivas@gmail.com</a><button type="button" class="mini" data-copiar="cristina.caballero.rivas@gmail.com">Copy</button></p>
+      <p class="enlaces"><a class="boton claro" href="/cv-es.pdf" download="Cristina-Caballero-CV-ES.pdf">CV in Spanish</a><a class="boton claro" href="/cv-en.pdf" download="Cristina-Caballero-CV-EN.pdf">CV in English</a><a href="https://linkedin.com/in/cristina-caballero-rivas" target="_blank" rel="me noopener">LinkedIn</a><a href="https://github.com/criscaballero" target="_blank" rel="me noopener">GitHub</a></p>
+    </div>
+  </article>
+</section>
+</main>
+
+<footer class="pie">
+  <p>A city modelled and lit for this site, no templates. No cookies, no trackers. The people come from <a href="https://github.com/microsoft/Microsoft-Rocketbox" target="_blank" rel="noopener">Microsoft Rocketbox</a>.</p>
+  <p><button type="button" class="mini" data-pausa>Pause motion</button></p>
+</footer>
+</body>
+</html>
