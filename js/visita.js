@@ -5,7 +5,7 @@ const PARADAS = () => [
   ['uc3m', t('Universidad Carlos III', 'Universidad Carlos III'), t('Aquí estudio Ciencia de Datos e Ingeniería de Telecomunicación. El edificio blanco es el Sabatini.', 'This is where I study Data Science and Telecommunication Engineering. The white building is the Sabatini.')],
   ['biblioteca', t('Biblioteca', 'Library'), t('Guarda los nueve artículos que escribí para Business Analytics UC3M.', 'It holds the nine articles I wrote for Business Analytics UC3M.')],
   ['singapur', t('NTU Singapur', 'NTU Singapore'), t('Mi curso de intercambio, a 11.000 km de casa.', 'My exchange year, 11,000 km from home.')],
-  ['range', t('Tiro y hobbies', 'Shooting & hobbies'), t('Fuera del trabajo compito en tiro olímpico. Si vuelves a pie, puedes probar diez disparos.', 'Outside work I compete in Olympic shooting. Come back on foot and you can try ten shots.')],
+  ['range', t('Tiro y hobbies', 'Shooting & hobbies'), t('Fuera del trabajo compito en tiro olímpico.', 'Outside work I compete in Olympic shooting.')],
   ['arena', t('Hackatones', 'Hackathons'), t('Dos hackatones y dos premios en 2026, con un agente de voz para clínicas y una web para aprender idiomas.', 'Two hackathons and two prizes in 2026, with a voice agent for clinics and a language-learning web app.')],
   ['ttd', 'The Trade Desk', t('Mis prácticas de ingeniería de software de 2026. Trabajé en observabilidad de datos en tiempo real.', 'My 2026 software engineering internship. I worked on observability for real-time data.')],
   ['ey', 'EY', t('Mis prácticas de 2025 en IA y datos, resumiendo documentos con Python.', 'My 2025 AI and data internship, summarising documents with Python.')],

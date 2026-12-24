@@ -78,7 +78,7 @@ h1{font-size:clamp(2.7rem,5.7vw,5.5rem);line-height:.96;font-weight:800;font-str
 @media (max-aspect-ratio:1){.cartel{background-image:url(/assets/fotos/inicio-dia-m.webp)}html[data-hora=atardecer] .cartel{background-image:url(/assets/fotos/inicio-atardecer-m.webp)}html[data-hora=noche] .cartel{background-image:url(/assets/fotos/inicio-noche-m.webp)}}
 
 /* hueco reservado para lo que se carga después, para que la página no salte */
-[data-demo=latencia]{min-height:212px}[data-demo=encaje] .aqui{min-height:248px}[data-juego=tiro] .aqui{min-height:330px}#palabra .aqui{min-height:484px}#buscaminas .aqui{min-height:520px}
+[data-demo=latencia]{min-height:212px}[data-demo=encaje] .aqui{min-height:248px}
 @media (max-width:760px){[data-demo=latencia]{min-height:255px}}
 
 /* ---------- paradas ---------- */
@@ -315,7 +315,7 @@ html[data-hora=atardecer] .minas .n1,html[data-hora=noche] .minas .n1,.vuelo .mi
 }
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{transition-duration:.01ms!important;animation-duration:.01ms!important}}
 @media print{
-  #escena,.barra,.acciones,.demo,.demo-dentro,.video,form,.aqui,.pie,.nota,#prosper,.mini,#palabra,.saltar{display:none!important}
+  #escena,.barra,.acciones,.demo,.demo-dentro,.video,form,.aqui,.pie,.nota,#prosper,.mini,.saltar{display:none!important}
   html,html[data-hora]{--papel:#fff;--tinta:#000;--tinta2:#333;background:#fff}body{font-size:10.5pt}
   .portada{min-height:0;padding:0}.presenta{margin:0 0 1rem;max-width:none}h1{font-size:28pt}
   .parada{padding:0;gap:0}.hoja,.hoja.ancha{width:100%;box-shadow:none;padding:.7rem 0;break-inside:avoid;border-top:1px solid #bbb;border-radius:0}.hoja>*+*{margin-top:.4rem}.hoja h2{font-size:15pt}.cifras{padding:.3rem 0}.cifras dd{font-size:14pt}

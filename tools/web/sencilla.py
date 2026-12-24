@@ -20,7 +20,7 @@ class Arbol(HTMLParser):
     def handle_data(s, d): s.p[-1].h.append(d)
 
 def fuera(n):   # lo que solo tiene sentido con la ciudad o con JavaScript
-    return n.t in {'img', 'svg', 'button', 'form', 'input'} or any(k in n.a for k in ('data-demo', 'data-juego', 'data-abre', 'data-estanteria', 'data-solo-web')) or n.clase('prueba') or n.clase('video') or n.clase('nota') or n.a.get('id') in {'palabra', 'buscaminas', 'ciudad', 'inicio'}
+    return n.t in {'img', 'svg', 'button', 'form', 'input'} or any(k in n.a for k in ('data-demo', 'data-juego', 'data-abre', 'data-estanteria', 'data-solo-web')) or n.clase('prueba') or n.clase('video') or n.clase('nota') or n.a.get('id') in {'ciudad', 'inicio'}
 
 def pinta(n, en, nivel=2):
     if isinstance(n, str): return escape(re.sub(r'\s+', ' ', n), quote=False)

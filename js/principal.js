@@ -98,8 +98,8 @@ function prepara() {
 }
 prepara();
 // enlaces de la versión anterior
-function alHash() { const h = location.hash.slice(1); document.getElementById({ word: 'palabra' }[h] || h)?.scrollIntoView({ behavior: 'instant' }); }
-if (location.hash === '#word') alHash(); for (const e of ['wheel', 'touchstart', 'keydown', 'pointerdown']) addEventListener(e, () => { tocado = true; }, { once: true, passive: true });
+function alHash() { const h = location.hash.slice(1); document.getElementById(h)?.scrollIntoView({ behavior: 'instant' }); }
+for (const e of ['wheel', 'touchstart', 'keydown', 'pointerdown']) addEventListener(e, () => { tocado = true; }, { once: true, passive: true });
 const pedido = param.get('lang'), guardado = lee('cq_lang'), robot = /bot|crawl|spider|lighthouse|preview/i.test(navigator.userAgent);
 if (pedido === 'en' || pedido === 'es') idioma(pedido); else if (location.pathname === '/' && !robot) { const l = guardado || (/^(es|ca|gl|eu)\b/i.test(navigator.language || 'es') ? 'es' : 'en'); if (l !== 'es') idioma(l, false); }
 const entrada = { '#historia': 'historia', '#visita': 'visita', '#pasear': 'pie', '#conducir': 'coche', '#volar': 'dron' }[location.hash]; if (entrada) volar($('[data-volar]'), entrada);
