@@ -268,6 +268,16 @@ def marcas():
 # =====================================================================
 # EDIFICIOS PROTAGONISTAS
 # =====================================================================
+def entrada(P, x, w=2.7, h=2.75, c=0, col='#2b3033', luz=(1, .86, .6), caj=0, mar=1.5):
+    """Puerta doble iluminada, con marco, tiradores, felpudo y marquesina. caj: fondo del cajón que la adelanta."""
+    t = lin(col); a = x - w / 2; g = .16
+    if caj: caja(P, a - .3, 0, w + .6, h + .55, caj, 'metal', t, c); c += caj
+    for q in ((a - g, 0, g, h + g), (a + w, 0, g, h + g), (a, h, w, g), (x - .05, 0, .1, h)): caja(P, *q, .12, 'pintura', t, c)
+    for k in (0, 1): K.quad('vidrio_luz', P, a + k * (w / 2 + .05), .04, a + k * (w / 2 + .05) + w / 2 - .05, h, c + .03, tint=luz, uv=[(0, 0), (1, 0), (1, 1), (0, 1)], d=.9)
+    for k in (-.2, .2): A.tube('metal', [P.p(x + k, .8, c + .17), P.p(x + k, 1.45, c + .17)], .025, 6, lin('#e4e8ea'))
+    if mar: caja(P, a - .5, h + .3, w + 1, .14, mar, 'metal', t, c)
+    caja(P, a, 0, w, .025, 1.2, 'pintura', lin('#3a3230'), c + .02)
+
 def torre_ttd():
     """The Trade Desk: torre de vidrio con costillas verticales y una pantalla de métricas en vivo."""
     cx, cy, w, d, hp, n = -4, 30, 21, 19, 3.7, 14; z0 = .15; teal = lin('#0f8f80'); q = rect(cx, cy, w, d); lob = 5.4; H = z0 + lob + n * hp; r = random.Random(3)
@@ -292,7 +302,7 @@ def torre_ttd():
     # pantalla de métricas (la web pinta la señal en vivo)
     caja(S, 3.2, lob + 3.0, 14.4, 8.6, .55, 'metal', lin('#1b2226'), dd=.4); A.face('pantalla_ttd', [S.p(a, b, .6) for a, b in ((3.5, lob + 3.3), (17.3, lob + 3.3), (17.3, lob + 11.3), (3.5, lob + 11.3))], [(0, 0), (1, 0), (1, 1), (0, 1)])
     # marquesina y cuerpo bajo
-    caja(S, w / 2 - 4, lob - 1.2, 8, .25, 3.4, 'metal', lin('#c9d6d6')); b2 = rect(cx + 18.2, cy + 5.5, 15, 17); bloque(b2, 2, 'hormigon', (1.12, 1.12, 1.1), h=3.6, ww=2.6, paso=3.4, balcon=0, toldos=0, marco='#2b3033')
+    caja(S, w / 2 - 4, lob - 1.2, 8, .25, 3.4, 'metal', lin('#c9d6d6')); entrada(S, w / 2, 3.2, 3.0, -1.55, '#0f8f80', mar=0); b2 = rect(cx + 18.2, cy + 5.5, 15, 17); bloque(b2, 2, 'hormigon', (1.12, 1.12, 1.1), h=3.6, ww=2.6, paso=3.4, balcon=0, toldos=0, marco='#2b3033')
     LUCES.append((cx, cy - d / 2 - 4, 4, 900, '#ffd9a8')); return zt + 13
 
 def torre_ey():
@@ -314,7 +324,7 @@ def torre_ey():
                 else: g = r.uniform(.93, 1.05); K.quad('hormigon', P, i * s + .03, y + .03, (i + 1) * s - .03, y + hp - .03, 0, ch, tuple(c * g * 1.2 for c in pie)); K.quad('metal', P, i * s, y, (i + 1) * s, y + hp, -.03, ch, lin('#6b6a66'))
         for y in (lob + (np_ - 1) * hp - .1, lob + np_ * hp - .1): caja(P, 0, y, L, .3, .35, 'hormigon', (1.2, 1.17, 1.1))
         K.quad('hormigon', P, 0, lob + np_ * hp, L, lob + np_ * hp + 1.0, 0, ch, tuple(c * 1.15 for c in pie))
-    K.poly('grava', [pod], zp, d=.6); peto(pod, zp, 1.0, .3, 'hormigon', tuple(c * 1.15 for c in pie))
+    entrada(Plane((pod[0][0], pod[0][1], z0), (1, 0, 0), (0, 0, 1)), 15.95, 2.5, 2.9, -.42, '#ffe600', caj=.5, mar=0); K.poly('grava', [pod], zp, d=.6); peto(pod, zp, 1.0, .3, 'hormigon', tuple(c * 1.15 for c in pie))
     for x, y in ((63, 17.5), (67, 17), (85.5, 17.2), (63, 42.6), (85.5, 42.3)): clima(x, y, zp, 0, 1)
     # torre: planta de supercírculo, así toda la fachada queda curvada
     cx, cy, a0, b0, ex, M = 74.5, 30, 12.6, 9.6, 2.5, 56; fn = lambda t: (math.copysign(abs(math.cos(t)) ** (2 / ex), math.cos(t)), math.copysign(abs(math.sin(t)) ** (2 / ex), math.sin(t)))
@@ -369,9 +379,9 @@ def tejado_patio(o, i, z, pend=.46, al=.65):
     K.poly('hormigon', [O, [(o[0] + .01, o[1] + .01), (o[2] - .01, o[1] + .01), (o[2] - .01, o[3] - .01), (o[0] + .01, o[3] - .01)]], z, flip=True, d=.3, tint=(1.1, 1.06, .98)); K.poly('hormigon', [[(i[0] - .01, i[1] - .01), (i[2] + .01, i[1] - .01), (i[2] + .01, i[3] + .01), (i[0] - .01, i[3] + .01)], I], z, flip=True, d=.3, tint=(1.1, 1.06, .98)); return zc
 
 def uc3m():
-    """UC3M: el Edificio Sabatini de Leganés (Francesco Sabatini, 1783). Cuartel de ladrillo, sobrio, alrededor de un
+    """UC3M: el Edificio Sabatini de Leganés (Francesco Sabatini, 1783). Cuartel blanco, sobrio, alrededor de un
     gran patio con dos pozos; portada de piedra adintelada con orejetas y escudo, y cuerpo central más alto."""
-    x0, x1, y0, y1, D = -86, -44, 18.4, 50, 7.4; z0 = .15; hb = 4.5; h = 3.55; n = 2; H = z0 + hb + n * h; mat = 'ladrillo'; col = (.98, .93, .84); pie = tuple(c * 1.5 for c in lin('#cfc8b8')); cx = -65; cw = 5.6; ix0, ix1, iy0, iy1 = x0 + D, x1 - D, y0 + D, y1 - D
+    x0, x1, y0, y1, D = -86, -44, 18.4, 50, 7.4; z0 = .15; hb = 4.5; h = 3.55; n = 2; H = z0 + hb + n * h; mat = 'estuco'; col = (1.34, 1.32, 1.27); pie = tuple(c * 1.5 for c in lin('#c9c6be')); cx = -65; cw = 5.6; ix0, ix1, iy0, iy1 = x0 + D, x1 - D, y0 + D, y1 - D
     def recerco(P, a, b, w, hh, g=.17, d=.07):
         caja(P, a - g, b - .02, g, hh + g, d, 'hormigon', pie, dd=.3); caja(P, a + w, b - .02, g, hh + g, d, 'hormigon', pie, dd=.3); caja(P, a, b + hh, w, g, d, 'hormigon', pie, dd=.3)
     def win(P, a, b, w, hh, i, j): ventana(P, a, b, w, hh, .3, '#efe9dc', 1, rnd.random() < .42, True, mat, col, True); recerco(P, a, b, w, hh) if w < 1.5 or b > 6 else None
@@ -394,11 +404,12 @@ def uc3m():
         tramo(a, b, p0=False); P2 = Plane((a[0], a[1], 0), (b[0] - a[0], b[1] - a[1], 0), (0, 0, 1)); caja(P2, 0, z0 + hb - .12, L, .26, .14, 'hormigon', pie)
     zc = tejado_patio((x0, y0, x1, y1), (ix0, iy0, ix1, iy1), H)
     # cuerpo central: una planta más, pilastras, portada y escudo
-    yf = y0 - .55; hc = z0 + hb + 3 * h + .5; F = Plane((cx - cw, yf, z0), (1, 0, 0), (0, 0, 1)); W = 2 * cw; ch = K.chart(1); m0 = cw - pw / 2; cal = [1.75, W - 1.75 - 1.2]
+    yf = y0 - .74; hc = z0 + hb + 3 * h + .5; F = Plane((cx - cw, yf, z0), (1, 0, 0), (0, 0, 1)); W = 2 * cw; ch = K.chart(1); m0 = cw - pw / 2; cal = [1.75, W - 1.75 - 1.2]
     muro((cx - cw, yf), (cx - pw / 2, yf), z0, z0 + hb, mat, col, ([(cal[0], 1.2)], [(1.35, 2.15)]), win); muro((cx + pw / 2, yf), (cx + cw, yf), z0, z0 + hb, mat, col, ([(cal[1] - m0 - pw, 1.2)], [(1.35, 2.15)]), win); K.quad(mat, F, m0, ph, m0 + pw, hb, 0, ch, col)
     muro((cx - cw, yf), (cx + cw, yf), z0 + hb, hc, mat, col, ([(cal[0], 1.2), (cw - .8, 1.6), (cal[1], 1.2)], [(.85, 1.95), (h + .85, 1.6), (2 * h + .85, 1.6)]), lambda P, a, b, w, hh, i, j: None if (i == 1 and j == 1) else win(P, a, b, w, hh, i, j)); K.quad(mat, F, cw - .8, hb + h + .85, cw + .8, hb + h + .85 + 1.6, 0, ch, col)
-    # zaguán: paredes encaladas y techo
-    K.quad('estuco', Plane((cx - pw / 2, yf, z0), (0, 1, 0), (0, 0, 1)), 0, 0, D + .55, ph, 0, tint=(1.0, .95, .85), d=.7); K.quad('estuco', Plane((cx + pw / 2, y0 + D, z0), (0, -1, 0), (0, 0, 1)), 0, 0, D + .55, ph, 0, tint=(1.0, .95, .85), d=.7); K.face('estuco', [(cx - pw / 2, yf, z0 + ph), (cx - pw / 2, iy0, z0 + ph), (cx + pw / 2, iy0, z0 + ph), (cx + pw / 2, yf, z0 + ph)], tint=(1.0, .96, .88))
+    # zaguán: paredes encaladas y techo, con la puerta de las aulas a la izquierda
+    for x, sg in ((cx - pw / 2, 1), (cx + pw / 2, -1)): Z = Plane((x, yf if sg > 0 else y0 + D, z0), (0, sg, 0), (0, 0, 1)); entrada(Z, 4.1 if sg > 0 else D + .74 - 4.1, 1.9, 2.6, 0, '#6b4a30', mar=0); caja(Z, (4.1 if sg > 0 else D + .74 - 4.1) - 1.35, 0, .25, 3.0, .1, 'hormigon', pie); caja(Z, (4.1 if sg > 0 else D + .74 - 4.1) + 1.1, 0, .25, 3.0, .1, 'hormigon', pie); caja(Z, (4.1 if sg > 0 else D + .74 - 4.1) - 1.35, 2.8, 2.7, .3, .12, 'hormigon', pie)
+    K.quad('estuco', Plane((cx - pw / 2, yf, z0), (0, 1, 0), (0, 0, 1)), 0, 0, D + .74, ph, 0, tint=(1.0, .95, .85), d=.7); K.quad('estuco', Plane((cx + pw / 2, y0 + D, z0), (0, -1, 0), (0, 0, 1)), 0, 0, D + .74, ph, 0, tint=(1.0, .95, .85), d=.7); K.face('estuco', [(cx - pw / 2, yf, z0 + ph), (cx - pw / 2, iy0, z0 + ph), (cx + pw / 2, iy0, z0 + ph), (cx + pw / 2, yf, z0 + ph)], tint=(1.0, .96, .88))
     for a, b in (((cx - cw, y0 + .3), (cx - cw, yf)), ((cx + cw, yf), (cx + cw, y0 + .3))): muro(a, b, z0, hc, mat, col, ([], []))
     z2 = H - .2; B2 = [(cx - cw, yf), (cx + cw, yf), (cx + cw, y0 + D + .3), (cx - cw, y0 + D + .3)]
     muro(B2[1], B2[2], z2, hc, mat, col, ([], [])); muro(B2[2], B2[3], z2, hc, mat, col, (rejilla(W, 1.2, 3.2, 1.2), [(1.2, 1.5)]), win); muro(B2[3], B2[0], z2, hc, mat, col, ([], []))
@@ -414,7 +425,7 @@ def uc3m():
     ye = hb + h + 1.75; esc = [(0, -1.15), (.62, -.85), (.88, -.3), (.88, .75), (-.88, .75), (-.88, -.3), (-.62, -.85)]; mm = [(x, y) for x, y in esc]; K.face('hormigon', [F.p(cw + x, ye + y, .3) for x, y in esc], mm, (K.chart(1.2), mm), tint=po)
     for i in range(7): (a, b), (c, d) = esc[i], esc[(i + 1) % 7]; w = math.dist((a, b), (c, d)); m = [(0, 0), (w, 0), (w, .3), (0, .3)]; K.face('hormigon', [F.p(cw + a, ye + b, 0), F.p(cw + c, ye + d, 0), F.p(cw + c, ye + d, .3), F.p(cw + a, ye + b, .3)], m, (K.chart(.6), m), tint=po)
     caja(F, cw - .05, ye - .95, .1, 1.6, .06, 'hormigon', tuple(c * .8 for c in po), .3, dd=.6); caja(F, cw - .75, ye - .1, 1.5, .1, .06, 'hormigon', tuple(c * .8 for c in po), .3, dd=.6); K.lathe('hormigon', (cx, yf - .22, z0 + ye + .78), [(.5, 0), (.62, .16), (.55, .3), (.72, .52), (.4, .74), (.1, .86), (0, 1.0)], 12, po, sy=.5, d=1); [K.sphere('hormigon', (cx + sx * 1.05, yf - .16, z0 + ye + .05), .24, 8, 6, po, 1.9) for sx in (-1, 1)]
-    for x, y in ((x0 + 6, y0 + 2.4), (x0 + 13, y1 - 2.4), (cx + 9, y1 - 2.3), (x1 - 5.5, y0 + 2.6), (x1 - 2.4, 36), (x0 + 2.4, 31)): K.box('ladrillo', (x, y, H + .6), (.9, 1.3, 2.7), 0, col, top='hormigon')
+    for x, y in ((x0 + 6, y0 + 2.4), (x0 + 13, y1 - 2.4), (cx + 9, y1 - 2.3), (x1 - 5.5, y0 + 2.6), (x1 - 2.4, 36), (x0 + 2.4, 31)): K.box('estuco', (x, y, H + .6), (.9, 1.3, 2.7), 0, col, top='hormigon')
     # patio: cuatro cuadros de césped, dos pozos y esculturas
     for x in (-70.2, -59.8): K.lathe('piedra', (x, 34.2, .15), [(1.05, 0), (1.05, .14), (.86, .14), (.86, .95), (.95, 1.0), (.95, 1.1), (.68, 1.1), (.68, .2)], 20, po, d=1); A.tube('metal', [(x - .82, 34.2, 1.2), (x - .8, 34.2, 2.6), (x, 34.2, 3.05), (x + .8, 34.2, 2.6), (x + .82, 34.2, 1.2)], .05, 6, lin('#23272b')); A.lathe('metal', (x, 34.2, 2.5), [(.16, 0), (.12, .05), (.16, .1)], 10, lin('#3a3f43')); A.tube('metal', [(x, 34.2, 3.0), (x, 34.2, .9)], .018, 3, lin('#3a3f43'))
     ox = lin('#8a4a2c'); K.box('chapa', (-74.6, 38.6, .15), (2.2, 2.2, .5), .3, (.8, .8, .8)); [K.box('metal', (-74.6 + dx, 38.6 + dy, .65 + dz), (1.0, 1.0, 1.0), .3 + i * .5, ox) for i, (dx, dy, dz) in enumerate(((0, 0, 0), (.2, .1, 1.0), (-.1, .15, 2.0)))]
@@ -427,7 +438,7 @@ def uc3m():
     for x in (-84.6, -71, -59, -54, -50, -46): put('arbusto', x, 16.4, .15, s=1.4)
     LUCES.append((-65, 34, 5, 520, '#ffdca8')); LUCES.append((-65, 11.4, 3, 420, '#ffdca8')); LUCES.append((-78, 14.6, 2.4, 160, '#ffdca8')); LUCES.append((-52, 14.6, 2.4, 160, '#ffdca8')); LUCES.append((-65, 22, 3.4, 120, '#ffdca8'))
 
-LOMOS = [('CALCULUS', '#1f4fa3', 8.4, 1.32), ('DATABASES', '#c8352b', 7.5, 1.14), ('NETWORKS', '#0f7f72', 8.9, 1.3), ('SIGNALS', '#e0a81e', 7.0, 1.06), ('PROBABILITY', '#5b3a8c', 8.1, 1.26), ('MACHINE LEARNING', '#22305c', 9.3, 1.42), ('OPTIMIZATION', '#d8662b', 8.3, 1.2), ('CLOUD', '#2d8f5f', 7.3, 1.08), ('NEURAL NETWORKS', '#a3264f', 8.9, 1.34), ('PHYSICS', '#2b6fb0', 7.7, 1.14)]
+LOMOS = [('CLOUD', '#1f4fa3', 8.4, 1.32), ('FINTECH', '#c8352b', 7.5, 1.14), ('DATA ETHICS', '#0f7f72', 8.9, 1.3), ('STARTUPS', '#e0a81e', 7.0, 1.06), ('CONSULTING', '#5b3a8c', 8.1, 1.26), ('BUSINESS ANALYTICS', '#22305c', 9.3, 1.42), ('SPORTS DATA', '#d8662b', 8.3, 1.2), ('AI', '#2d8f5f', 7.3, 1.08), ('DATA SCIENCE', '#a3264f', 8.9, 1.34), ('FINANCE', '#2b6fb0', 7.7, 1.14)]
 def biblioteca():
     """Biblioteca: fachada de lomos de libro gigantes y una cubierta que es un libro abierto."""
     x0, x1, y0, y1 = -75, -56.6, -21, -6.6; cx = (x0 + x1) / 2; z0 = .15; H = 9.0; cl = lin('#e8e1d0'); W = x1 - x0; r = random.Random(21)
@@ -545,6 +556,14 @@ def singapur():
         t = z + n * h; K.lathe('hormigon', (x, y, .15), [(R * 1.0, t), (R * 1.04, t + .5), (R * .95, t + .5), (R * .95, t + .2), (0, t + .2)], 26, tint, sup=2.5)
         for _ in range(5): a = r.random() * math.tau; q = r.random() * R * .7; put('arbusto', x + math.cos(a) * q, y + math.sin(a) * q, .15 + t + .2, s=1.3)
     rotulo('NTU', Plane((-133, 13.2, .15), (1, 0, 0), (0, 0, 1)), 5, 1.3, 1.3, 'emisor', lin('#c8102e')); K.box('hormigon', (-128, 13.6, .15), (8, .7, 2.3), 0, (1.2, 1.18, 1.15))
+    # vestíbulo de cristal bajo las torres, con la puerta hacia la ciudad
+    n = 20; q = [(cen[0] + math.cos(math.radians(287) + math.tau * (i + .5) / n) * 4.2, cen[1] + math.sin(math.radians(287) + math.tau * (i + .5) / n) * 4.2) for i in range(n)]
+    for i in range(n):
+        a, b = q[i - 1], q[i]; L = math.dist(a, b); P = Plane((a[0], a[1], .15), (b[0] - a[0], b[1] - a[1], 0), (0, 0, 1)); K.quad('vidrio_luz', P, 0, 0, L, 3.05, 0, tint=(1, .84, .58), uv=[(0, 0), (1, 0), (1, 1), (0, 1)], d=.6); A.box('metal', (a[0], a[1], .15), (.09, .09, 3.05), 0, lin('#3a3f43'))
+    a, b = q[-1], q[0]; P = Plane((a[0], a[1], .15), (b[0] - a[0], b[1] - a[1], 0), (0, 0, 1)); L = math.dist(a, b)
+    for x0, y0, w, h in ((-.12, 0, .14, 2.62), (L - .02, 0, .14, 2.62), (-.12, 2.5, L + .24, .16), (L / 2 - .03, 0, .06, 2.5)): caja(P, x0, y0, w, h, .16, 'pintura', lin('#c8102e'))
+    for x in (L / 2 - .16, L / 2 + .16): A.tube('metal', [P.p(x, .85, .1), P.p(x, 1.35, .1)], .022, 6, lin('#dfe3e6'))
+    K.poly('hormigon', [[(cen[0] + math.cos(math.tau * i / 28) * 4.9, cen[1] + math.sin(math.tau * i / 28) * 4.9) for i in range(28)]], 3.2, (1.2, 1.18, 1.14), flip=True, d=.5); LUCES.append((cen[0], cen[1], 2.6, 300, '#ffdca8'))
     # superárboles
     for i, (x, y, H) in enumerate(((-143, -9, 21), (-134, -14, 17), (-126, -7, 24), (-118, -14, 16), (-150, -1, 15))):
         R = H * .36; col = (lin('#6a3b52'), lin('#7a4a5e'))[i % 2]; prof = lambda t: .75 + 1.1 * (1 - t) ** 2.2 if t < .62 else .75 + (R - .75) * ((t - .62) / .38) ** 1.7
@@ -573,6 +592,7 @@ def arena():
     S = Plane((cx - 11, cy - ry - .9, .15), (1, 0, 0), (0, 0, 1)); caja(S, 0, 5.3, 22, 6.4, .8, 'metal', lin('#1d1828'), dd=.4); A.face('pantalla_arena', [S.p(a, b, .86) for a, b in ((.3, 5.6), (21.7, 5.6), (21.7, 11.4), (.3, 11.4))], [(0, 0), (1, 0), (1, 1), (0, 1)])
     for i in range(6): K.quad('vidrio_luz', S, 2.4 + i * 2.9, .1, 5 + i * 2.9, 4.6, .16, tint=(.95, .74, .5), uv=[(0, 0), (1, 0), (1, 1), (0, 1)])
     K.box('metal', (cx, cy - ry - .2, .15), (18.6, 1.6, 5.2), 0, lin('#2a2336'))
+    entrada(S, 11, 3.4, 3.1, .17, '#a95cff', caj=.5, mar=0)
     for x in (cx - 15, cx + 15):  # una copa por hackatón ganado
         o = lin('#ffd884'); K.lathe('plaza', (x, cy - 21.5, .15), [(1.7, 0), (1.7, .5), (1.3, .5), (1.3, 2.1), (1.45, 2.1), (1.45, 2.35), (0, 2.35)], 4, (.45, .43, .5), smooth=False, rot=math.pi / 4)
         A.lathe('oro', (x, cy - 21.5, 2.5), [(.85, 0), (.8, .2), (.3, .5), (.2, 1.0), (.34, 1.25), (.9, 1.8), (1.2, 2.6), (1.28, 3.6), (1.36, 3.7), (1.24, 3.7), (1.1, 2.7), (.5, 2.0), (0, 1.9)], 28, o)
@@ -593,7 +613,7 @@ def lab():
         P2 = Plane((x0, a, H), (1, 0, 0), (0, 0, 1)); g = 14; s = (x1 - x0) / g; ch = K.chart(.7); K.quad('metal', P2, 0, 0, x1 - x0, .7, 0, ch, lin('#4a5156')); K.quad('metal', P2, 0, hs - .25, x1 - x0, hs, 0, ch, lin('#4a5156'))
         for k in range(g): K.quad('vidrio_luz' if k % 3 else 'vidrio', P2, k * s, .7, (k + 1) * s, hs - .25, 0, ch, (.92, .74, .48) if k % 3 else VID, uv=[(0, 0), (1, 0), (1, 1), (0, 1)]); K.quad('metal', P2, k * s - .05, .7, k * s + .05, hs - .25, .03, ch, lin('#4a5156'))
         for x, sg in ((x0, 1), (x1, -1)): q = [(x, b, H), (x, a, H), (x, a, H + hs)]; m = [(b, 0), (a, 0), (a, hs)]; K.face(mat, q[::sg], m[::sg], (K.chart(1), m[::sg]), tint=(.95, .93, .92))
-    rotulo('PERSONAL PROJECTS', P, L / 2, 6.3, .95, 'emisor', lin('#fff1d6'), 'rotulo', .12)
+    entrada(P, L / 2, 3.0, 2.9, 0, '#2d3338', caj=.6, mar=1.2); rotulo('PERSONAL PROJECTS', P, L / 2, 6.3, .95, 'emisor', lin('#fff1d6'), 'rotulo', .12)
     # contenedores, uno por proyecto
     cols = ['#d4483b', '#1f6fb5', '#f0b429', '#2d8f6f', '#e07a2f', '#6b4fa0', '#e8e4d8']
     for i, (x, y, z, r) in enumerate(((84, -20, 0, 0), (84, -23, 0, 0), (84, -20, 2.6, .05), (84, -30, 0, 0), (84.4, -33, 0, 0), (84, -33, 2.6, -.04), (84.2, -30, 2.6, 0))): K.box('chapa', (x, y, .15 + z), (6.1, 2.44, 2.55), r, lin(cols[i]), d=1)
@@ -646,7 +666,9 @@ def obra():
     V = [(109.5, 13), (150, 13), (150, 48), (109.5, 48)]
     for e in range(4):
         a, b = V[e], V[(e + 1) % 4]; L = math.dist(a, b); m = int(L / 2.4)
-        for k in range(m): t = (k + .5) / m; K.box('chapa', (a[0] + (b[0] - a[0]) * t, a[1] + (b[1] - a[1]) * t, .15), (L / m - .06, .08, 2.1), math.atan2(b[1] - a[1], b[0] - a[0]), am if k % 2 else lin('#23262e'), d=.6)
+        for k in range(m):
+            if e == 0 and k == 7: P = Plane((a[0], a[1] - .05, .15), (1, 0, 0), (0, 0, 1)); entrada(P, (k + .5) * L / m, 1.9, 2.5, 0, '#17181d', caj=.35, mar=.9); continue
+            t = (k + .5) / m; K.box('chapa', (a[0] + (b[0] - a[0]) * t, a[1] + (b[1] - a[1]) * t, .15), (L / m - .06, .08, 2.1), math.atan2(b[1] - a[1], b[0] - a[0]), am if k % 2 else lin('#23262e'), d=.6)
     S = Plane((117, 17.1, .15), (1, 0, 0), (0, 0, 1)); A.face('toldo', [S.p(a, b, .15) for a, b in ((0, 7.4), (19, 7.4), (19, 11.2), (0, 11.2))], [(0, 0)] * 4, tint=lin('#1a1d26')); rotulo('PROSPER AI', S, 9.5, 9.9, 1.25, 'emisor', lin('#ffd84a'), 'rotulo', .03, .17); rotulo('OPENING 2027', S, 9.5, 8.25, .7, 'emisor', lin('#ffffff'), 'rotulo', .03, .17)
     # grúa torre: el mástil es fijo; la pluma se exporta aparte para girarla
     gx, gy, H, w = 144, 40, 36, .85; c = lin('#f2b01e'); K.box('hormigon', (gx, gy, .1), (5, 5, .9), 0)
@@ -668,7 +690,7 @@ def correos():
         a, b = q[e], q[(e + 1) % 4]; L = math.dist(a, b); m = round(L / 4); s = L / m; P = Plane((a[0], a[1], z0), (b[0] - a[0], b[1] - a[1], 0), (0, 0, 1)); ch = K.chart(1)
         for i in range(m): arco((P, s), i * s, 2.3, 3.8, ch, 'estuco', cr, hb, .3); K.quad('vidrio_luz', P, i * s + (s - 2.3) / 2, 0, i * s + (s + 2.3) / 2, 3.8, -.3, tint=(.95, .74, .45), uv=[(0, 0), (1, 0), (1, 1), (0, 1)], d=.6)
         muro(a, b, z0 + hb, z0 + H, 'estuco', cr, (rejilla(L, 1.2, 3.6, 1.0), [(1.1, 2.0)]), lambda P, a, b, w, hh, i, j: ventana(P, a, b, w, hh, .26, '#7a2f22', 1, True, True, 'estuco', cr)); P2 = Plane((a[0], a[1], 0), (b[0] - a[0], b[1] - a[1], 0), (0, 0, 1)); caja(P2, 0, hb, L, .3, .22, 'hormigon', (1.15, 1.12, 1.05)); caja(P2, 0, z0 + H - .1, L, .35, .4, 'hormigon', (1.15, 1.12, 1.05))
-    tejas(q, z0 + H + .25); W = Plane((x0, y1, z0), (0, -1, 0), (0, 0, 1)); 
+    tejas(q, z0 + H + .25); W = Plane((x0, y1, z0), (0, -1, 0), (0, 0, 1)); entrada(W, 11.25, 1.9, 2.6, -.28, '#7a2f22', mar=0)
     for Q, m in ((W, 9), (Plane((x0, y0, z0), (1, 0, 0), (0, 0, 1)), 6)):  # cartela azul con las letras en amarillo
         q = [(m - 3.7, 8.02), (m + 3.7, 8.02), (m + 3.7, 9.48), (m - 3.7, 9.48)]; A.face('toldo', [Q.p(a, b, .42) for a, b in q], [(0, 0)] * 4, tint=lin('#16265c'))
         for i in range(4): (a, b), (c, d) = q[i], q[(i + 1) % 4]; A.face('toldo', [Q.p(c, d, .42), Q.p(a, b, .42), Q.p(a, b, 0), Q.p(c, d, 0)], [(0, 0)] * 4, tint=lin('#16265c'))

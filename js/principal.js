@@ -1,4 +1,5 @@
 import { $, $$, t, lang, lee, guarda, el, quieto } from './comun.js';
+import { botones, monta } from './partes.js';
 
 const raiz = document.documentElement, param = new URLSearchParams(location.search);
 let mundo = null, cargando = null, vuelo = null, marcas = [];
@@ -79,34 +80,20 @@ async function volar(b, modo) {
 
 // ---------- lecturas: la lista se edita en lecturas.json ----------
 let lecturas; async function estanteria() {
-  const u = $('[data-lecturas]'); if (!u) return; lecturas ??= fetch('/lecturas.json').then(r => r.ok ? r.json() : []).catch(() => []); const L = (await lecturas).filter(x => x.titulo && /^https?:/.test(x.url || '')); if (!L.length) return; const en = lang() === 'en';
+  const u = $('[data-lecturas]'); if (!u) return; lecturas ??= fetch('/lecturas.json').then(r => r.ok ? r.json() : []).catch(() => []); const L = (await lecturas).filter(x => x.titulo && /^https?:/.test(x.url || '')); u.closest('[data-estanteria]').hidden = !L.length; if (!L.length) return; const en = lang() === 'en';
   u.replaceChildren(...L.map(x => { const n = en ? x.nota_en || x.nota : x.nota; return el('li', {}, el('a', { href: x.url, target: '_blank', rel: 'noopener', lang: x.idioma || null }, x.titulo), x.autor ? el('span', {}, x.autor) : null, n ? el('p', {}, n) : null); }));
-}
-
-// ---------- contacto: el formulario se envía de forma normal y vuelve aquí ----------
-function enviar(e) {
-  const f = e.target, v = n => (f.elements[n]?.value || '').trim(), st = $('.estado', f), di = (x, ok) => { st.textContent = x; st.className = 'estado ' + (ok ? 'bien' : 'mal'); };
-  if (v('_honey')) return e.preventDefault();
-  if (!v('mensaje')) { e.preventDefault(); di(t('Escribe un mensaje antes de enviarlo.', 'Write a message before sending it.')); return f.elements.mensaje.focus(); }
-  if (v('email') && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v('email'))) { e.preventDefault(); di(t('Revisa tu correo: parece que le falta algo.', 'Check your email address: something seems to be missing.')); return f.elements.email.focus(); }
-  const oculto = { _subject: 'Web · ' + (v('asunto') || t('Nuevo mensaje', 'New message')), _template: 'table', _captcha: 'false', _next: location.origin + ruta(lang()) + '?enviado=1#post', idioma: lang() };
-  for (const n in oculto) { let i = f.elements[n]; if (!i) f.append(i = el('input', { type: 'hidden', name: n })); i.value = oculto[n]; } di(t('Enviando…', 'Sending…'), true);
 }
 
 // ---------- preparar el contenido (al cargar y tras cambiar de idioma) ----------
 const perezoso = new IntersectionObserver(es => es.forEach(async e => {
-  if (!e.isIntersecting) return; perezoso.unobserve(e.target); const d = e.target, sitio = $('.aqui', d) || d;
-  if (d.dataset.demo === 'encaje') (await import('./encaje.js')).encaje(d); else if (d.dataset.demo) (await import('./demos.js'))[d.dataset.demo](sitio); else (await import('./juegos.js'))[d.dataset.juego](d);
-  repon();
+  if (!e.isIntersecting) return; perezoso.unobserve(e.target); await monta(e.target); repon();
 }), { rootMargin: '60% 0px' });
 function textoPausa() { const p = $('[data-pausa]'); if (p) p.textContent = (mundo ? mundo.pausa : quieto()) ? t('Activar el movimiento', 'Turn motion on') : t('Pausar el movimiento', 'Pause motion'); }
 function prepara() {
   $$('.horas button').forEach(b => { b.setAttribute('aria-pressed', b.dataset.h === raiz.dataset.hora); b.onclick = () => hora(b.dataset.h); });
-  $('[data-idioma]').onclick = e => { e.preventDefault(); idioma(e.currentTarget.dataset.idioma); }; $$('[data-volar]').forEach(b => b.onclick = () => volar(b)); estanteria();
-  $$('[data-demo],[data-juego]').forEach(d => perezoso.observe(d)); $('#carta').onsubmit = enviar; $('#carta').noValidate = true;
+  $('[data-idioma]').onclick = e => { e.preventDefault(); idioma(e.currentTarget.dataset.idioma); }; $$('[data-volar]').forEach(b => b.onclick = () => volar(b, b.dataset.volar || undefined)); estanteria();
+  $$('[data-demo],[data-juego]').forEach(d => perezoso.observe(d)); botones(document);
   if (param.has('enviado')) { const s = $('#carta .estado'); s.textContent = t('Mensaje enviado. ¡Gracias!', 'Message sent. Thank you!'); s.className = 'estado bien'; }
-  $$('.video button').forEach(b => b.onclick = () => { const v = b.parentElement; v.replaceChildren(el('iframe', { src: `https://www.youtube-nocookie.com/embed/${v.dataset.video}?autoplay=1&rel=0`, title: v.dataset.titulo, allow: 'autoplay; encrypted-media; picture-in-picture; fullscreen', allowfullscreen: true })); });
-  $$('[data-copiar]').forEach(b => b.onclick = async () => { const o = b.textContent; try { await navigator.clipboard.writeText(b.dataset.copiar); b.textContent = t('Copiado', 'Copied'); } catch { const r = document.createRange(); r.selectNodeContents(b.previousElementSibling); getSelection().removeAllRanges(); getSelection().addRange(r); b.textContent = t('Seleccionado', 'Selected'); } setTimeout(() => b.textContent = o, 1800); });
   $('[data-pausa]').onclick = () => { if (mundo) mundo.pausa = !mundo.pausa; textoPausa(); }; textoPausa(); mide();
 }
 prepara();
@@ -115,6 +102,6 @@ function alHash() { const h = location.hash.slice(1); document.getElementById({ 
 if (location.hash === '#word') alHash(); for (const e of ['wheel', 'touchstart', 'keydown', 'pointerdown']) addEventListener(e, () => { tocado = true; }, { once: true, passive: true });
 const pedido = param.get('lang'), guardado = lee('cq_lang'), robot = /bot|crawl|spider|lighthouse|preview/i.test(navigator.userAgent);
 if (pedido === 'en' || pedido === 'es') idioma(pedido); else if (location.pathname === '/' && !robot) { const l = guardado || (/^(es|ca|gl|eu)\b/i.test(navigator.language || 'es') ? 'es' : 'en'); if (l !== 'es') idioma(l, false); }
-const entrada = { '#pasear': 'pie', '#conducir': 'coche', '#volar': 'dron' }[location.hash]; if (entrada) volar($('[data-volar]'), entrada);
+const entrada = { '#historia': 'historia', '#pasear': 'pie', '#conducir': 'coche', '#volar': 'dron' }[location.hash]; if (entrada) volar($('[data-volar]'), entrada);
 const empieza = () => (window.requestIdleCallback || (f => setTimeout(f, 200)))(() => carga3d(), { timeout: 1500 }); if (document.readyState === 'complete') empieza(); else addEventListener('load', empieza);
 window.__cc = { get mundo() { return mundo; }, volar, hora, get vuelo() { return vuelo; } };

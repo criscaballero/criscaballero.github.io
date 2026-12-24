@@ -1,4 +1,4 @@
-// Miniaturas de los dos vídeos, imagen para redes (og.png) e icono.
+// Miniaturas de los dos vídeos, imagen para redes (og.jpg) e icono.
 // node tools/mundo/miniaturas.js <carpeta de salida> [video|og]   (sirve el repo en http://localhost:8123)
 const { chromium } = require('playwright'), fs = require('fs'), RAIZ = require('path').join(__dirname, '../..');
 (async () => {
@@ -14,7 +14,7 @@ const { chromium } = require('playwright'), fs = require('fs'), RAIZ = require('
     const p = await abre(1200, 630), u = await p.evaluate(async () => { const m = __cc.mundo; m.para(); m.guia('inicio', 'inicio', 1, [.2, .02]); m.salta(); m.foto(40); m.foto(40.1); return document.getElementById('lienzo').toDataURL(); });
     const foto = fs.readFileSync(RAIZ + '/assets/foto.webp').toString('base64'), letra = fs.readFileSync(RAIZ + '/assets/fuentes/mona-sans.woff2').toString('base64'), q = await (await b.newContext({ viewport: { width: 1200, height: 630 } })).newPage();
     await q.setContent(`<style>@font-face{font-family:M;src:url(data:font/woff2;base64,${letra});font-weight:200 900;font-stretch:75% 125%}body{margin:0;width:1200px;height:630px;background:url(${u}) center/cover;font-family:M;color:#fff;position:relative;overflow:hidden}body::before{content:"";position:absolute;inset:0;background:linear-gradient(90deg,#12183a 0,rgba(18,24,58,.93) 34%,rgba(18,24,58,.5) 50%,transparent 66%)}div{position:absolute;left:64px;bottom:60px}img{width:118px;height:118px;border-radius:50%;box-shadow:0 0 0 4px #12183a,0 0 0 7px #ffc93c}h1{font-size:84px;line-height:.98;letter-spacing:-.03em;font-weight:800;font-stretch:112%;margin:30px 0 22px}p{font-size:32px;line-height:1.28;font-weight:560;margin:0}</style><div><img src="data:image/webp;base64,${foto}"><h1>Cristina<br>Caballero Rivas</h1><p>Data &amp; backend engineer.<br>I make complex systems observable.</p></div>`);
-    await q.evaluate(() => document.fonts.ready); await q.waitForTimeout(300); await q.screenshot({ path: `${sal}/og.png` });
+    await q.evaluate(() => document.fonts.ready); await q.waitForTimeout(300); await q.screenshot({ path: `${sal}/og.jpg`, quality: 90 });
     await q.setViewportSize({ width: 180, height: 180 }); await q.setContent(`<style>body{margin:0;background:#12183a}svg{display:block;width:180px;height:180px}</style>${fs.readFileSync(RAIZ + '/assets/icono.svg', 'utf8').replace('rx="12"', '')}`); await q.screenshot({ path: `${sal}/icono-180.png` });
   })()]); await b.close();
 })();

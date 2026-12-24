@@ -1,6 +1,0 @@
-def _lookup_word(token, lookup: dict) -> str | None:
-    """Try lemma first, then surface form. Returns CEFR level or None."""
-    for candidate in (token.lemma_.lower(), token.text.lower()):
-        if candidate in lookup:
-            return lookup[candidate]
-    return None

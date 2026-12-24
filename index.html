@@ -18,7 +18,7 @@
 <meta property="og:url" content="https://criscaballero.github.io/">
 <meta property="og:title" content="Cristina Caballero Rivas · Ingeniera de datos y backend">
 <meta property="og:description" content="Mi trabajo, contado en una ciudad en 3D que puedes recorrer a pie, en coche o con un dron.">
-<meta property="og:image" content="https://criscaballero.github.io/og.png">
+<meta property="og:image" content="https://criscaballero.github.io/og.jpg">
 <meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="Ciudad en miniatura junto al mar al atardecer">
 <meta name="twitter:card" content="summary_large_image">
@@ -64,10 +64,10 @@
     <p class="lema">Ingeniera de datos y backend. Hago que los sistemas complejos se puedan ver por dentro.</p>
     <p class="busco">En 2027 empiezo como <b>AI Product Manager en Prosper AI</b>, dentro de su Excellence Fellowship, y en junio termino la doble titulación en Ciencia de Datos y Telecomunicación en la UC3M. Vivo en Madrid.</p>
     <div class="acciones">
-      <a class="boton" href="/cv-es.pdf" download="Cristina-Caballero-CV-ES.pdf">Descargar CV</a>
-      <button type="button" class="boton claro" data-volar>Pasear por la ciudad</button>
+      <button type="button" class="boton" data-volar="historia">Empezar la historia</button>
+      <a class="boton claro" href="/cv-es.pdf" download="Cristina-Caballero-CV-ES.pdf">Descargar CV</a>
     </div>
-    <p class="enlaces"><a href="mailto:cristina.caballero.rivas@gmail.com">Correo</a><a href="https://linkedin.com/in/cristina-caballero-rivas" rel="me noopener" target="_blank">LinkedIn</a><a href="https://github.com/criscaballero" rel="me noopener" target="_blank">GitHub</a></p>
+    <p class="enlaces"><button type="button" class="enlace" data-volar="pie">Pasear por la ciudad a tu aire</button><a href="mailto:cristina.caballero.rivas@gmail.com">Correo</a><a href="https://linkedin.com/in/cristina-caballero-rivas" rel="me noopener" target="_blank">LinkedIn</a><a href="https://github.com/criscaballero" rel="me noopener" target="_blank">GitHub</a></p>
   </div>
   <ul class="datos">
     <li><a href="#prosper"><b>Prosper AI</b><span>AI Product Manager, desde 2027</span></a></li>
@@ -79,7 +79,7 @@
 </section>
 
 <section id="prosper" class="parada" data-vista="prosper">
-  <article class="hoja">
+  <article class="hoja" data-cosa="prosper.fellowship">
     <header><h2>Prosper AI</h2><p class="cargo">AI Product Manager, Excellence Fellowship<span>empiezo en 2027</span></p></header>
     <p class="entrada">Voy a trabajar en el producto de sus agentes de voz con IA, que se encargan de las llamadas y del papeleo de las clínicas en Estados Unidos: citas, seguros y facturación.</p>
     <ul class="hechos">
@@ -87,11 +87,21 @@
       <li>Ya conocía el problema: con <a href="#arena">Vortex</a>, nuestro agente de voz para clínicas, ganamos el <b>Prosper track</b> de HackSpain.</li>
     </ul>
     <p class="con">Agentes de voz · LLM · Producto · Salud</p>
+    <div class="empresa" data-cosa="prosper.que">
+      <h3>Qué hace Prosper AI</h3>
+      <p>Las clínicas pasan horas al teléfono con citas, seguros y facturas. Prosper AI hace agentes de voz que se encargan de esas llamadas. Es una startup de Y Combinator.</p>
+      <ol class="como">
+        <li>Llama un paciente, o la clínica necesita llamar a una aseguradora.</li>
+        <li>El agente habla, pide los datos y consulta la agenda o la cobertura.</li>
+        <li>El resultado queda apuntado en el historial electrónico de la clínica.</li>
+      </ol>
+      <details class="prueba"><summary>Prueba una llamada de mentira</summary><div data-juego="llamada"></div></details>
+    </div>
   </article>
 </section>
 
 <section id="ttd" class="parada" data-vista="ttd">
-  <article class="hoja">
+  <article class="hoja" data-cosa="ttd.trabajo">
     <header><h2>The Trade Desk</h2><p class="cargo">Software Engineering Intern<span>jun – sep 2026 · Madrid</span></p></header>
     <p class="entrada">Trabajé en la observabilidad de pipelines de datos en tiempo real: que un fallo se vea pronto y se sepa dónde mirar.</p>
     <ul class="hechos">
@@ -101,15 +111,27 @@
     </ul>
     <p class="con">Python · Apache Flink · Kafka · Elasticsearch · Prometheus · Grafana</p>
     <p class="nota">Es una descripción general, sin nombres, cifras ni datos internos de la empresa.</p>
+    <div class="empresa" data-cosa="ttd.que">
+      <h3>Qué hace The Trade Desk</h3>
+      <p>Cuando abres una página con anuncios, cada hueco se subasta en ese momento. The Trade Desk es la plataforma con la que las marcas y sus agencias compran esos huecos: en webs, vídeo, televisión conectada, pódcasts y pantallas en la calle.</p>
+      <ol class="como">
+        <li>Una marca dice a quién quiere llegar y cuánto puede gastar.</li>
+        <li>Alguien abre una página y el hueco libre sale a subasta.</li>
+        <li>La plataforma calcula cuánto vale ese hueco para la marca y puja por ella.</li>
+        <li>Si gana, el anuncio aparece mientras la página termina de cargar.</li>
+      </ol>
+      <p>Cobra un porcentaje de lo que los anunciantes gastan. Con tantas subastas a la vez, saber enseguida si algo falla es parte del negocio, y ahí entraba mi trabajo.</p>
+      <details class="prueba"><summary>Puja por un anuncio</summary><div data-juego="subasta"></div></details>
+    </div>
   </article>
-  <article class="hoja demo" id="demo-pipeline" data-demo="pipeline" data-vista="ttd">
+  <article class="hoja demo" id="demo-pipeline" data-demo="pipeline" data-vista="ttd" data-cosa="ttd.panel">
     <header><h3>Rompe el pipeline</h3><p>Provoca un fallo y mira cómo se encuentra con observabilidad y sin ella. Es una simulación mía, sin datos ni código de la empresa.</p></header>
     <div class="aqui"></div>
   </article>
 </section>
 
 <section id="ey" class="parada" data-vista="ey">
-  <article class="hoja">
+  <article class="hoja" data-cosa="ey.trabajo">
     <header><h2>EY</h2><p class="cargo">Summer Intern, AI & Data Center of Excellence<span>verano de 2025 · Madrid</span></p></header>
     <p class="entrada">Pipelines de resumen de texto en Python que redujeron a la mitad el tiempo de procesar documentos.</p>
     <ul class="hechos">
@@ -118,124 +140,42 @@
       <li>Soluciones de IA generativa dentro de un equipo ágil.</li>
     </ul>
     <p class="con">Python · Docker · Azure · Neo4j</p>
+    <div class="empresa" data-cosa="ey.que">
+      <h3>Qué hace EY</h3>
+      <p>Es una de las cuatro grandes firmas de servicios profesionales, las Big Four. Otras empresas la contratan por proyectos: llega un equipo, resuelve el encargo con el cliente y pasa al siguiente.</p>
+      <dl class="pila areas">
+        <div><dt>Auditoría</dt><dd>Revisa que las cuentas de una empresa son de fiar.</dd></div>
+        <div><dt>Consultoría</dt><dd>Tecnología, datos e IA para que el cliente trabaje mejor. Yo estaba en el centro de excelencia de IA y datos.</dd></div>
+        <div><dt>Fiscal</dt><dd>Impuestos y normas de cada país.</dd></div>
+        <div><dt>Estrategia y transacciones</dt><dd>Comprar o vender una empresa, o cambiar su rumbo.</dd></div>
+      </dl>
+      <details class="prueba"><summary>Convierte un texto en un grafo</summary><div data-juego="grafo"></div></details>
+    </div>
   </article>
 </section>
 
 <section id="arena" class="parada" data-vista="arena">
-  <article class="hoja">
+  <article class="hoja" data-cosa="arena.vortex">
     <header><div class="nom"><h2>Vortex</h2><a class="gh" href="https://github.com/jferreiros/vortex" target="_blank" rel="noopener" aria-label="Código de Vortex en GitHub" title="Ver el código en GitHub"><svg viewBox="0 0 16 16" aria-hidden="true"><path fill="currentColor" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27s1.36.09 2 .27c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8Z"/></svg></a></div><p class="cargo">Ganadora del Prosper track en HackSpain<span>2026</span></p></header>
     <p class="entrada">Un agente de voz para clínicas que reserva, cambia y cancela citas en llamadas reales, con un panel para seguirlas en directo.</p>
-    <div class="video" data-video="1qrWvk4LVIQ" data-titulo="Vortex"><button type="button"><img src="/assets/fotos/video-vortex.webp" width="640" height="360" alt="" loading="lazy" decoding="async"><span>Ver la demo</span></button></div>
-    <p class="enlaces"><a href="https://youtu.be/1qrWvk4LVIQ" target="_blank" rel="noopener">YouTube</a></p>
-    <h3>Código que escribí yo</h3>
-    <div class="codigo"><details name="codigo-vortex"><summary><b>pathways.py</b><span>Cuando se reserva o se cancela una cita, decide qué llamada sale y a quién.</span></summary><pre tabindex="0" role="group" aria-label="vortex/line/pathways.py"><code translate="no" lang="en"><i class="k">async</i> <i class="k">def</i> <i class="f">fire_pathway</i>(
-    settings: Settings,
-    name: str,
-    event: PathwayEvent,
-    *,
-    now: datetime,
-) -&gt; ConfirmationCall | <i class="k">None</i>:
-    <i class="s">"""Fire a registered pathway: queue the outbound call for its event.
-
-    Returns the queued call, or ``None`` when a guard skipped it (empty
-    target, subsystem disabled, loop guard, dedup). Never raises for a
-    guard — a pathway must not roll back the event that fired it.
-    """</i>
-    pathway = pathway_for(name)
-    <i class="k">if</i> pathway.job == CANCELLATION_REBOOKING_JOB:
-        <i class="c"># The cancel pathway carries the loop guard and the product-db</i>
-        <i class="c"># mirror of every call_now row; keep them in their one home.</i>
-        <i class="k">return</i> <i class="k">await</i> queue_cancellation_rebooking_call(
-            settings,
-            to=event.to <i class="k">or</i> event.fallback_to,
-            appointment_at=event.appointment_at,
-            language=event.language,
-            provider_name=event.provider_name,
-            location_name=event.location_name,
-            provider_id=event.provider_id,
-            location_id=event.location_id,
-            patient_id=event.patient_id,
-            appointment_id=event.appointment_id,
-            now=now,
-            already_offered_reschedule=event.already_offered_reschedule,
-        )
-    to = resolve_target_phone(event.to, event.fallback_to)
-    <i class="k">if</i> <i class="k">not</i> to <i class="k">or</i> <i class="k">not</i> settings.confirmation_calls:
-        <i class="k">return</i> <i class="k">None</i>
-    store = confirmation_store_from_settings(settings)
-    <i class="k">return</i> <i class="k">await</i> schedule_confirmation_call(
-        store,
-        to=to,
-        when=event.appointment_at,
-        job=pathway.job,
-        language=event.language,
-        provider_name=event.provider_name,
-        location_name=event.location_name,
-        provider_id=event.provider_id,
-        location_id=event.location_id,
-        patient_id=event.patient_id,
-        appointment_id=event.appointment_id,
-        now=now,
-        lead=event.lead,
-        motivo=pathway.motivo,
-    )</code></pre><p><a href="https://github.com/jferreiros/vortex/blob/640245a4ef12ce069c829984a5744ca3000daaf1/vortex/line/pathways.py#L112-L162" target="_blank" rel="noopener">Archivo completo en GitHub</a></p></details><details name="codigo-vortex"><summary><b>confirmation_calls.py</b><span>Deja los teléfonos de las fichas en el formato que acepta Twilio.</span></summary><pre tabindex="0" role="group" aria-label="vortex/line/confirmation_calls.py"><code translate="no" lang="en">_ES_NATIONAL = re.compile(<i class="s">r"^[6789]\d{8}$"</i>)
-
-
-<i class="k">def</i> <i class="f">normalise_call_phone</i>(phone: str) -&gt; str:
-    <i class="s">"""Best-effort E.164 for outbound calls, Spanish clinic records first.
-
-    Patient records reach the dial path as stored: ``612 34 56 78``,
-    ``612345678``, ``0034 612 34 56 78`` or already ``+34 612...``. Twilio
-    rejects anything that is not E.164, so a raw national number fails the
-    rebooking call outright with an opaque 21211. Nine national digits with
-    a Spanish landline/mobile leading digit gain ``+34``; an explicit
-    ``+``/``00`` international prefix is honoured as-is; anything else is
-    returned cleaned so Twilio's own error names it in ``detail``.
-    """</i>
-    digits = re.sub(<i class="s">r"[^\d+]"</i>, <i class="s">""</i>, phone <i class="k">or</i> <i class="s">""</i>)
-    <i class="k">if</i> digits.startswith(<i class="s">"00"</i>):
-        digits = <i class="s">"+"</i> + digits[<i class="n">2</i>:]
-    <i class="k">if</i> <i class="k">not</i> digits.startswith(<i class="s">"+"</i>):
-        national = digits.lstrip(<i class="s">"0"</i>)
-        <i class="k">if</i> _ES_NATIONAL.match(national):
-            digits = <i class="s">"+34"</i> + national
-    <i class="k">return</i> digits</code></pre><p><a href="https://github.com/jferreiros/vortex/blob/640245a4ef12ce069c829984a5744ca3000daaf1/vortex/line/confirmation_calls.py#L1386-L1407" target="_blank" rel="noopener">Archivo completo en GitHub</a></p></details></div>
+    <div class="video" data-video="1qrWvk4LVIQ" data-titulo="Vortex"><button type="button"><img src="/assets/fotos/portadas/vortex.webp" width="960" height="600" alt="" loading="lazy" decoding="async"><span>Ver la demo</span></button></div>
+    <p class="enlaces"><a href="https://youtu.be/1qrWvk4LVIQ" target="_blank" rel="noopener">Ver la demo en YouTube</a></p>
     <div class="demo-dentro" data-demo="latencia"></div>
     <p class="con">Python · FastAPI · Twilio · ElevenLabs · LLM con tool calling</p>
   </article>
-  <article class="hoja" id="preply" data-vista="arena">
+  <article class="hoja" id="preply" data-vista="arena" data-cosa="arena.preply">
     <header><div class="nom"><h2>Language Progress Tracker</h2><a class="gh" href="https://github.com/centenohugo/Project-Barcelona" target="_blank" rel="noopener" aria-label="Código de Language Progress Tracker en GitHub" title="Ver el código en GitHub"><svg viewBox="0 0 16 16" aria-hidden="true"><path fill="currentColor" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27s1.36.09 2 .27c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8Z"/></svg></a></div><p class="cargo">Primer premio del reto de Preply en Project Europe<span>Barcelona, 2026</span></p></header>
     <p class="entrada">Una web que mide cómo mejora un estudiante de idiomas a partir de sus propias clases. La hicimos entre tres.</p>
-    <div class="video" data-video="6ZqDSOONAcM" data-titulo="Language Progress Tracker"><button type="button"><img src="/assets/fotos/video-lpt.webp" width="640" height="360" alt="" loading="lazy" decoding="async"><span>Ver la demo</span></button></div>
-    <p class="enlaces"><a href="https://youtu.be/6ZqDSOONAcM" target="_blank" rel="noopener">YouTube</a></p>
-    <h3>Código que escribí yo</h3>
-    <div class="codigo"><details name="codigo-preply"><summary><b>build_vocabulary_processed.py</b><span>Puntúa la riqueza del vocabulario con los niveles CEFR, de A1 a C2.</span></summary><pre tabindex="0" role="group" aria-label="src/preprocessing_scripts/build_vocabulary_processed.py"><code translate="no" lang="en">levels_numeric = [CEFR_NUMERIC[m[<i class="s">'cefr_level'</i>]] <i class="k">for</i> m <i class="k">in</i> matches]
-avg_level      = sum(levels_numeric) / len(levels_numeric)
-level_score    = max(<i class="n">0.0</i>, min(<i class="n">1.0</i>, (avg_level - LEVEL_MIN) / (LEVEL_MAX - LEVEL_MIN)))
-
-distinct_levels  = sorted({m[<i class="s">'cefr_level'</i>] <i class="k">for</i> m <i class="k">in</i> matches}, key=<i class="k">lambda</i> l: CEFR_NUMERIC[l])
-variety_score    = min(len(distinct_levels) / <i class="n">6</i>, <i class="n">1.0</i>)
-
-raw   = LEVEL_WEIGHT * level_score + VARIETY_WEIGHT * variety_score
-score = max(<i class="n">0</i>, min(<i class="n">100</i>, round(raw * <i class="n">100</i>)))
-
-label, color = <i class="s">'Sparse'</i>, <i class="s">'#dc2626'</i>
-<i class="k">for</i> threshold, lbl, clr <i class="k">in</i> QUALITY_LEVELS:
-    <i class="k">if</i> score &gt;= threshold:
-        label, color = lbl, clr
-        <i class="k">break</i></code></pre><p><a href="https://github.com/centenohugo/project-barcelona/blob/2bc51fd901b37ac94e581499df818ef75863dbe6/src/preprocessing_scripts/build_vocabulary_processed.py#L113-L127" target="_blank" rel="noopener">Archivo completo en GitHub</a></p></details><details name="codigo-preply"><summary><b>build_vocabulary_processed.py</b><span>Busca el nivel de cada palabra: primero por el lema y luego tal como se dijo.</span></summary><pre tabindex="0" role="group" aria-label="src/preprocessing_scripts/build_vocabulary_processed.py"><code translate="no" lang="en"><i class="k">def</i> <i class="f">_lookup_word</i>(token, lookup: dict) -&gt; str | <i class="k">None</i>:
-    <i class="s">"""Try lemma first, then surface form. Returns CEFR level or None."""</i>
-    <i class="k">for</i> candidate <i class="k">in</i> (token.lemma_.lower(), token.text.lower()):
-        <i class="k">if</i> candidate <i class="k">in</i> lookup:
-            <i class="k">return</i> lookup[candidate]
-    <i class="k">return</i> <i class="k">None</i></code></pre><p><a href="https://github.com/centenohugo/project-barcelona/blob/2bc51fd901b37ac94e581499df818ef75863dbe6/src/preprocessing_scripts/build_vocabulary_processed.py#L90-L95" target="_blank" rel="noopener">Archivo completo en GitHub</a></p></details></div>
+    <div class="video" data-video="6ZqDSOONAcM" data-titulo="Language Progress Tracker"><button type="button"><img src="/assets/fotos/portadas/preply.webp" width="960" height="600" alt="" loading="lazy" decoding="async"><span>Ver la demo</span></button></div>
+    <p class="enlaces"><a href="https://youtu.be/6ZqDSOONAcM" target="_blank" rel="noopener">Ver la demo en YouTube</a></p>
     <p class="con">Python · spaCy · niveles CEFR</p>
     <p class="nota">¿Buscas equipo para el próximo hackatón? Aporto backend, datos en tiempo real e IA. <a href="#post">Escríbeme</a>.</p>
   </article>
 </section>
 
 <section id="lab" class="parada" data-vista="lab">
-  <article class="hoja">
+  <article class="hoja" data-cosa="lab.nexthop">
+    <img class="tapa" src="/assets/fotos/portadas/nexthop.webp" width="960" height="600" alt="Maqueta de un barrio con una ruta entre varias paradas" loading="lazy" decoding="async">
     <header><div class="nom"><h2>next-hop</h2><span class="gh priv"><svg viewBox="0 0 16 16" aria-hidden="true"><path fill="currentColor" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27s1.36.09 2 .27c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8Z"/></svg>privado</span></div><p class="cargo">Planificador de viajes. Lo estamos montando<span>desde sep 2026</span></p></header>
     <p class="entrada">Convierte una encuesta corta en un itinerario por la ciudad hecho para ti. Lo estoy montando con Marta Sierra en <a href="https://next-hop.eu" target="_blank" rel="noopener">next-hop.eu</a>.</p>
     <ul class="hechos">
@@ -245,7 +185,8 @@ label, color = <i class="s">'Sparse'</i>, <i class="s">'#dc2626'</i>
     <p class="con">Next.js · TypeScript · PostgreSQL · Redis</p>
     <p class="enlaces"><a class="boton" href="https://next-hop.eu" target="_blank" rel="noopener">Abrir next-hop.eu</a></p>
   </article>
-  <article class="hoja" id="bidatia" data-vista="lab">
+  <article class="hoja" id="bidatia" data-vista="lab" data-cosa="lab.bidatia">
+    <img class="tapa" src="/assets/fotos/portadas/bidatia.webp" width="960" height="600" alt="Barras de datos vigiladas por una lupa, con una marcada en rojo" loading="lazy" decoding="async">
     <header><div class="nom"><h2>BiDATiA</h2><span class="gh priv"><svg viewBox="0 0 16 16" aria-hidden="true"><path fill="currentColor" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27s1.36.09 2 .27c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8Z"/></svg>privado</span></div><p class="cargo">Sistema de observabilidad de datos<span>en equipo, UC3M, 2026</span></p></header>
     <p class="entrada">Vigila los datos de una empresa y contesta tres preguntas: si son correctos, si llega lo que se espera y si están al día.</p>
     <a class="informe" href="/bidatia/?l=es" target="_blank" rel="noopener"><img src="/assets/fotos/bidatia-es.webp" width="800" height="450" alt="" loading="lazy" decoding="async"><span>Abrir el informe</span></a>
@@ -254,108 +195,30 @@ label, color = <i class="s">'Sparse'</i>, <i class="s">'#dc2626'</i>
       <li>Yo hice las <b>alertas de volumen</b> y los límites de error de cada periodo.</li>
       <li>Cuando hay pocos datos para opinar, el sistema lo dice.</li>
     </ul>
-    <h3>Código que escribí yo</h3>
-    <div class="codigo"><details name="codigo-bidatia"><summary><b>alertas.py</b><span>Decide si el volumen de un periodo es normal, merece un aviso o es crítico.</span></summary><pre tabindex="0" role="group" aria-label="equipoB_volumetria/dq_volumetria/alertas.py"><code translate="no" lang="en"><i class="k">if</i> rows <i class="k">is</i> <i class="k">None</i>:
-    <i class="k">return</i> {<i class="s">"verdict"</i>: <i class="s">"NO_EVALUADA"</i>, <i class="s">"desviacion_pct"</i>: <i class="k">None</i>,
-            <i class="s">"motivo"</i>: <i class="s">"medicion sin valor"</i>}
-<i class="k">if</i> <i class="k">not</i> completo:
-    <i class="k">return</i> {<i class="s">"verdict"</i>: <i class="s">"NO_EVALUADA"</i>, <i class="s">"desviacion_pct"</i>: <i class="k">None</i>,
-            <i class="s">"motivo"</i>: <i class="s">"periodo en curso (complete=false): no comparable con baselines "</i>
-                      <i class="s">"de periodos cerrados; se evalua cuando el periodo cierre"</i>}
-<i class="k">if</i> universe_rows <i class="k">is</i> <i class="k">not</i> <i class="k">None</i> <i class="k">and</i> universe_rows &lt; suelo_universo:
-    <i class="k">return</i> {<i class="s">"verdict"</i>: <i class="s">"NO_EVALUADA"</i>, <i class="s">"desviacion_pct"</i>: <i class="k">None</i>,
-            <i class="s">"motivo"</i>: <i class="s">f"universo {universe_rows} filas &lt; suelo {suelo_universo}: "</i>
-                      <i class="s">"alertas desactivadas para volumenes pequenos"</i>}
-<i class="k">if</i> baseline <i class="k">is</i> <i class="k">None</i>:
-    <i class="k">return</i> {<i class="s">"verdict"</i>: <i class="s">"NO_EVALUADA"</i>, <i class="s">"desviacion_pct"</i>: <i class="k">None</i>,
-            <i class="s">"motivo"</i>: <i class="s">"sin baseline de referencia; la suficiencia del historico "</i>
-                      <i class="s">"la evalua el bloque de baseline de B"</i>}
-baseline = float(baseline)
-<i class="k">if</i> baseline == <i class="n">0</i>:
-    <i class="k">if</i> rows == <i class="n">0</i>:
-        <i class="k">return</i> {<i class="s">"verdict"</i>: <i class="s">"OK"</i>, <i class="s">"desviacion_pct"</i>: <i class="n">0.0</i>,
-                <i class="s">"motivo"</i>: <i class="s">"baseline 0 y medicion 0"</i>}
-    <i class="k">return</i> {<i class="s">"verdict"</i>: <i class="s">"CRITICA"</i>, <i class="s">"desviacion_pct"</i>: <i class="k">None</i>,
-            <i class="s">"motivo"</i>: <i class="s">"baseline 0 con medicion &gt; 0 (desviacion no definida)"</i>}
-desviacion = round(abs(float(rows) - baseline) / baseline * <i class="n">100</i>, <i class="n">2</i>)
-<i class="k">if</i> desviacion &gt;= critico_pct:
-    <i class="k">return</i> {<i class="s">"verdict"</i>: <i class="s">"CRITICA"</i>, <i class="s">"desviacion_pct"</i>: desviacion,
-            <i class="s">"motivo"</i>: <i class="s">f"desviacion {desviacion}% &gt;= umbral critico {critico_pct}%"</i>}
-<i class="k">if</i> desviacion &gt;= aviso_pct:
-    <i class="k">return</i> {<i class="s">"verdict"</i>: <i class="s">"ALERTA"</i>, <i class="s">"desviacion_pct"</i>: desviacion,
-            <i class="s">"motivo"</i>: <i class="s">f"desviacion {desviacion}% &gt;= umbral aviso {aviso_pct}%"</i>}
-<i class="k">return</i> {<i class="s">"verdict"</i>: <i class="s">"OK"</i>, <i class="s">"desviacion_pct"</i>: desviacion,
-        <i class="s">"motivo"</i>: <i class="s">f"desviacion {desviacion}% &lt; umbral aviso {aviso_pct}%"</i>}</code></pre></details></div>
     <p class="con">Python · PostgreSQL · Spark</p>
   </article>
   <article class="hoja" id="carrera" data-vista="lab">
     <header><div class="nom"><h2>Estrategia de carrera</h2><a class="gh" href="https://github.com/criscaballero/race-strategy-sim" target="_blank" rel="noopener" aria-label="Código de Race strategy en GitHub" title="Ver el código en GitHub"><svg viewBox="0 0 16 16" aria-hidden="true"><path fill="currentColor" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27s1.36.09 2 .27c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8Z"/></svg></a></div><p class="cargo">Simulador con reinforcement learning<span>2025</span></p></header>
     <p class="entrada">Un agente (PPO) aprende cuándo apretar, cuándo cuidar el neumático y cuándo parar en boxes, con incertidumbre en cada vuelta.</p>
-    <h3>Un vistazo al código</h3>
-    <div class="codigo"><details name="codigo-carrera"><summary><b>race_env.py</b><span>Lo que puede elegir el agente: mantener, apretar o conservar.</span></summary><pre tabindex="0" role="group" aria-label="src/race_env.py"><code translate="no" lang="en"><i class="c"># Modificadores por acción</i>
-<i class="k">if</i> action == <i class="n">0</i>:  <i class="c"># keep</i>
-    speed_factor, tyre_load = <i class="n">1.0</i>, <i class="n">1.0</i>
-<i class="k">elif</i> action == <i class="n">1</i>:  <i class="c"># push</i>
-    speed_factor, tyre_load = <i class="n">1.03</i>, <i class="n">1.12</i>
-    <i class="k">if</i> <i class="k">self</i>.energy &gt; <i class="n">0</i>:
-        <i class="k">self</i>.energy = max(<i class="n">0.0</i>, <i class="k">self</i>.energy - <i class="k">self</i>.energy_consumption_push)
-        speed_factor += <i class="n">0.02</i>
-<i class="k">elif</i> action == <i class="n">2</i>:  <i class="c"># conserve</i>
-    speed_factor, tyre_load = <i class="n">0.98</i>, <i class="n">0.9</i>
-<i class="k">else</i>:
-    speed_factor, tyre_load = <i class="n">1.0</i>, <i class="n">1.0</i>
-
-<i class="c"># Velocidad base con efecto del neumático</i>
-tyre_effect = <i class="k">self</i>.tyre.performance_multiplier()
-speed = <i class="k">self</i>.car.base_speed * speed_factor * tyre_effect
-
-<i class="c"># Distancia en dt</i>
-dist = speed * <i class="k">self</i>.dt
-<i class="k">self</i>.lap_segment += dist
-<i class="k">self</i>.time_elapsed += <i class="k">self</i>.dt
-<i class="k">self</i>.last_lap_time += <i class="k">self</i>.dt
-<i class="k">self</i>.stint_time += <i class="k">self</i>.dt
-
-<i class="c"># Desgaste de neumáticos</i>
-<i class="k">self</i>.tyre.degrade(tyre_load * <i class="k">self</i>.dt)</code></pre><p><a href="https://github.com/criscaballero/race-strategy-sim/blob/e98001befa7221aeceabd6c0a68698f94885ee67/src/race_env.py#L89-L114" target="_blank" rel="noopener">Archivo completo en GitHub</a></p></details><details name="codigo-carrera"><summary><b>models.py</b><span>Cómo se gasta el neumático. Cuanto más viejo, más rápido.</span></summary><pre tabindex="0" role="group" aria-label="src/models.py"><code translate="no" lang="en"><i class="k">def</i> <i class="f">degrade</i>(<i class="k">self</i>, amount):
-    <i class="s">"""
-    amount: carga de degradación proporcional al tiempo * carga
-    aplica no-linealidad: degradación acelerada cuando health baja.
-    """</i>
-    <i class="c"># non-linear term: more degradation as tires get older</i>
-    non_linear = <i class="n">1.0</i> + (<i class="n">1.0</i> - <i class="k">self</i>.health) * <i class="n">2.0</i>
-    noise = np.random.normal(<i class="n">0.0</i>, <i class="k">self</i>.noise_std)
-    delta = amount * <i class="k">self</i>.degradation_rate * non_linear + noise
-    <i class="k">self</i>.health = max(<i class="n">0.0</i>, <i class="k">self</i>.health - delta)
-
-<i class="k">def</i> <i class="f">performance_multiplier</i>(<i class="k">self</i>):
-    <i class="s">"""
-    Relación no-lineal entre health y rendimiento. Ejemplo cúbico/sigmoide.
-    """</i>
-    <i class="c"># map health [0,1] to multiplier ~[0.85,1.0]</i>
-    <i class="c"># performance decays faster por debajo de 0.4</i>
-    h = <i class="k">self</i>.health
-    <i class="k">if</i> h &gt; <i class="n">0.5</i>:
-        <i class="k">return</i> <i class="n">0.9</i> + <i class="n">0.1</i> * h  <i class="c"># suave cuando sano</i>
-    <i class="k">else</i>:
-        <i class="k">return</i> <i class="n">0.85</i> + <i class="n">0.15</i> * (h**<i class="n">1.5</i>)</code></pre><p><a href="https://github.com/criscaballero/race-strategy-sim/blob/e98001befa7221aeceabd6c0a68698f94885ee67/src/models.py#L16-L37" target="_blank" rel="noopener">Archivo completo en GitHub</a></p></details></div>
+    <div class="video tapa" data-abre="carrera"><button type="button"><img src="/assets/fotos/portadas/carrera.webp" width="960" height="600" alt="" loading="lazy" decoding="async"><span>Correr veinte vueltas</span></button></div>
+    <p>La versión para jugar usa el mismo modelo de coche y de neumático que el repositorio. Uno de tus rivales sigue la mejor estrategia posible.</p>
     <p class="con">Python · Gymnasium · Stable-Baselines3 · Streamlit</p>
   </article>
-  <article class="hoja" id="mas-proyectos" data-vista="lab">
+  <article class="hoja ancha" id="mas-proyectos" data-vista="lab">
     <header><h2>Más proyectos</h2></header>
-    <ul class="proyectos">
-      <li><h3>Base de datos por columnas</h3><p>Motor de almacenamiento en Python para consultas analíticas, con MapReduce. Un 50 % más de rendimiento que guardando por filas.</p></li>
-      <li><h3>Anonimizador de caras</h3><p>Reconoce y oculta una cara a partir de un solo ejemplo, con transfer learning en PyTorch.</p></li>
-      <li><h3>Lengua de signos</h3><p>Clasificador de gestos de la mano, con PCA y LDA para reducir dimensiones.</p></li>
-      <li><h3>Plan your adventure</h3><p>Web para organizar planes en grupo, con calendario y coordinación. JavaScript, HTML y CSS.</p></li>
-      <li><div class="nom"><h3>Esta web</h3><a class="gh" href="https://github.com/criscaballero/criscaballero.github.io" target="_blank" rel="noopener" aria-label="Código de criscaballero.github.io en GitHub" title="Ver el código en GitHub"><svg viewBox="0 0 16 16" aria-hidden="true"><path fill="currentColor" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27s1.36.09 2 .27c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8Z"/></svg></a></div><p>Una ciudad modelada en Python con Blender y dibujada con three.js, sin frameworks.</p></li>
+    <ul class="proyectos rejilla">
+      <li data-cosa="lab.columnas"><img class="tapa" src="/assets/fotos/portadas/columnas.webp" width="960" height="600" alt="Columnas de cubos de colores guardadas en estanterías" loading="lazy" decoding="async"><h3>Base de datos por columnas</h3><p>Motor de almacenamiento en Python para consultas analíticas, con MapReduce. Un 50 % más de rendimiento que guardando por filas.</p></li>
+      <li data-cosa="lab.caras"><img class="tapa" src="/assets/fotos/portadas/caras.webp" width="960" height="600" alt="Una cara tapada con bloques de píxeles" loading="lazy" decoding="async"><h3>Anonimizador de caras</h3><p>Reconoce y oculta una cara a partir de un solo ejemplo, con transfer learning en PyTorch.</p></li>
+      <li data-cosa="lab.signos"><img class="tapa" src="/assets/fotos/portadas/signos.webp" width="960" height="600" alt="Una mano hace un signo rodeada de puntos de colores" loading="lazy" decoding="async"><h3>Lengua de signos</h3><p>Clasificador de gestos de la mano, con PCA y LDA para reducir dimensiones.</p></li>
+      <li data-cosa="lab.aventura"><img class="tapa" src="/assets/fotos/portadas/aventura.webp" width="960" height="600" alt="Un calendario, un mapa y una mochila" loading="lazy" decoding="async"><h3>Plan your adventure</h3><p>Web para organizar planes en grupo, con calendario y coordinación. JavaScript, HTML y CSS.</p></li>
+      <li data-cosa="lab.web"><img class="tapa" src="/assets/fotos/portadas/web.webp" width="960" height="600" alt="La ciudad de esta web, en miniatura" loading="lazy" decoding="async"><div class="nom"><h3>Esta web</h3><a class="gh" href="https://github.com/criscaballero/criscaballero.github.io" target="_blank" rel="noopener" aria-label="Código de criscaballero.github.io en GitHub" title="Ver el código en GitHub"><svg viewBox="0 0 16 16" aria-hidden="true"><path fill="currentColor" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27s1.36.09 2 .27c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8Z"/></svg></a></div><p>Una ciudad modelada en Python con Blender y dibujada con three.js, sin frameworks.</p></li>
     </ul>
     <p class="enlaces"><a class="boton claro repo" href="https://github.com/criscaballero" target="_blank" rel="noopener"><svg viewBox="0 0 16 16" width="18" height="18" aria-hidden="true"><path fill="currentColor" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27s1.36.09 2 .27c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8Z"/></svg>Mi GitHub</a></p>
   </article>
 </section>
 
 <section id="uc3m" class="parada" data-vista="uc3m">
-  <article class="hoja">
+  <article class="hoja" data-cosa="uc3m.titulo">
     <header><h2>Universidad Carlos III de Madrid</h2><p class="cargo">Doble grado en Ciencia de Datos e Ingeniería de Telecomunicación, con minor en Business<span>2022 – jun 2027</span></p></header>
     <dl class="cifras">
       <div><dt>nota media sobre 10</dt><dd>8,56</dd></div>
@@ -364,17 +227,8 @@ dist = speed * <i class="k">self</i>.dt
     </dl>
     <p>Machine learning, redes neuronales, optimización, bases de datos, sistemas distribuidos, sistemas operativos y computación masiva.</p>
   </article>
-  <article class="hoja" id="singapur" data-vista="singapur">
-    <header><h2>NTU Singapur</h2><p class="cargo">Un curso de intercambio en Electrical & Electronic Engineering<span>2024 – 2025</span></p></header>
-    <p>Sistemas distribuidos, cloud computing y gestión de datos a gran escala, a 11.000 km de casa.</p>
-    <h3>Business Analytics UC3M</h3>
-    <p>Como Content Leader coordiné a 10 estudiantes que creaban contenido de analítica y BI, y escribí 9 artículos con Emma Rodríguez. Están en la <a href="#lecturas">biblioteca</a>.</p>
-  </article>
-</section>
-
-<section id="biblioteca" class="parada" data-vista="biblioteca">
-  <article class="hoja ancha">
-    <header><h2>Biblioteca</h2><p>Las asignaturas de la doble titulación, de primero a quinto, y las del intercambio. El último curso, 2026-27, está en marcha.</p></header>
+  <article class="hoja ancha" id="asignaturas" data-vista="uc3m" data-cosa="uc3m.asignaturas">
+    <header><h2>Asignaturas</h2><p>De primero a quinto. El último curso, 2026-27, está en marcha.</p></header>
     <div class="materias">
       <details open><summary>Datos e IA<span>12</span></summary><ul><li>Introducción a la ciencia de datos</li><li>Aprendizaje estadístico</li><li>Machine learning I y II</li><li>Aplicaciones del machine learning</li><li>Redes neuronales</li><li>Modelado predictivo</li><li>Análisis bayesiano de datos</li><li>Optimización y analítica</li><li>Computación masiva</li><li>Audio, vídeo y visión artificial</li><li>Analítica web</li><li>Proyecto de ciencia de datos</li></ul></details>
       <details><summary>Matemáticas y estadística<span>7</span></summary><ul><li>Cálculo I y II</li><li>Álgebra lineal</li><li>Probabilidad y análisis de datos</li><li>Introducción al modelado estadístico</li><li>Matemática discreta</li><li>Matemáticas avanzadas</li><li>Métodos numéricos</li></ul></details>
@@ -382,26 +236,42 @@ dist = speed * <i class="k">self</i>.dt
       <details><summary>Redes y telecomunicación<span>11</span></summary><ul><li>Redes de acceso y medios compartidos</li><li>Redes y servicios de comunicaciones</li><li>Conmutación</li><li>Sistemas lineales</li><li>Tratamiento estadístico de señales</li><li>Teoría de la comunicación</li><li>Comunicaciones digitales</li><li>Campos electromagnéticos</li><li>Tecnologías de alta frecuencia</li><li>Sistemas de telecomunicación</li><li>Proyectos y regulación de telecomunicaciones</li></ul></details>
       <details><summary>Electrónica y física<span>7</span></summary><ul><li>Física</li><li>Sistemas y circuitos</li><li>Electrónica digital</li><li>Componentes y circuitos electrónicos</li><li>Sistemas electrónicos</li><li>Circuitos integrados y microelectrónica</li><li>Fotónica</li></ul></details>
       <details><summary>Empresa y habilidades<span>5</span></summary><ul><li>Introducción a la empresa</li><li>Aspectos legales y éticos de los datos</li><li>Habilidades: humanidades</li><li>Búsqueda y uso de la información</li><li>Habilidades profesionales</li></ul></details>
-      <details><summary>Intercambio en NTU, Singapur<span>3</span></summary><ul><li>Sistemas distribuidos</li><li>Cloud computing</li><li>Gestión de datos a gran escala</li></ul></details>
     </div>
   </article>
-  <article class="hoja" id="lecturas" data-vista="biblioteca">
-    <header><h2>Lecturas</h2></header>
-    <h3>Artículos que me han gustado</h3>
-    <ul class="lecturas" data-lecturas><li class="vacia">Estoy eligiendo cuáles poner en esta estantería.</li></ul>
-    <h3>Los que he escrito yo</h3>
-    <p>Nueve artículos sobre datos y empresa para Business Analytics UC3M, con Emma Rodríguez.</p>
-    <ul class="lecturas">
-      <li><a href="https://bauc3m.com/la-evolucion-y-el-futuro-de-los-roles-en-data-science/" target="_blank" rel="noopener" lang="es">La evolución y el futuro de los roles en Data Science</a></li>
-      <li><a href="https://bauc3m.com/la-consultoria-estrategica-un-dia-en-oliver-wyman/" target="_blank" rel="noopener" lang="es">La consultoría estratégica: un día en Oliver Wyman</a></li>
-      <li><a href="https://bauc3m.com/fintech-reinventando-el-mundo-de-las-finanzas" target="_blank" rel="noopener" lang="es">FinTech: reinventando el mundo de las finanzas</a></li>
-      <li><a href="https://bauc3m.com/la-etica-en-el-uso-de-datos-responsabilidad-en-la-era-digital" target="_blank" rel="noopener" lang="es">La ética en el uso de datos</a></li>
-      <li><a href="https://bauc3m.com/analisis-empresarial-sin-datos-masivos-gracias-a-la-ia/" target="_blank" rel="noopener" lang="es">Análisis empresarial sin datos masivos gracias a la IA</a></li>
-      <li><a href="https://bauc3m.com/del-servidor-a-la-nube-la-revolucion-de-cloud-computing/" target="_blank" rel="noopener" lang="es">Del servidor a la nube: la revolución del Cloud Computing</a></li>
-      <li><a href="https://bauc3m.com/la-personalizacion-de-los-productos-financieros/" target="_blank" rel="noopener" lang="es">La personalización de los productos financieros</a></li>
-      <li><a href="https://bauc3m.com/sports-data-campus-conexion-entre-los-datos-y-el-mundo-deportivo/" target="_blank" rel="noopener" lang="es">Sports Data Campus: los datos en el mundo deportivo</a></li>
-      <li><a href="https://bauc3m.com/startups-y-datos/" target="_blank" rel="noopener" lang="es">Startups y datos: la pareja perfecta</a></li>
+  <article class="hoja" id="singapur" data-vista="singapur" data-cosa="singapur.cursos singapur.intercambio">
+    <header><h2>NTU Singapur</h2><p class="cargo">Un curso de intercambio en Electrical & Electronic Engineering<span>2024 – 2025</span></p></header>
+    <p class="entrada">Un curso entero a 11.000 km de casa.</p>
+    <h3>Lo que estudié allí</h3>
+    <ul class="hechos">
+      <li>Sistemas distribuidos</li>
+      <li>Cloud computing</li>
+      <li>Gestión de datos a gran escala</li>
     </ul>
+  </article>
+</section>
+
+<section id="biblioteca" class="parada" data-vista="biblioteca">
+  <article class="hoja ancha" id="lecturas" data-cosa="biblioteca.articulos">
+    <header><h2>Biblioteca</h2><p>Nueve artículos sobre datos y empresa que escribí con Emma Rodríguez para el blog de Business Analytics UC3M.</p></header>
+    <ul class="libros">
+      <li><a href="https://bauc3m.com/la-evolucion-y-el-futuro-de-los-roles-en-data-science/" target="_blank" rel="noopener" lang="es"><b>La evolución y el futuro de los roles en Data Science</b><span>bauc3m.com</span></a></li>
+      <li><a href="https://bauc3m.com/la-consultoria-estrategica-un-dia-en-oliver-wyman/" target="_blank" rel="noopener" lang="es"><b>La consultoría estratégica: un día en Oliver Wyman</b><span>bauc3m.com</span></a></li>
+      <li><a href="https://bauc3m.com/fintech-reinventando-el-mundo-de-las-finanzas" target="_blank" rel="noopener" lang="es"><b>FinTech: reinventando el mundo de las finanzas</b><span>bauc3m.com</span></a></li>
+      <li><a href="https://bauc3m.com/la-etica-en-el-uso-de-datos-responsabilidad-en-la-era-digital" target="_blank" rel="noopener" lang="es"><b>La ética en el uso de datos</b><span>bauc3m.com</span></a></li>
+      <li><a href="https://bauc3m.com/analisis-empresarial-sin-datos-masivos-gracias-a-la-ia/" target="_blank" rel="noopener" lang="es"><b>Análisis empresarial sin datos masivos gracias a la IA</b><span>bauc3m.com</span></a></li>
+      <li><a href="https://bauc3m.com/del-servidor-a-la-nube-la-revolucion-de-cloud-computing/" target="_blank" rel="noopener" lang="es"><b>Del servidor a la nube: la revolución del Cloud Computing</b><span>bauc3m.com</span></a></li>
+      <li><a href="https://bauc3m.com/la-personalizacion-de-los-productos-financieros/" target="_blank" rel="noopener" lang="es"><b>La personalización de los productos financieros</b><span>bauc3m.com</span></a></li>
+      <li><a href="https://bauc3m.com/sports-data-campus-conexion-entre-los-datos-y-el-mundo-deportivo/" target="_blank" rel="noopener" lang="es"><b>Sports Data Campus: los datos en el mundo deportivo</b><span>bauc3m.com</span></a></li>
+      <li><a href="https://bauc3m.com/startups-y-datos/" target="_blank" rel="noopener" lang="es"><b>Startups y datos: la pareja perfecta</b><span>bauc3m.com</span></a></li>
+    </ul>
+    <div class="empresa" data-cosa="biblioteca.revista uc3m.club">
+      <h3>Business Analytics UC3M</h3>
+      <p>Es la asociación de estudiantes de la UC3M que acerca los datos a la empresa. Fui su Content Leader: coordiné a 10 estudiantes que creaban contenido de analítica y BI.</p>
+    </div>
+    <div data-estanteria hidden>
+      <h3>Artículos que me han gustado</h3>
+      <ul class="lecturas" data-lecturas></ul>
+    </div>
   </article>
 </section>
 
@@ -422,7 +292,7 @@ dist = speed * <i class="k">self</i>.dt
 </section>
 
 <section id="range" class="parada" data-vista="hobbies">
-  <article class="hoja">
+  <article class="hoja" data-cosa="range.cartel">
     <header><h2>Tiro olímpico</h2></header>
     <p class="entrada">Soy deportista de alto rendimiento en tiro olímpico en la Comunidad de Madrid. De ahí me llevo foco, precisión y calma cuando hay presión.</p>
     <div class="aqui" data-juego="tiro"></div>
@@ -439,9 +309,9 @@ dist = speed * <i class="k">self</i>.dt
 </section>
 
 <section id="post" class="parada ultima" data-vista="post">
-  <article class="hoja">
+  <article class="hoja" data-cosa="post.carta">
     <header><h2>Hablemos</h2><p>Para un puesto, un proyecto o el próximo hackatón.</p></header>
-    <form id="carta" action="https://formsubmit.co/cristina.caballero.rivas@gmail.com" method="post">
+    <form id="carta" class="carta" action="https://formsubmit.co/cristina.caballero.rivas@gmail.com" method="post">
       <div class="dos"><label>Tu nombre<input name="nombre" autocomplete="name" maxlength="120"></label>
       <label>Tu correo<input name="email" type="email" autocomplete="email" maxlength="160"></label></div>
       <label>Asunto<input name="asunto" maxlength="160"></label>
@@ -449,14 +319,17 @@ dist = speed * <i class="k">self</i>.dt
       <input class="miel" name="_honey" tabindex="-1" autocomplete="off" aria-hidden="true">
       <div class="acciones"><button class="boton" type="submit">Enviar mensaje</button><p class="estado" role="status"></p></div>
     </form>
-    <p class="directo"><a href="mailto:cristina.caballero.rivas@gmail.com">cristina.caballero.rivas@gmail.com</a><button type="button" class="mini" data-copiar="cristina.caballero.rivas@gmail.com">Copiar</button></p>
-    <p class="enlaces"><a href="https://linkedin.com/in/cristina-caballero-rivas" target="_blank" rel="me noopener">LinkedIn</a><a href="https://github.com/criscaballero" target="_blank" rel="me noopener">GitHub</a><a href="/cv-es.pdf" download="Cristina-Caballero-CV-ES.pdf">CV en PDF</a></p>
+    <div data-cosa="post.enlaces post.cv">
+      <h3>También estoy aquí</h3>
+      <p class="directo"><a href="mailto:cristina.caballero.rivas@gmail.com">cristina.caballero.rivas@gmail.com</a><button type="button" class="mini" data-copiar="cristina.caballero.rivas@gmail.com">Copiar</button></p>
+      <p class="enlaces"><a class="boton claro" href="/cv-es.pdf" download="Cristina-Caballero-CV-ES.pdf">CV en español</a><a class="boton claro" href="/cv-en.pdf" download="Cristina-Caballero-CV-EN.pdf">CV en inglés</a><a href="https://linkedin.com/in/cristina-caballero-rivas" target="_blank" rel="me noopener">LinkedIn</a><a href="https://github.com/criscaballero" target="_blank" rel="me noopener">GitHub</a></p>
+    </div>
   </article>
 </section>
 </main>
 
 <footer class="pie">
-  <p>Ciudad modelada e iluminada para esta web, sin plantillas. Funciona sin cookies ni rastreadores.</p>
+  <p>Ciudad modelada e iluminada para esta web, sin plantillas. Funciona sin cookies ni rastreadores. Las personas salen de <a href="https://github.com/microsoft/Microsoft-Rocketbox" target="_blank" rel="noopener">Microsoft Rocketbox</a>.</p>
   <p><button type="button" class="mini" data-pausa>Pausar el movimiento</button></p>
 </footer>
 </body>

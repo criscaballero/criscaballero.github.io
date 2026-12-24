@@ -18,7 +18,7 @@
 <meta property="og:url" content="https://criscaballero.github.io/[[||en/]]">
 <meta property="og:title" content="[[Cristina Caballero Rivas · Ingeniera de datos y backend||Cristina Caballero Rivas · Data & backend engineer]]">
 <meta property="og:description" content="[[Mi trabajo, contado en una ciudad en 3D que puedes recorrer a pie, en coche o con un dron.||My work, told through a 3D city you can explore on foot, by car or with a drone.]]">
-<meta property="og:image" content="https://criscaballero.github.io/og.png">
+<meta property="og:image" content="https://criscaballero.github.io/og.jpg">
 <meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="[[Ciudad en miniatura junto al mar al atardecer||Miniature city by the sea at dusk]]">
 <meta name="twitter:card" content="summary_large_image">
@@ -64,10 +64,10 @@
     <p class="lema">[[Ingeniera de datos y backend. Hago que los sistemas complejos se puedan ver por dentro.||Data and backend engineer. I make complex systems visible from the inside.]]</p>
     <p class="busco">[[En 2027 empiezo como <b>AI Product Manager en Prosper AI</b>, dentro de su Excellence Fellowship, y en junio termino la doble titulación en Ciencia de Datos y Telecomunicación en la UC3M. Vivo en Madrid.||In 2027 I join <b>Prosper AI as AI Product Manager</b>, through its Excellence Fellowship, and in June I finish my double degree in Data Science and Telecommunication Engineering at UC3M. Based in Madrid.]]</p>
     <div class="acciones">
-      <a class="boton" href="/[[cv-es||cv-en]].pdf" download="Cristina-Caballero-CV-[[ES||EN]].pdf">[[Descargar CV||Download CV]]</a>
-      <button type="button" class="boton claro" data-volar>[[Pasear por la ciudad||Explore the city]]</button>
+      <button type="button" class="boton" data-volar="historia">[[Empezar la historia||Start the story]]</button>
+      <a class="boton claro" href="/[[cv-es||cv-en]].pdf" download="Cristina-Caballero-CV-[[ES||EN]].pdf">[[Descargar CV||Download CV]]</a>
     </div>
-    <p class="enlaces"><a href="mailto:cristina.caballero.rivas@gmail.com">[[Correo||Email]]</a><a href="https://linkedin.com/in/cristina-caballero-rivas" rel="me noopener" target="_blank">LinkedIn</a><a href="https://github.com/criscaballero" rel="me noopener" target="_blank">GitHub</a></p>
+    <p class="enlaces"><button type="button" class="enlace" data-volar="pie">[[Pasear por la ciudad a tu aire||Explore the city on your own]]</button><a href="mailto:cristina.caballero.rivas@gmail.com">[[Correo||Email]]</a><a href="https://linkedin.com/in/cristina-caballero-rivas" rel="me noopener" target="_blank">LinkedIn</a><a href="https://github.com/criscaballero" rel="me noopener" target="_blank">GitHub</a></p>
   </div>
   <ul class="datos">
     <li><a href="#prosper"><b>Prosper AI</b><span>[[AI Product Manager, desde 2027||AI Product Manager, from 2027]]</span></a></li>
@@ -79,7 +79,7 @@
 </section>
 
 <section id="prosper" class="parada" data-vista="prosper">
-  <article class="hoja">
+  <article class="hoja" data-cosa="prosper.fellowship">
     <header><h2>Prosper AI</h2><p class="cargo">AI Product Manager, Excellence Fellowship<span>[[empiezo en 2027||starting in 2027]]</span></p></header>
     <p class="entrada">[[Voy a trabajar en el producto de sus agentes de voz con IA, que se encargan de las llamadas y del papeleo de las clínicas en Estados Unidos: citas, seguros y facturación.||I'll be working on the product behind their AI voice agents, which handle calls and paperwork for healthcare providers in the United States: scheduling, insurance and billing.]]</p>
     <ul class="hechos">
@@ -87,11 +87,21 @@
       <li>[[Ya conocía el problema: con <a href="#arena">Vortex</a>, nuestro agente de voz para clínicas, ganamos el <b>Prosper track</b> de HackSpain.||I already knew the problem: <a href="#arena">Vortex</a>, our voice agent for clinics, won the <b>Prosper track</b> at HackSpain.]]</li>
     </ul>
     <p class="con">[[Agentes de voz · LLM · Producto · Salud||Voice agents · LLMs · Product · Healthcare]]</p>
+    <div class="empresa" data-cosa="prosper.que">
+      <h3>[[Qué hace Prosper AI||What Prosper AI does]]</h3>
+      <p>[[Las clínicas pasan horas al teléfono con citas, seguros y facturas. Prosper AI hace agentes de voz que se encargan de esas llamadas. Es una startup de Y Combinator.||Clinics spend hours on the phone about appointments, insurance and bills. Prosper AI makes voice agents that take care of those calls. It is a Y Combinator startup.]]</p>
+      <ol class="como">
+        <li>[[Llama un paciente, o la clínica necesita llamar a una aseguradora.||A patient calls, or the clinic needs to call an insurer.]]</li>
+        <li>[[El agente habla, pide los datos y consulta la agenda o la cobertura.||The agent talks, asks for the details and checks the calendar or the coverage.]]</li>
+        <li>[[El resultado queda apuntado en el historial electrónico de la clínica.||The outcome is written into the clinic's electronic records.]]</li>
+      </ol>
+      <details class="prueba"><summary>[[Prueba una llamada de mentira||Try a pretend call]]</summary><div data-juego="llamada"></div></details>
+    </div>
   </article>
 </section>
 
 <section id="ttd" class="parada" data-vista="ttd">
-  <article class="hoja">
+  <article class="hoja" data-cosa="ttd.trabajo">
     <header><h2>The Trade Desk</h2><p class="cargo">Software Engineering Intern<span>[[jun – sep 2026 · Madrid||Jun – Sep 2026 · Madrid]]</span></p></header>
     <p class="entrada">[[Trabajé en la observabilidad de pipelines de datos en tiempo real: que un fallo se vea pronto y se sepa dónde mirar.||I worked on observability for real-time data pipelines, so that a failure shows up early and people know where to look.]]</p>
     <ul class="hechos">
@@ -101,15 +111,27 @@
     </ul>
     <p class="con">Python · Apache Flink · Kafka · Elasticsearch · Prometheus · Grafana</p>
     <p class="nota">[[Es una descripción general, sin nombres, cifras ni datos internos de la empresa.||This is a general description, with no internal names, figures or data from the company.]]</p>
+    <div class="empresa" data-cosa="ttd.que">
+      <h3>[[Qué hace The Trade Desk||What The Trade Desk does]]</h3>
+      <p>[[Cuando abres una página con anuncios, cada hueco se subasta en ese momento. The Trade Desk es la plataforma con la que las marcas y sus agencias compran esos huecos: en webs, vídeo, televisión conectada, pódcasts y pantallas en la calle.||When you open a page with ads, each slot is auctioned on the spot. The Trade Desk is the platform brands and their agencies use to buy those slots: on websites, video, connected TV, podcasts and outdoor screens.]]</p>
+      <ol class="como">
+        <li>[[Una marca dice a quién quiere llegar y cuánto puede gastar.||A brand says who it wants to reach and how much it can spend.]]</li>
+        <li>[[Alguien abre una página y el hueco libre sale a subasta.||Someone opens a page and the free slot goes up for auction.]]</li>
+        <li>[[La plataforma calcula cuánto vale ese hueco para la marca y puja por ella.||The platform works out what that slot is worth to the brand and bids for it.]]</li>
+        <li>[[Si gana, el anuncio aparece mientras la página termina de cargar.||If it wins, the ad appears while the page finishes loading.]]</li>
+      </ol>
+      <p>[[Cobra un porcentaje de lo que los anunciantes gastan. Con tantas subastas a la vez, saber enseguida si algo falla es parte del negocio, y ahí entraba mi trabajo.||It charges a percentage of what advertisers spend. With so many auctions at once, knowing quickly when something breaks is part of the business, and that is where my work came in.]]</p>
+      <details class="prueba"><summary>[[Puja por un anuncio||Bid for an ad]]</summary><div data-juego="subasta"></div></details>
+    </div>
   </article>
-  <article class="hoja demo" id="demo-pipeline" data-demo="pipeline" data-vista="ttd">
+  <article class="hoja demo" id="demo-pipeline" data-demo="pipeline" data-vista="ttd" data-cosa="ttd.panel">
     <header><h3>[[Rompe el pipeline||Break the pipeline]]</h3><p>[[Provoca un fallo y mira cómo se encuentra con observabilidad y sin ella. Es una simulación mía, sin datos ni código de la empresa.||Cause a failure and see how it is found with and without observability. This is my own simulation, with no company data or code.]]</p></header>
     <div class="aqui"></div>
   </article>
 </section>
 
 <section id="ey" class="parada" data-vista="ey">
-  <article class="hoja">
+  <article class="hoja" data-cosa="ey.trabajo">
     <header><h2>EY</h2><p class="cargo">[[Summer Intern, AI & Data Center of Excellence||Summer Intern, AI & Data Center of Excellence]]<span>[[verano de 2025 · Madrid||Summer 2025 · Madrid]]</span></p></header>
     <p class="entrada">[[Pipelines de resumen de texto en Python que redujeron a la mitad el tiempo de procesar documentos.||Python text-summarisation pipelines that halved document processing time.]]</p>
     <ul class="hechos">
@@ -118,34 +140,42 @@
       <li>[[Soluciones de IA generativa dentro de un equipo ágil.||Generative AI solutions as part of an agile team.]]</li>
     </ul>
     <p class="con">Python · Docker · Azure · Neo4j</p>
+    <div class="empresa" data-cosa="ey.que">
+      <h3>[[Qué hace EY||What EY does]]</h3>
+      <p>[[Es una de las cuatro grandes firmas de servicios profesionales, las Big Four. Otras empresas la contratan por proyectos: llega un equipo, resuelve el encargo con el cliente y pasa al siguiente.||It is one of the Big Four professional services firms. Other companies hire it project by project: a team comes in, solves the problem with the client and moves on to the next one.]]</p>
+      <dl class="pila areas">
+        <div><dt>[[Auditoría||Assurance]]</dt><dd>[[Revisa que las cuentas de una empresa son de fiar.||Checks that a company's accounts can be trusted.]]</dd></div>
+        <div><dt>[[Consultoría||Consulting]]</dt><dd>[[Tecnología, datos e IA para que el cliente trabaje mejor. Yo estaba en el centro de excelencia de IA y datos.||Technology, data and AI so the client works better. I was in the AI and data centre of excellence.]]</dd></div>
+        <div><dt>[[Fiscal||Tax]]</dt><dd>[[Impuestos y normas de cada país.||Taxes and rules in each country.]]</dd></div>
+        <div><dt>[[Estrategia y transacciones||Strategy and transactions]]</dt><dd>[[Comprar o vender una empresa, o cambiar su rumbo.||Buying or selling a company, or changing its course.]]</dd></div>
+      </dl>
+      <details class="prueba"><summary>[[Convierte un texto en un grafo||Turn a text into a graph]]</summary><div data-juego="grafo"></div></details>
+    </div>
   </article>
 </section>
 
 <section id="arena" class="parada" data-vista="arena">
-  <article class="hoja">
+  <article class="hoja" data-cosa="arena.vortex">
     <header><div class="nom"><h2>Vortex</h2><a class="gh" href="https://github.com/jferreiros/vortex" target="_blank" rel="noopener" aria-label="[[Código de Vortex en GitHub||Vortex code on GitHub]]" title="[[Ver el código en GitHub||View the code on GitHub]]"><svg viewBox="0 0 16 16" aria-hidden="true"><path fill="currentColor" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27s1.36.09 2 .27c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8Z"/></svg></a></div><p class="cargo">[[Ganadora del Prosper track en HackSpain||Prosper track winner at HackSpain]]<span>[[2026||2026]]</span></p></header>
     <p class="entrada">[[Un agente de voz para clínicas que reserva, cambia y cancela citas en llamadas reales, con un panel para seguirlas en directo.||A voice agent for clinics that books, reschedules and cancels appointments over real calls, with a live monitoring dashboard.]]</p>
-    <div class="video" data-video="1qrWvk4LVIQ" data-titulo="Vortex"><button type="button"><img src="/assets/fotos/video-vortex.webp" width="640" height="360" alt="" loading="lazy" decoding="async"><span>[[Ver la demo||Watch the demo]]</span></button></div>
-    <p class="enlaces"><a href="https://youtu.be/1qrWvk4LVIQ" target="_blank" rel="noopener">YouTube</a></p>
-    <h3>[[Código que escribí yo||Code I wrote]]</h3>
-    <!--codigo:vortex-->
+    <div class="video" data-video="1qrWvk4LVIQ" data-titulo="Vortex"><button type="button"><img src="/assets/fotos/portadas/vortex.webp" width="960" height="600" alt="" loading="lazy" decoding="async"><span>[[Ver la demo||Watch the demo]]</span></button></div>
+    <p class="enlaces"><a href="https://youtu.be/1qrWvk4LVIQ" target="_blank" rel="noopener">[[Ver la demo en YouTube||Watch the demo on YouTube]]</a></p>
     <div class="demo-dentro" data-demo="latencia"></div>
     <p class="con">Python · FastAPI · Twilio · ElevenLabs · [[LLM con tool calling||LLM tool calling]]</p>
   </article>
-  <article class="hoja" id="preply" data-vista="arena">
+  <article class="hoja" id="preply" data-vista="arena" data-cosa="arena.preply">
     <header><div class="nom"><h2>Language Progress Tracker</h2><a class="gh" href="https://github.com/centenohugo/Project-Barcelona" target="_blank" rel="noopener" aria-label="[[Código de Language Progress Tracker en GitHub||Language Progress Tracker code on GitHub]]" title="[[Ver el código en GitHub||View the code on GitHub]]"><svg viewBox="0 0 16 16" aria-hidden="true"><path fill="currentColor" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27s1.36.09 2 .27c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8Z"/></svg></a></div><p class="cargo">[[Primer premio del reto de Preply en Project Europe||First prize in the Preply challenge at Project Europe]]<span>[[Barcelona, 2026||Barcelona, 2026]]</span></p></header>
     <p class="entrada">[[Una web que mide cómo mejora un estudiante de idiomas a partir de sus propias clases. La hicimos entre tres.||A web app that measures how a language student improves, using their own lessons. Built in a team of three.]]</p>
-    <div class="video" data-video="6ZqDSOONAcM" data-titulo="Language Progress Tracker"><button type="button"><img src="/assets/fotos/video-lpt.webp" width="640" height="360" alt="" loading="lazy" decoding="async"><span>[[Ver la demo||Watch the demo]]</span></button></div>
-    <p class="enlaces"><a href="https://youtu.be/6ZqDSOONAcM" target="_blank" rel="noopener">YouTube</a></p>
-    <h3>[[Código que escribí yo||Code I wrote]]</h3>
-    <!--codigo:preply-->
+    <div class="video" data-video="6ZqDSOONAcM" data-titulo="Language Progress Tracker"><button type="button"><img src="/assets/fotos/portadas/preply.webp" width="960" height="600" alt="" loading="lazy" decoding="async"><span>[[Ver la demo||Watch the demo]]</span></button></div>
+    <p class="enlaces"><a href="https://youtu.be/6ZqDSOONAcM" target="_blank" rel="noopener">[[Ver la demo en YouTube||Watch the demo on YouTube]]</a></p>
     <p class="con">Python · spaCy · [[niveles CEFR||CEFR levels]]</p>
     <p class="nota">[[¿Buscas equipo para el próximo hackatón? Aporto backend, datos en tiempo real e IA. <a href="#post">Escríbeme</a>.||Building a team for the next hackathon? I bring backend, real-time data and AI. <a href="#post">Write to me</a>.]]</p>
   </article>
 </section>
 
 <section id="lab" class="parada" data-vista="lab">
-  <article class="hoja">
+  <article class="hoja" data-cosa="lab.nexthop">
+    <img class="tapa" src="/assets/fotos/portadas/nexthop.webp" width="960" height="600" alt="[[Maqueta de un barrio con una ruta entre varias paradas||Model of a neighbourhood with a route between several stops]]" loading="lazy" decoding="async">
     <header><div class="nom"><h2>next-hop</h2><span class="gh priv"><svg viewBox="0 0 16 16" aria-hidden="true"><path fill="currentColor" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27s1.36.09 2 .27c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8Z"/></svg>[[privado||private]]</span></div><p class="cargo">[[Planificador de viajes. Lo estamos montando||Travel planner. We're building it now]]<span>[[desde sep 2026||since Sep 2026]]</span></p></header>
     <p class="entrada">[[Convierte una encuesta corta en un itinerario por la ciudad hecho para ti. Lo estoy montando con Marta Sierra en <a href="https://next-hop.eu" target="_blank" rel="noopener">next-hop.eu</a>.||It turns a short survey into a city itinerary made for you. I'm building it with Marta Sierra at <a href="https://next-hop.eu" target="_blank" rel="noopener">next-hop.eu</a>.]]</p>
     <ul class="hechos">
@@ -155,7 +185,8 @@
     <p class="con">Next.js · TypeScript · PostgreSQL · Redis</p>
     <p class="enlaces"><a class="boton" href="https://next-hop.eu" target="_blank" rel="noopener">[[Abrir next-hop.eu||Open next-hop.eu]]</a></p>
   </article>
-  <article class="hoja" id="bidatia" data-vista="lab">
+  <article class="hoja" id="bidatia" data-vista="lab" data-cosa="lab.bidatia">
+    <img class="tapa" src="/assets/fotos/portadas/bidatia.webp" width="960" height="600" alt="[[Barras de datos vigiladas por una lupa, con una marcada en rojo||Data bars watched over by a magnifying glass, one of them marked in red]]" loading="lazy" decoding="async">
     <header><div class="nom"><h2>BiDATiA</h2><span class="gh priv"><svg viewBox="0 0 16 16" aria-hidden="true"><path fill="currentColor" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27s1.36.09 2 .27c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8Z"/></svg>[[privado||private]]</span></div><p class="cargo">[[Sistema de observabilidad de datos||Data observability system]]<span>[[en equipo, UC3M, 2026||team project, UC3M, 2026]]</span></p></header>
     <p class="entrada">[[Vigila los datos de una empresa y contesta tres preguntas: si son correctos, si llega lo que se espera y si están al día.||It watches over a company's data and answers three questions: is it correct, does the expected data arrive and is it up to date?]]</p>
     <a class="informe" href="/bidatia/[[?l=es||]]" target="_blank" rel="noopener"><img src="/assets/fotos/bidatia-[[es||en]].webp" width="800" height="450" alt="" loading="lazy" decoding="async"><span>[[Abrir el informe||Open the report]]</span></a>
@@ -164,32 +195,30 @@
       <li>[[Yo hice las <b>alertas de volumen</b> y los límites de error de cada periodo.||I built the <b>volume alerts</b> and the error limits for each period.]]</li>
       <li>[[Cuando hay pocos datos para opinar, el sistema lo dice.||When there is too little data to judge, the system says so.]]</li>
     </ul>
-    <h3>[[Código que escribí yo||Code I wrote]]</h3>
-    <!--codigo:bidatia-->
     <p class="con">Python · PostgreSQL · Spark</p>
   </article>
   <article class="hoja" id="carrera" data-vista="lab">
     <header><div class="nom"><h2>[[Estrategia de carrera||Race strategy]]</h2><a class="gh" href="https://github.com/criscaballero/race-strategy-sim" target="_blank" rel="noopener" aria-label="[[Código de Race strategy en GitHub||Race strategy code on GitHub]]" title="[[Ver el código en GitHub||View the code on GitHub]]"><svg viewBox="0 0 16 16" aria-hidden="true"><path fill="currentColor" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27s1.36.09 2 .27c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8Z"/></svg></a></div><p class="cargo">[[Simulador con reinforcement learning||Simulator with reinforcement learning]]<span>2025</span></p></header>
     <p class="entrada">[[Un agente (PPO) aprende cuándo apretar, cuándo cuidar el neumático y cuándo parar en boxes, con incertidumbre en cada vuelta.||An agent (PPO) learns when to push, when to look after the tyres and when to pit, with uncertainty on every lap.]]</p>
-    <h3>[[Un vistazo al código||A look at the code]]</h3>
-    <!--codigo:carrera-->
+    <div class="video tapa" data-abre="carrera"><button type="button"><img src="/assets/fotos/portadas/carrera.webp" width="960" height="600" alt="" loading="lazy" decoding="async"><span>[[Correr veinte vueltas||Race twenty laps]]</span></button></div>
+    <p>[[La versión para jugar usa el mismo modelo de coche y de neumático que el repositorio. Uno de tus rivales sigue la mejor estrategia posible.||The playable version uses the same car and tyre model as the repository. One of your rivals follows the best strategy possible.]]</p>
     <p class="con">Python · Gymnasium · Stable-Baselines3 · Streamlit</p>
   </article>
-  <article class="hoja" id="mas-proyectos" data-vista="lab">
+  <article class="hoja ancha" id="mas-proyectos" data-vista="lab">
     <header><h2>[[Más proyectos||More projects]]</h2></header>
-    <ul class="proyectos">
-      <li><h3>[[Base de datos por columnas||Distributed column database]]</h3><p>[[Motor de almacenamiento en Python para consultas analíticas, con MapReduce. Un 50 % más de rendimiento que guardando por filas.||Python storage engine for analytical queries, with MapReduce. 50% better query performance than row storage.]]</p></li>
-      <li><h3>[[Anonimizador de caras||Face anonymizer]]</h3><p>[[Reconoce y oculta una cara a partir de un solo ejemplo, con transfer learning en PyTorch.||Recognises and hides a face from a single example, with transfer learning in PyTorch.]]</p></li>
-      <li><h3>[[Lengua de signos||Sign language]]</h3><p>[[Clasificador de gestos de la mano, con PCA y LDA para reducir dimensiones.||Hand gesture classifier, using PCA and LDA to reduce dimensions.]]</p></li>
-      <li><h3>Plan your adventure</h3><p>[[Web para organizar planes en grupo, con calendario y coordinación. JavaScript, HTML y CSS.||Web app to organise group plans, with calendar and coordination. JavaScript, HTML and CSS.]]</p></li>
-      <li><div class="nom"><h3>[[Esta web||This website]]</h3><a class="gh" href="https://github.com/criscaballero/criscaballero.github.io" target="_blank" rel="noopener" aria-label="[[Código de criscaballero.github.io en GitHub||criscaballero.github.io code on GitHub]]" title="[[Ver el código en GitHub||View the code on GitHub]]"><svg viewBox="0 0 16 16" aria-hidden="true"><path fill="currentColor" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27s1.36.09 2 .27c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8Z"/></svg></a></div><p>[[Una ciudad modelada en Python con Blender y dibujada con three.js, sin frameworks.||A city modelled in Python with Blender and drawn with three.js, no frameworks.]]</p></li>
+    <ul class="proyectos rejilla">
+      <li data-cosa="lab.columnas"><img class="tapa" src="/assets/fotos/portadas/columnas.webp" width="960" height="600" alt="[[Columnas de cubos de colores guardadas en estanterías||Columns of coloured cubes stored on shelves]]" loading="lazy" decoding="async"><h3>[[Base de datos por columnas||Distributed column database]]</h3><p>[[Motor de almacenamiento en Python para consultas analíticas, con MapReduce. Un 50 % más de rendimiento que guardando por filas.||Python storage engine for analytical queries, with MapReduce. 50% better query performance than row storage.]]</p></li>
+      <li data-cosa="lab.caras"><img class="tapa" src="/assets/fotos/portadas/caras.webp" width="960" height="600" alt="[[Una cara tapada con bloques de píxeles||A face hidden behind blocks of pixels]]" loading="lazy" decoding="async"><h3>[[Anonimizador de caras||Face anonymizer]]</h3><p>[[Reconoce y oculta una cara a partir de un solo ejemplo, con transfer learning en PyTorch.||Recognises and hides a face from a single example, with transfer learning in PyTorch.]]</p></li>
+      <li data-cosa="lab.signos"><img class="tapa" src="/assets/fotos/portadas/signos.webp" width="960" height="600" alt="[[Una mano hace un signo rodeada de puntos de colores||A hand making a sign, surrounded by coloured dots]]" loading="lazy" decoding="async"><h3>[[Lengua de signos||Sign language]]</h3><p>[[Clasificador de gestos de la mano, con PCA y LDA para reducir dimensiones.||Hand gesture classifier, using PCA and LDA to reduce dimensions.]]</p></li>
+      <li data-cosa="lab.aventura"><img class="tapa" src="/assets/fotos/portadas/aventura.webp" width="960" height="600" alt="[[Un calendario, un mapa y una mochila||A calendar, a map and a backpack]]" loading="lazy" decoding="async"><h3>Plan your adventure</h3><p>[[Web para organizar planes en grupo, con calendario y coordinación. JavaScript, HTML y CSS.||Web app to organise group plans, with calendar and coordination. JavaScript, HTML and CSS.]]</p></li>
+      <li data-cosa="lab.web"><img class="tapa" src="/assets/fotos/portadas/web.webp" width="960" height="600" alt="[[La ciudad de esta web, en miniatura||This website's city, in miniature]]" loading="lazy" decoding="async"><div class="nom"><h3>[[Esta web||This website]]</h3><a class="gh" href="https://github.com/criscaballero/criscaballero.github.io" target="_blank" rel="noopener" aria-label="[[Código de criscaballero.github.io en GitHub||criscaballero.github.io code on GitHub]]" title="[[Ver el código en GitHub||View the code on GitHub]]"><svg viewBox="0 0 16 16" aria-hidden="true"><path fill="currentColor" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27s1.36.09 2 .27c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8Z"/></svg></a></div><p>[[Una ciudad modelada en Python con Blender y dibujada con three.js, sin frameworks.||A city modelled in Python with Blender and drawn with three.js, no frameworks.]]</p></li>
     </ul>
     <p class="enlaces"><a class="boton claro repo" href="https://github.com/criscaballero" target="_blank" rel="noopener"><svg viewBox="0 0 16 16" width="18" height="18" aria-hidden="true"><path fill="currentColor" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27s1.36.09 2 .27c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8Z"/></svg>[[Mi GitHub||My GitHub]]</a></p>
   </article>
 </section>
 
 <section id="uc3m" class="parada" data-vista="uc3m">
-  <article class="hoja">
+  <article class="hoja" data-cosa="uc3m.titulo">
     <header><h2>[[Universidad Carlos III de Madrid||Universidad Carlos III de Madrid]]</h2><p class="cargo">[[Doble grado en Ciencia de Datos e Ingeniería de Telecomunicación, con minor en Business||Double degree in Data Science & Telecommunication Engineering, with a minor in Business]]<span>[[2022 – jun 2027||2022 – Jun 2027]]</span></p></header>
     <dl class="cifras">
       <div><dt>[[nota media sobre 10||GPA out of 10]]</dt><dd>[[8,56||8.56]]</dd></div>
@@ -198,17 +227,8 @@
     </dl>
     <p>[[Machine learning, redes neuronales, optimización, bases de datos, sistemas distribuidos, sistemas operativos y computación masiva.||Machine learning, neural networks, optimisation, databases, distributed systems, operating systems and massive computing.]]</p>
   </article>
-  <article class="hoja" id="singapur" data-vista="singapur">
-    <header><h2>NTU [[Singapur||Singapore]]</h2><p class="cargo">[[Un curso de intercambio en Electrical & Electronic Engineering||A year of exchange in Electrical & Electronic Engineering]]<span>2024 – 2025</span></p></header>
-    <p>[[Sistemas distribuidos, cloud computing y gestión de datos a gran escala, a 11.000 km de casa.||Distributed systems, cloud computing and large-scale data management, 11,000 km from home.]]</p>
-    <h3>Business Analytics UC3M</h3>
-    <p>[[Como Content Leader coordiné a 10 estudiantes que creaban contenido de analítica y BI, y escribí 9 artículos con Emma Rodríguez. Están en la <a href="#lecturas">biblioteca</a>.||As Content Leader I coordinated 10 students creating analytics and BI content, and wrote 9 articles with Emma Rodríguez. They are in the <a href="#lecturas">library</a>.]]</p>
-  </article>
-</section>
-
-<section id="biblioteca" class="parada" data-vista="biblioteca">
-  <article class="hoja ancha">
-    <header><h2>[[Biblioteca||Library]]</h2><p>[[Las asignaturas de la doble titulación, de primero a quinto, y las del intercambio. El último curso, 2026-27, está en marcha.||The courses in my double degree, from first to fifth year, plus my exchange. The final year, 2026-27, is under way.]]</p></header>
+  <article class="hoja ancha" id="asignaturas" data-vista="uc3m" data-cosa="uc3m.asignaturas">
+    <header><h2>[[Asignaturas||Courses]]</h2><p>[[De primero a quinto. El último curso, 2026-27, está en marcha.||First to fifth year. The final one, 2026-27, is under way.]]</p></header>
     <div class="materias">
       <details open><summary>[[Datos e IA||Data &amp; AI]]<span>12</span></summary><ul><li>[[Introducción a la ciencia de datos||Introduction to Data Science]]</li><li>[[Aprendizaje estadístico||Statistical Learning]]</li><li>[[Machine learning I y II||Machine Learning I &amp; II]]</li><li>[[Aplicaciones del machine learning||Machine Learning Applications]]</li><li>[[Redes neuronales||Neural Networks]]</li><li>[[Modelado predictivo||Predictive Modeling]]</li><li>[[Análisis bayesiano de datos||Bayesian Data Analysis]]</li><li>[[Optimización y analítica||Optimization and Analytics]]</li><li>[[Computación masiva||Massive Computing]]</li><li>[[Audio, vídeo y visión artificial||Audio, Video &amp; Computer Vision]]</li><li>[[Analítica web||Web Analytics]]</li><li>[[Proyecto de ciencia de datos||Data Science Project]]</li></ul></details>
       <details><summary>[[Matemáticas y estadística||Maths &amp; statistics]]<span>7</span></summary><ul><li>[[Cálculo I y II||Calculus I &amp; II]]</li><li>[[Álgebra lineal||Linear Algebra]]</li><li>[[Probabilidad y análisis de datos||Probability and Data Analysis]]</li><li>[[Introducción al modelado estadístico||Introduction to Statistical Modeling]]</li><li>[[Matemática discreta||Discrete Mathematics]]</li><li>[[Matemáticas avanzadas||Advanced Mathematics]]</li><li>[[Métodos numéricos||Numerical Methods]]</li></ul></details>
@@ -216,26 +236,42 @@
       <details><summary>[[Redes y telecomunicación||Networks &amp; telecom]]<span>11</span></summary><ul><li>[[Redes de acceso y medios compartidos||Access Networks and Shared Media]]</li><li>[[Redes y servicios de comunicaciones||Networks and Communication Services]]</li><li>[[Conmutación||Switching]]</li><li>[[Sistemas lineales||Linear Systems]]</li><li>[[Tratamiento estadístico de señales||Statistical Signal Processing]]</li><li>[[Teoría de la comunicación||Communication Theory]]</li><li>[[Comunicaciones digitales||Digital Communications]]</li><li>[[Campos electromagnéticos||Electromagnetic Fields]]</li><li>[[Tecnologías de alta frecuencia||High-Frequency Technologies]]</li><li>[[Sistemas de telecomunicación||Telecommunication Systems]]</li><li>[[Proyectos y regulación de telecomunicaciones||Telecom Projects &amp; Regulation]]</li></ul></details>
       <details><summary>[[Electrónica y física||Electronics &amp; physics]]<span>7</span></summary><ul><li>[[Física||Physics]]</li><li>[[Sistemas y circuitos||Systems and Circuits]]</li><li>[[Electrónica digital||Digital Electronics]]</li><li>[[Componentes y circuitos electrónicos||Electronic Components and Circuits]]</li><li>[[Sistemas electrónicos||Electronic Systems]]</li><li>[[Circuitos integrados y microelectrónica||Integrated Circuits and Microelectronics]]</li><li>[[Fotónica||Photonics]]</li></ul></details>
       <details><summary>[[Empresa y habilidades||Business &amp; skills]]<span>5</span></summary><ul><li>[[Introducción a la empresa||Introduction to Business]]</li><li>[[Aspectos legales y éticos de los datos||Legal &amp; Ethical Aspects of Data]]</li><li>[[Habilidades: humanidades||Skills: Humanities]]</li><li>[[Búsqueda y uso de la información||Information Skills]]</li><li>[[Habilidades profesionales||Interpersonal Professional Skills]]</li></ul></details>
-      <details><summary>[[Intercambio en NTU, Singapur||Exchange at NTU, Singapore]]<span>3</span></summary><ul><li>[[Sistemas distribuidos||Distributed systems]]</li><li>Cloud computing</li><li>[[Gestión de datos a gran escala||Large-scale data management]]</li></ul></details>
     </div>
   </article>
-  <article class="hoja" id="lecturas" data-vista="biblioteca">
-    <header><h2>[[Lecturas||Reading]]</h2></header>
-    <h3>[[Artículos que me han gustado||Articles I enjoyed]]</h3>
-    <ul class="lecturas" data-lecturas><li class="vacia">[[Estoy eligiendo cuáles poner en esta estantería.||I'm choosing which ones go on this shelf.]]</li></ul>
-    <h3>[[Los que he escrito yo||Ones I wrote]]</h3>
-    <p>[[Nueve artículos sobre datos y empresa para Business Analytics UC3M, con Emma Rodríguez.||Nine articles on data and business for Business Analytics UC3M, with Emma Rodríguez. In Spanish.]]</p>
-    <ul class="lecturas">
-      <li><a href="https://bauc3m.com/la-evolucion-y-el-futuro-de-los-roles-en-data-science/" target="_blank" rel="noopener" lang="es">La evolución y el futuro de los roles en Data Science</a></li>
-      <li><a href="https://bauc3m.com/la-consultoria-estrategica-un-dia-en-oliver-wyman/" target="_blank" rel="noopener" lang="es">La consultoría estratégica: un día en Oliver Wyman</a></li>
-      <li><a href="https://bauc3m.com/fintech-reinventando-el-mundo-de-las-finanzas" target="_blank" rel="noopener" lang="es">FinTech: reinventando el mundo de las finanzas</a></li>
-      <li><a href="https://bauc3m.com/la-etica-en-el-uso-de-datos-responsabilidad-en-la-era-digital" target="_blank" rel="noopener" lang="es">La ética en el uso de datos</a></li>
-      <li><a href="https://bauc3m.com/analisis-empresarial-sin-datos-masivos-gracias-a-la-ia/" target="_blank" rel="noopener" lang="es">Análisis empresarial sin datos masivos gracias a la IA</a></li>
-      <li><a href="https://bauc3m.com/del-servidor-a-la-nube-la-revolucion-de-cloud-computing/" target="_blank" rel="noopener" lang="es">Del servidor a la nube: la revolución del Cloud Computing</a></li>
-      <li><a href="https://bauc3m.com/la-personalizacion-de-los-productos-financieros/" target="_blank" rel="noopener" lang="es">La personalización de los productos financieros</a></li>
-      <li><a href="https://bauc3m.com/sports-data-campus-conexion-entre-los-datos-y-el-mundo-deportivo/" target="_blank" rel="noopener" lang="es">Sports Data Campus: los datos en el mundo deportivo</a></li>
-      <li><a href="https://bauc3m.com/startups-y-datos/" target="_blank" rel="noopener" lang="es">Startups y datos: la pareja perfecta</a></li>
+  <article class="hoja" id="singapur" data-vista="singapur" data-cosa="singapur.cursos singapur.intercambio">
+    <header><h2>NTU [[Singapur||Singapore]]</h2><p class="cargo">[[Un curso de intercambio en Electrical & Electronic Engineering||A year of exchange in Electrical & Electronic Engineering]]<span>2024 – 2025</span></p></header>
+    <p class="entrada">[[Un curso entero a 11.000 km de casa.||A whole year, 11,000 km from home.]]</p>
+    <h3>[[Lo que estudié allí||What I studied there]]</h3>
+    <ul class="hechos">
+      <li>[[Sistemas distribuidos||Distributed systems]]</li>
+      <li>Cloud computing</li>
+      <li>[[Gestión de datos a gran escala||Large-scale data management]]</li>
     </ul>
+  </article>
+</section>
+
+<section id="biblioteca" class="parada" data-vista="biblioteca">
+  <article class="hoja ancha" id="lecturas" data-cosa="biblioteca.articulos">
+    <header><h2>[[Biblioteca||Library]]</h2><p>[[Nueve artículos sobre datos y empresa que escribí con Emma Rodríguez para el blog de Business Analytics UC3M.||Nine articles on data and business I wrote with Emma Rodríguez for the Business Analytics UC3M blog. They are in Spanish.]]</p></header>
+    <ul class="libros">
+      <li><a href="https://bauc3m.com/la-evolucion-y-el-futuro-de-los-roles-en-data-science/" target="_blank" rel="noopener" lang="es"><b>La evolución y el futuro de los roles en Data Science</b><span>bauc3m.com</span></a></li>
+      <li><a href="https://bauc3m.com/la-consultoria-estrategica-un-dia-en-oliver-wyman/" target="_blank" rel="noopener" lang="es"><b>La consultoría estratégica: un día en Oliver Wyman</b><span>bauc3m.com</span></a></li>
+      <li><a href="https://bauc3m.com/fintech-reinventando-el-mundo-de-las-finanzas" target="_blank" rel="noopener" lang="es"><b>FinTech: reinventando el mundo de las finanzas</b><span>bauc3m.com</span></a></li>
+      <li><a href="https://bauc3m.com/la-etica-en-el-uso-de-datos-responsabilidad-en-la-era-digital" target="_blank" rel="noopener" lang="es"><b>La ética en el uso de datos</b><span>bauc3m.com</span></a></li>
+      <li><a href="https://bauc3m.com/analisis-empresarial-sin-datos-masivos-gracias-a-la-ia/" target="_blank" rel="noopener" lang="es"><b>Análisis empresarial sin datos masivos gracias a la IA</b><span>bauc3m.com</span></a></li>
+      <li><a href="https://bauc3m.com/del-servidor-a-la-nube-la-revolucion-de-cloud-computing/" target="_blank" rel="noopener" lang="es"><b>Del servidor a la nube: la revolución del Cloud Computing</b><span>bauc3m.com</span></a></li>
+      <li><a href="https://bauc3m.com/la-personalizacion-de-los-productos-financieros/" target="_blank" rel="noopener" lang="es"><b>La personalización de los productos financieros</b><span>bauc3m.com</span></a></li>
+      <li><a href="https://bauc3m.com/sports-data-campus-conexion-entre-los-datos-y-el-mundo-deportivo/" target="_blank" rel="noopener" lang="es"><b>Sports Data Campus: los datos en el mundo deportivo</b><span>bauc3m.com</span></a></li>
+      <li><a href="https://bauc3m.com/startups-y-datos/" target="_blank" rel="noopener" lang="es"><b>Startups y datos: la pareja perfecta</b><span>bauc3m.com</span></a></li>
+    </ul>
+    <div class="empresa" data-cosa="biblioteca.revista uc3m.club">
+      <h3>Business Analytics UC3M</h3>
+      <p>[[Es la asociación de estudiantes de la UC3M que acerca los datos a la empresa. Fui su Content Leader: coordiné a 10 estudiantes que creaban contenido de analítica y BI.||It is the UC3M student association that brings data and business together. I was its Content Leader, coordinating 10 students who created analytics and BI content.]]</p>
+    </div>
+    <div data-estanteria hidden>
+      <h3>[[Artículos que me han gustado||Articles I enjoyed]]</h3>
+      <ul class="lecturas" data-lecturas></ul>
+    </div>
   </article>
 </section>
 
@@ -256,7 +292,7 @@
 </section>
 
 <section id="range" class="parada" data-vista="hobbies">
-  <article class="hoja">
+  <article class="hoja" data-cosa="range.cartel">
     <header><h2>[[Tiro olímpico||Olympic shooting]]</h2></header>
     <p class="entrada">[[Soy deportista de alto rendimiento en tiro olímpico en la Comunidad de Madrid. De ahí me llevo foco, precisión y calma cuando hay presión.||I'm a high-performance athlete in Olympic shooting in the Madrid region. It gives me focus, precision and calm under pressure.]]</p>
     <div class="aqui" data-juego="tiro"></div>
@@ -273,9 +309,9 @@
 </section>
 
 <section id="post" class="parada ultima" data-vista="post">
-  <article class="hoja">
+  <article class="hoja" data-cosa="post.carta">
     <header><h2>[[Hablemos||Let's talk]]</h2><p>[[Para un puesto, un proyecto o el próximo hackatón.||About a role, a project or the next hackathon.]]</p></header>
-    <form id="carta" action="https://formsubmit.co/cristina.caballero.rivas@gmail.com" method="post">
+    <form id="carta" class="carta" action="https://formsubmit.co/cristina.caballero.rivas@gmail.com" method="post">
       <div class="dos"><label>[[Tu nombre||Your name]]<input name="nombre" autocomplete="name" maxlength="120"></label>
       <label>[[Tu correo||Your email]]<input name="email" type="email" autocomplete="email" maxlength="160"></label></div>
       <label>[[Asunto||Subject]]<input name="asunto" maxlength="160"></label>
@@ -283,14 +319,17 @@
       <input class="miel" name="_honey" tabindex="-1" autocomplete="off" aria-hidden="true">
       <div class="acciones"><button class="boton" type="submit">[[Enviar mensaje||Send message]]</button><p class="estado" role="status"></p></div>
     </form>
-    <p class="directo"><a href="mailto:cristina.caballero.rivas@gmail.com">cristina.caballero.rivas@gmail.com</a><button type="button" class="mini" data-copiar="cristina.caballero.rivas@gmail.com">[[Copiar||Copy]]</button></p>
-    <p class="enlaces"><a href="https://linkedin.com/in/cristina-caballero-rivas" target="_blank" rel="me noopener">LinkedIn</a><a href="https://github.com/criscaballero" target="_blank" rel="me noopener">GitHub</a><a href="/[[cv-es||cv-en]].pdf" download="Cristina-Caballero-CV-[[ES||EN]].pdf">[[CV en PDF||CV (PDF)]]</a></p>
+    <div data-cosa="post.enlaces post.cv">
+      <h3>[[También estoy aquí||You can also find me here]]</h3>
+      <p class="directo"><a href="mailto:cristina.caballero.rivas@gmail.com">cristina.caballero.rivas@gmail.com</a><button type="button" class="mini" data-copiar="cristina.caballero.rivas@gmail.com">[[Copiar||Copy]]</button></p>
+      <p class="enlaces"><a class="boton claro" href="/cv-es.pdf" download="Cristina-Caballero-CV-ES.pdf">[[CV en español||CV in Spanish]]</a><a class="boton claro" href="/cv-en.pdf" download="Cristina-Caballero-CV-EN.pdf">[[CV en inglés||CV in English]]</a><a href="https://linkedin.com/in/cristina-caballero-rivas" target="_blank" rel="me noopener">LinkedIn</a><a href="https://github.com/criscaballero" target="_blank" rel="me noopener">GitHub</a></p>
+    </div>
   </article>
 </section>
 </main>
 
 <footer class="pie">
-  <p>[[Ciudad modelada e iluminada para esta web, sin plantillas. Funciona sin cookies ni rastreadores.||A city modelled and lit for this site, no templates. No cookies, no trackers.]]</p>
+  <p>[[Ciudad modelada e iluminada para esta web, sin plantillas. Funciona sin cookies ni rastreadores. Las personas salen de <a href="https://github.com/microsoft/Microsoft-Rocketbox" target="_blank" rel="noopener">Microsoft Rocketbox</a>.||A city modelled and lit for this site, no templates. No cookies, no trackers. The people come from <a href="https://github.com/microsoft/Microsoft-Rocketbox" target="_blank" rel="noopener">Microsoft Rocketbox</a>.]]</p>
   <p><button type="button" class="mini" data-pausa>[[Pausar el movimiento||Pause motion]]</button></p>
 </footer>
 </body>

@@ -88,15 +88,13 @@ export function creaCosas(J) {
     { x: w.datos.info.noria[0], z: 62.5, r: 5, y: 4, txt: t('Subir a la noria', 'Ride the wheel'), haz: noria },
     { x: 129, z: 42, r: 5, y: 5, txt: t('Subir al globo', 'Ride the balloon'), haz: globo, si: () => bajaGlobo < 1 },
     { x: 101.4, z: 135.6, r: 4.6, y: 4, txt: t('Subir al faro', 'Climb the lighthouse'), haz: faro },
-    { x: -65.8, z: 23.8, r: 3.4, y: 4.4, txt: t('Entrar en la biblioteca', 'Enter the library'), haz: () => J.biblioteca() },
-    { x: -62.2, z: 41, r: 2.2, y: 3.2, txt: t('Mirar qué hay para leer', 'See what there is to read'), haz: () => J.biblioteca('lecturas') },
     { x: -64, z: 76, r: 3.6, y: 4.2, txt: t('Jugar al buscaminas', 'Play Minesweeper'), haz: () => J.juego('minas') },
     { x: -137, z: 59.6, r: 6, y: 3.6, txt: t('Tirar diez tiros', 'Shoot ten shots'), haz: () => J.juego('tiro') },
-    { x: 28.4, z: 119, r: 3.4, y: 4, txt: t('Escribirme', 'Write to me'), haz: () => J.salir('post') },
-    ...(w.datos.inst.banco || []).map(b => ({ x: b[0], z: b[2], r: 1.5, y: 0, txt: t('Sentarse', 'Sit down'), haz: () => banco(b), menos: .8 })),
+    { x: -116, z: 62.4, r: 2.6, y: 2.6, txt: t('Leer el cartel', 'Read the sign'), haz: () => { J.capta('range', true); J.lee('range.cartel'); } },
+    ...(w.datos.inst.banco || []).filter((_, i) => !w.ocupados.has(i)).map(b => ({ x: b[0], z: b[2], r: 1.5, y: 0, txt: t('Sentarse', 'Sit down'), haz: () => banco(b), menos: .8 })),
   ];
   const moviles = [
-    { get x() { return coche.pos.x; }, get z() { return coche.pos.z; }, r: 3.1, txt: t('Subir al coche', 'Get in the car'), haz: () => J.pon('coche') },
+    { get x() { return (this.o = coche.cerca(yo.pos.x, yo.pos.z, 3.1)) ? (this.o.pos || this.o).x : 1e6; }, get z() { return this.o ? (this.o.pos || this.o).z : 1e6; }, r: 3.1, get txt() { return this.o === coche ? t('Subir al coche', 'Get in the car') : t('Subir a este coche', 'Get in this car'); }, haz() { const o = coche.cerca(yo.pos.x, yo.pos.z, 3.1); if (o && o !== coche) coche.coge(o); J.pon('coche', false); } },
     { get x() { return perro.pos.x; }, get z() { return perro.pos.z; }, r: 1.9, menos: .5, txt: t('Acariciar al perro', 'Pet the dog'), si: () => !perro.lleva && !lanzada && (!perro.amigo || caricias < 1), haz: () => { caricias = 14; perro.salto = 1.1; pita([700, 940]); if (!perro.amigo) { perro.amigo = true; avisa(t('Te sigue. Si chutas una pelota, te la trae.', 'It follows you now. Kick a ball and it will fetch it.'), 5); } } },
     ...balones.map(b => ({ get x() { return b.p.x; }, get z() { return b.p.z; }, r: 1.7, txt: t('Chutar', 'Kick'), si: () => !b.en && b.v.length() < 3, haz: () => patada(b) })),
   ]; let caricias = 0;

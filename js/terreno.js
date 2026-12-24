@@ -14,6 +14,12 @@ export async function creaTerreno(raiz) {
   // punto libre más cercano, buscando en espiral
   function cerca(x, z, r = .4, prueba) { for (let d = 0; d < 60; d += .5) for (let i = 0, n = Math.max(1, Math.ceil(d * 6)); i < n; i++) { const a = i / n * Math.PI * 2, X = x + Math.cos(a) * d, Z = z + Math.sin(a) * d; if (!choca(X, Z, r) && (!prueba || prueba(X, Z))) return [X, Z]; } return [x, z]; }
 
+  // distancia (en metros) al obstáculo más cercano, negativa dentro de él: sirve para que el coche resbale por las paredes
+  const dis = new Float32Array(N); { const a = new Float32Array(N), b = new Float32Array(N); for (let i = 0; i < N; i++) { const o = pas[i] > 127; a[i] = o ? 0 : 1e6; b[i] = o ? 1e6 : 0; }
+    for (const d of [a, b]) { for (let j = 0; j < H; j++) for (let i = 0; i < W; i++) { const k = j * W + i; let v = d[k]; if (v) { if (i) v = Math.min(v, d[k - 1] + 1); if (j) { v = Math.min(v, d[k - W] + 1); if (i) v = Math.min(v, d[k - W - 1] + 1.4142); if (i < W - 1) v = Math.min(v, d[k - W + 1] + 1.4142); } d[k] = v; } } for (let j = H - 1; j >= 0; j--) for (let i = W - 1; i >= 0; i--) { const k = j * W + i; let v = d[k]; if (v) { if (i < W - 1) v = Math.min(v, d[k + 1] + 1); if (j < H - 1) { v = Math.min(v, d[k + W] + 1); if (i < W - 1) v = Math.min(v, d[k + W + 1] + 1.4142); if (i) v = Math.min(v, d[k + W - 1] + 1.4142); } d[k] = v; } } }
+    for (let i = 0; i < N; i++) dis[i] = (a[i] - b[i]) * E * .97 + (a[i] ? -E / 2 : E / 2); }
+  function lejos(x, z) { const u = clamp((x - X0) / E - .5, 0, W - 1.001), v = clamp((z - Z0) / E - .5, 0, H - 1.001), i = Math.floor(u), j = Math.floor(v), a = u - i, b = v - j, k = j * W + i; return (dis[k] * (1 - a) + dis[k + 1] * a) * (1 - b) + (dis[k + W] * (1 - a) + dis[k + W + 1] * a) * b; }
+
   // ---------- rutas: A* sobre una rejilla de 1 m ----------
   const w = W / 2, h = H / 2, n = w * h, base = { pie: new Float32Array(n), coche: new Float32Array(n) };
   { const lib = new Uint8Array(n); for (let j = 0; j < h; j++) for (let i = 0; i < w; i++) { let b = 0, r = 0; for (const [a, c] of [[0, 0], [1, 0], [0, 1], [1, 1]]) { const p = pas[(j * 2 + c) * W + i * 2 + a]; if (p > 127) b++; if (p & 64) r++; } lib[j * w + i] = b ? 0 : r > 1 ? 2 : 1; }
@@ -33,5 +39,5 @@ export async function creaTerreno(raiz) {
   }
   // coches aparcados: la ruta en coche los esquiva
   function evita(L) { for (const o of L) for (let y = -4; y <= 4; y++) for (let x = -4; x <= 4; x++) { const X = o.x + x, Z = o.z + y, c = Math.cos(o.r), s = Math.sin(o.r), a = Math.abs(x * c - y * s), b = Math.abs(x * s + y * c), k = Math.floor(Z - Z0) * w + Math.floor(X - X0); if (base.coche[k] && a < 4 && b < 2.9) base.coche[k] = a < 3.2 && b < 1.9 ? 0 : base.coche[k] + 5; } }
-  return { evita, suelo, bloq, macizo, calzada, choca, sol, cerca, ruta, W, H, E, X0, Z0, pas, alt };
+  return { evita, lejos, suelo, bloq, macizo, calzada, choca, sol, cerca, ruta, W, H, E, X0, Z0, pas, alt };
 }

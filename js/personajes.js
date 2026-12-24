@@ -1,4 +1,4 @@
-// Quien pasea por la ciudad y el perro que se apunta: esqueletos sencillos movidos por código.
+// El perro que se apunta al paseo, la luz de lo que se mueve y su sombra de contacto.
 import * as THREE from 'three';
 
 const mezcla = (a, b, k) => a + (b - a) * k, clamp = (x, a, b) => Math.min(b, Math.max(a, x)), PI = Math.PI;
@@ -11,28 +11,6 @@ export function iluminar(w, tr, mat, x, z, y, dt) {
 }
 // mancha de contacto bajo lo que se mueve
 export function mancha(w, ancho, largo, op = .5) { const g = new THREE.PlaneGeometry(largo, ancho); g.rotateX(-PI / 2); const m = new THREE.Mesh(g, new THREE.MeshBasicMaterial({ map: w.halo, color: 0x000000, transparent: true, opacity: op, depthWrite: false, polygonOffset: true, polygonOffsetFactor: -3, polygonOffsetUnits: -4 })); m.material.alphaMap = null; m.material.onBeforeCompile = s => { s.fragmentShader = s.fragmentShader.replace('#include <map_fragment>', 'float k_ = texture2D(map, vMapUv).a; diffuseColor = vec4(vec3(0.0), smoothstep(0.0, 0.55, k_)*opacity);'); }; m.renderOrder = 3; w.movs.add(m); return m; }
-
-export function creaPersona(w, tr) {
-  const mat = w.sitio(), g = new THREE.Group(), pel = new THREE.Group(), P = n => { const q = new THREE.Group(); for (const p in w.protos[n]) q.add(new THREE.Mesh(w.protos[n][p], mat)); return q; }, cuerpo = P('yo_cuerpo'), brazos = [], muslos = [], piernas = []; pel.add(cuerpo);
-  for (const s of [-1, 1]) { const b = P('yo_brazo'); b.position.set(-.005, .435, s * .178); b.rotation.x = -s * .09; cuerpo.add(b); brazos.push(b); const m = P('yo_muslo'); m.position.set(0, 0, s * .082); pel.add(m); muslos.push(m); const p = P('yo_pierna'); p.position.set(0, -.43, 0); m.add(p); piernas.push(p); }
-  g.add(pel); g.scale.setScalar(1.02); w.movs.add(g); const som = mancha(w, .95, .95, .55); let f = 0, sen = 0, aire = 0, inc = 0, vel = 0;
-  // helado de la heladería
-  const cono = new THREE.Group(); cono.add(new THREE.Mesh(w.pinta(new THREE.ConeGeometry(.035, .13, 12).rotateX(PI), '#c98a48', .8), mat)); for (const [y, c, r] of [[.075, '#ff9ec4', .045], [.13, '#ffe08a', .036]]) { const b = new THREE.Mesh(w.pinta(new THREE.SphereGeometry(r, 14, 10), c, .5), mat); b.position.y = y; cono.add(b); } cono.position.set(.1, -.53, 0); cono.rotation.z = -PI / 2; cono.visible = false; brazos[1].add(cono); let hel = 0;
-  const api = {
-    g, pel, mat, som, cono, sentada: false, recta: false, brazosArriba: 0, saluda: 0,
-    helado(s) { hel = s; cono.visible = s > 0; },
-    // v = velocidad en m/s, enAire = está saltando, y0 = altura del suelo bajo los pies
-    anima(dt, v, enAire, y0) {
-      vel = mezcla(vel, v, 1 - Math.exp(-dt * 10)); const cor = clamp((vel - 3.6) / 3.4, 0, 1), an = clamp(vel / 1.6, 0, 1), paso = mezcla(1.36, 2.5, cor); f += vel * dt / paso * PI * 2; const k = 1 - Math.exp(-dt * 11); sen = mezcla(sen, api.sentada ? 1 : 0, k); aire = mezcla(aire, enAire ? 1 : 0, k); if (hel > 0 && (hel -= dt) <= 0) cono.visible = false;
-      const A = mezcla(.5, .92, cor) * an * (1 - sen), T = w.t;
-      [0, 1].forEach(i => { const h = f + i * PI, s = Math.sin(h), c = Math.cos(h); let m = s * A + cor * .16 * an, r = (.12 + Math.max(0, c) * mezcla(.95, 1.75, cor)) * an + .03; m = mezcla(m, i ? .75 : -.1, aire); r = mezcla(r, i ? 1.25 : .5, aire); m = mezcla(m, PI / 2 - .06, sen); r = mezcla(r, (api.recta ? .12 : 1.42) + Math.sin(T * 1.3 + i) * .05, sen); muslos[i].rotation.z = m; piernas[i].rotation.z = -r;
-        let b = -s * A * .85, o = .09; const ag = i === 1 && hel > 0; if (cor > .02 || ag) b += cor * .15; if (sen > .01) b = mezcla(b, .55, sen); if (api.brazosArriba) { b = mezcla(b, 1.25, api.brazosArriba); } if (ag) { b = 1.25; } brazos[i].rotation.z = b; if (i === 1 && api.saluda > 0) { brazos[i].rotation.z = 2.75; o = -.35 + Math.sin(T * 11) * .28; } brazos[i].rotation.x = (i ? -1 : 1) * o; });
-      if (api.saluda > 0) api.saluda -= dt; inc = mezcla(inc, -(.03 + cor * .2) * an, k); cuerpo.rotation.set(Math.sin(f) * .025 * an, Math.sin(f) * .1 * an, inc * (1 - sen) + Math.sin(T * 1.6) * .006); pel.position.y = mezcla(.905 + (Math.abs(Math.cos(f)) - .62) * mezcla(.035, .1, cor) * an - .008, .12, sen); som.position.set(g.position.x, y0 + .03, g.position.z); const al = g.position.y - y0; som.visible = g.visible && al < 5 && al > -.6; som.scale.setScalar(1 + al * .3); som.material.opacity = .55 / (1 + al * 1.6);
-    },
-    ve(b) { g.visible = b; som.visible = b; }, quita() { w.movs.remove(g, som); },
-  };
-  return api;
-}
 
 export function creaPerro(w, tr) {
   const mat = w.sitio(), g = new THREE.Group(), P = n => { const q = new THREE.Group(); for (const p in w.protos[n]) q.add(new THREE.Mesh(w.protos[n][p], mat)); return q; }, cu = P('perro'), rabo = P('perro_rabo'), patas = []; rabo.position.set(-.38, .47, 0); cu.add(rabo); g.add(cu);

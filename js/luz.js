@@ -11,6 +11,8 @@ export const HORAS = {
   atardecer: { sol: sol(250, 9.5), solCol: v(4.2, 2.1, .92), amb: v(.30, .29, .36), rebote: v(.22, .17, .14), cenit: v(.060, .110, .34), horiz: v(.50, .30, .34), horizSol: v(1.7, .62, .17), halo: v(2.8, 1.2, .36), agua: v(.010, .036, .075), orilla: v(.07, .17, .20), exp: .80, contr: .75, sat: 1.8, dina: 1.6, noche: .5, bloom: .3, niebla: .0008, nubes: 1 },
   noche: { sol: sol(140, 38), solCol: v(.04, .052, .075), amb: v(.040, .056, .105), rebote: v(.03, .03, .035), cenit: v(.0055, .010, .032), horiz: v(.045, .062, .125), horizSol: v(.075, .085, .15), halo: v(.06, .07, .11), agua: v(.002, .009, .018), orilla: v(.008, .03, .04), exp: 1.12, contr: .55, sat: 1.3, dina: 1.7, noche: 1, bloom: .5, niebla: .0007, nubes: .35 },
 };
+// dentro de los edificios: luz de techo suave
+HORAS.sala = { ...HORAS.dia, sol: v(-.3, .82, .48).normalize(), solCol: v(1.75, 1.66, 1.5), amb: v(.36, .36, .36), rebote: v(.22, .2, .18), exp: 1.02, bloom: .16, sat: .9, niebla: 0, dina: 1 };
 const CLAVES = Object.keys(HORAS.dia);
 
 export const U = { uT: { value: 0 }, uCerca: { value: 0 }, uMezcla: { value: 0 }, uMacro: { value: null }, uCostaTex: { value: null }, uAguaN: { value: null }, uReflejo: { value: null }, uReflejoM: { value: new THREE.Matrix4() }, uHayReflejo: { value: 0 }, uFaro: { value: v(0, 0, 0) } };
@@ -130,6 +132,35 @@ export function matUtil(luz, extra = '') {
   };
   m.customProgramCacheKey = () => 'util' + luz + extra;
   return m;
+}
+
+// ---------- personas: malla con esqueleto; las matrices de los huesos van en una textura (3 téxeles por hueso, una fila por cuadro) ----------
+// varios: muchas a la vez, cada una con su animación (aAnim = fila inicial, cuadros, cuadros por segundo, fase)
+export function matGente(mapa, huesos, { varios = false, normales = null, pesos = 4, doble = false } = {}) {
+  const m = new THREE.MeshStandardMaterial({ map: mapa, normalMap: normales, roughness: .72, metalness: 0, alphaTest: .42, side: doble ? THREE.DoubleSide : THREE.FrontSide }); m.userData.huesos = { value: huesos }; if (!varios) m.userData.sitio = { value: new THREE.Vector4(1, 1, 1, .15) };
+  m.onBeforeCompile = sh => {
+    base(sh); sh.uniforms.uHuesos = m.userData.huesos; if (!varios) sh.uniforms.uSitio = m.userData.sitio;
+    sh.vertexShader = sh.vertexShader.replace('#include <common>', /* glsl */`#include <common>
+      uniform highp sampler2D uHuesos; attribute vec4 aSi, aSw; varying vec4 vLuz; ${varios ? 'attribute vec4 aLuz, aAnim; uniform float uT;' : 'uniform vec4 uSitio;'}`)
+      .replace('#include <beginnormal_vertex>', /* glsl */`
+        vec4 h0 = vec4(0.0), h1 = vec4(0.0), h2 = vec4(0.0);
+        { ${varios ? 'float cq = mod(uT*aAnim.z + aAnim.w, aAnim.y), cc = floor(cq); int f0 = int(aAnim.x + cc + 0.5), f1 = int(aAnim.x + mod(cc + 1.0, aAnim.y) + 0.5); float kf = cq - cc;' : 'const int f0 = 0;'}
+          for (int i = 0; i < ${pesos}; i++) { float p = aSw[i]; if (p <= 0.0) continue; int b = int(aSi[i] + 0.5)*3;
+            ${varios ? 'h0 += p*mix(texelFetch(uHuesos, ivec2(b, f0), 0), texelFetch(uHuesos, ivec2(b, f1), 0), kf); h1 += p*mix(texelFetch(uHuesos, ivec2(b + 1, f0), 0), texelFetch(uHuesos, ivec2(b + 1, f1), 0), kf); h2 += p*mix(texelFetch(uHuesos, ivec2(b + 2, f0), 0), texelFetch(uHuesos, ivec2(b + 2, f1), 0), kf);'
+      : 'h0 += p*texelFetch(uHuesos, ivec2(b, f0), 0); h1 += p*texelFetch(uHuesos, ivec2(b + 1, f0), 0); h2 += p*texelFetch(uHuesos, ivec2(b + 2, f0), 0);'} }
+          float su = ${['', 'aSw.x', 'aSw.x + aSw.y', 'aSw.x + aSw.y + aSw.z', 'aSw.x + aSw.y + aSw.z + aSw.w'][pesos]}; su = max(su, 0.01); h0 /= su; h1 /= su; h2 /= su; }
+        vec3 objectNormal = vec3(dot(h0.xyz, normal), dot(h1.xyz, normal), dot(h2.xyz, normal)); { float ln = length(objectNormal); objectNormal = ln > 0.05 ? objectNormal/ln : vec3(0.0, 1.0, 0.0); }`)
+      .replace('#include <begin_vertex>', 'vec4 p4 = vec4(position, 1.0); vec3 transformed = vec3(dot(h0, p4), dot(h1, p4), dot(h2, p4)); vLuz = ' + (varios ? 'aLuz' : 'uSitio') + ';');
+    sh.fragmentShader = sh.fragmentShader.replace('//@propio', /* glsl */`
+      varying vec4 vLuz; uniform float uCerca; float oclEsp;
+      vec3 irradianciaPropia(vec3 nv){ vec3 n = inverseTransformDirection(nv, viewMatrix); float d = max((dot(n, u_sol) + 0.18)/1.18, 0.0);
+        float vis = mix(vLuz.x, vLuz.y, smoothstep(0.0, 0.5, u_noche)); vis = mix(vis, 1.0, smoothstep(0.7, 1.0, u_noche)); oclEsp = vLuz.z*0.55;
+        return u_dina*(u_solCol*d*vis*0.92 + PI*vLuz.z*mix(u_rebote, u_amb, 0.5 + 0.5*n.y)*1.08 + vec3(1.0,.72,.46)*vLuz.w*u_noche*2.6); }`)
+      .replace('#include <map_fragment>', /* glsl */`#include <map_fragment>
+        ${varios ? '{ float dc = distance(cameraPosition, vMundo), lc = uCerca*0.72; if (dc < lc && fract(52.9829189*fract(dot(gl_FragCoord.xy, vec2(0.06711056, 0.00583715)))) > smoothstep(lc*0.4, lc, dc)) discard; }' : ''}`)
+      .replace('#include <lights_fragment_maps>', luzPropia);
+  };
+  m.customProgramCacheKey = () => 'gente' + varios + pesos + !!normales + doble; return m;
 }
 
 // ---------- follaje ----------

@@ -3,6 +3,7 @@ import * as THREE from 'three';
 import { GLTFLoader } from './vendor/loaders/GLTFLoader.js';
 import { MeshoptDecoder } from './vendor/libs/meshopt_decoder.module.js';
 import { U, HORAS, mezclarHoras, matFijo, matUtil, matHoja, crearCielo, crearAgua, NIVEL } from './luz.js';
+import { creaGente } from './gente.js';
 
 const RAIZ = new URL('../assets/mundo/', import.meta.url).href;
 const TAU = Math.PI * 2, lerp = (a, b, t) => a + (b - a) * t, clamp = (x, a, b) => Math.min(b, Math.max(a, x)), suave = t => t * t * (3 - 2 * t);
@@ -25,15 +26,16 @@ export const VISTAS = {
 // Lugares: centro para etiquetas, radio en el que el dron capta la señal, punto de llegada del piloto automático
 // y puerta (x, z) a la que se llega a pie o en coche.
 export const LUGARES = {
-  uc3m:    { c: [-65, 27, -32], r: 34, ir: [-60, 19, 8], mira: [-65, 8, -30], puerta: [-61.4, -11.8] },
-  biblioteca: { c: [-66, 20, 14], r: 24, ir: [-64, 13, 52], mira: [-66, 5, 20], puerta: [-65.8, 25.4] },
-  ttd:     { c: [-4, 64, -30], r: 30, ir: [14, 22, 14], mira: [-4, 26, -30], puerta: [-4, -15.6] },
-  ey:      { c: [74, 86, -30], r: 30, ir: [46, 32, 26], mira: [74, 34, -30], puerta: [74.5, -9.8] },
+  uc3m:    { c: [-65, 27, -32], r: 34, ir: [-60, 19, 8], mira: [-65, 8, -30], puerta: [-65.3, -21.7] },
+  singapur: { c: [-128, 25, -34], r: 30, ir: [-96, 21, 12], mira: [-128, 11, -30], puerta: [-126.3, -21.5] },
+  biblioteca: { c: [-66, 20, 14], r: 24, ir: [-64, 13, 52], mira: [-66, 5, 20], puerta: [-65.8, 22.4] },
+  ttd:     { c: [-4, 64, -30], r: 30, ir: [14, 22, 14], mira: [-4, 26, -30], puerta: [-4, -20.5] },
+  ey:      { c: [74, 86, -30], r: 30, ir: [46, 32, 26], mira: [74, 34, -30], puerta: [75.95, -10.8] },
   arena:   { c: [1, 26, -90], r: 34, ir: [-25, 15, -46], mira: [1, 8, -90], puerta: [1, -65] },
   lab:     { c: [61, 18, 27], r: 28, ir: [56, 17, 66], mira: [61, 5, 27], puerta: [61, 42.6] },
   range:   { c: [-104, 14, 68], r: 34, ir: [-94, 16, 112], mira: [-104, 2, 66], puerta: [-116, 64] },
-  prosper: { c: [128, 30, -26], r: 28, ir: [106, 18, 10], mira: [128, 9, -28], puerta: [127, -10.6] },
-  post:    { c: [36, 17, 115], r: 24, ir: [14, 12, 142], mira: [36, 5, 115], puerta: [31, 117.6] },
+  prosper: { c: [128, 30, -26], r: 28, ir: [106, 18, 10], mira: [128, 9, -28], puerta: [128.5, -10.8] },
+  post:    { c: [36, 17, 115], r: 24, ir: [14, 12, 142], mira: [36, 5, 115], puerta: [33.8, 117.25] },
 };
 
 export async function crearMundo(lienzo, opc = {}) {
@@ -70,7 +72,7 @@ export async function crearMundo(lienzo, opc = {}) {
   mezclarHoras(hora, hora, 0);
 
   // ---------- montar la escena ----------
-  const fijo = new THREE.Group(), movs = new THREE.Group(), protos = {}, pant = {}; esc.add(fijo, movs);
+  const fijo = new THREE.Group(), movs = new THREE.Group(), actores = new THREE.Group(), protos = {}, pant = {}; esc.add(fijo, movs, actores);
   const mU = matUtil('uv'), mI = matUtil('inst'), mL = matUtil('libre'), mLD = matUtil('libre', 'doble'), sitio = () => { const m = matUtil('libre', 'sitio'); return m; };
   gltf.scene.updateMatrixWorld(true);
   const mallas = []; gltf.scene.traverse(o => { if (o.isMesh) mallas.push(o); });
@@ -90,7 +92,7 @@ export async function crearMundo(lienzo, opc = {}) {
   // instancias quietas
   const col = new THREE.Color(), M = new THREE.Matrix4(), Q = new THREE.Quaternion(), P = new THREE.Vector3(), S = new THREE.Vector3(), UP = new THREE.Vector3(0, 1, 0);
   const pon = (x, y, z, r, s) => M.compose(P.set(x, y, z), Q.setFromAxisAngle(UP, r), typeof s === 'number' ? S.setScalar(s) : S.fromArray(s));
-  const hojas = tex('hojas', false, false); hojas.flipY = true; const mH = matHoja(hojas), mAnda = matUtil('inst', 'anda'), mFlota = matUtil('inst', 'flota'), mAla = matUtil('inst', 'ala');
+  const hojas = tex('hojas', false, false); hojas.flipY = true; const mH = matHoja(hojas), mFlota = matUtil('inst', 'flota'), mAla = matUtil('inst', 'ala');
   mAla.side = THREE.DoubleSide;
   function instanciar(n, filas, mat, rec = true) {
     const out = [];
@@ -101,8 +103,8 @@ export async function crearMundo(lienzo, opc = {}) {
     }
     return out;
   }
-  const denso = nivel >= 1 ? 1 : .6, figurantes = [];
-  for (const n in datos.inst) { let f = datos.inst[n]; if (nivel < 2 && /persona|arbusto/.test(n)) f = f.filter((_, i) => i % 3 < 2); if (denso < 1 && /frondoso|pino|cipres/.test(n)) f = f.filter((_, i) => i % 3 < 2); const ms = instanciar(n, f, n === 'velero' ? mFlota : mI); fijo.add(...ms); if (/persona/.test(n)) figurantes.push({ mallas: ms, filas: f }); }
+  const denso = nivel >= 1 ? 1 : .6, flota = {};
+  for (const n in datos.inst) { if (/persona/.test(n)) continue; let f = datos.inst[n]; if (nivel < 2 && n === 'arbusto') f = f.filter((_, i) => i % 3 < 2); if (denso < 1 && /frondoso|pino|cipres/.test(n)) f = f.filter((_, i) => i % 3 < 2); if (n === 'coche' || n === 'furgon') f = [...f, ...Array(14).fill([0, -50, 0, 0, .001, 1, 1, 1, .2, '#ffffff'])]; const ms = instanciar(n, f, n === 'velero' ? mFlota : mI, !/coche|furgon/.test(n)); if (n === 'coche' || n === 'furgon') flota[n] = { ms, filas: f, libres: Array.from({ length: 14 }, (_, i) => f.length - 14 + i) }; fijo.add(...ms); }
 
   // ---------- pantallas gigantes ----------
   const lz = (w, h) => { const c = document.createElement('canvas'); c.width = w; c.height = h; return c; }, cT = lz(690, 400), cA = lz(1085, 290), tT = new THREE.CanvasTexture(cT), tA = new THREE.CanvasTexture(cA);
@@ -146,10 +148,17 @@ export async function crearMundo(lienzo, opc = {}) {
   const nC = nivel >= 2 ? 20 : 11, coches = Array.from({ length: nC }, (_, i) => ({ c: 0, s: calles[0].T * (i + .5 * al()) / nC * (1), dir: i % 2 ? 1 : -1, v: 7.5, k: 1, x: 0, z: 0, r: 0, t: COL[i % COL.length] }));
   coches.forEach((k, i) => { k.s = calles[0].T * (Math.floor(i / 2) + .3 * al()) / (nC / 2); });
   const autos = instanciar('coche', coches.map(k => [0, 0, 0, 0, 1, 1, .5, .9, .4, k.t]), mI, false); movs.add(...autos);
-  const nP = nivel >= 2 ? 46 : nivel ? 26 : 10, ROPA = ['#e64d8b', '#ffcf4a', '#3a6ad8', '#f3f1ea', '#2fb8a0', '#c8352b', '#5b6b8c', '#e08a3a'], gente = Array.from({ length: nP }, (_, i) => ({ c: 0, s: al() * calles[0].T, o: (i % 2 ? 1 : -1) * (6.9 + al() * .8), dir: al() < .5 ? 1 : -1, v: 1.1 + al() * .5 }));
-  const andan = instanciar('persona', gente.map((_, i) => [0, 0, 0, 0, .95 + al() * .1, .8, .4, .85, .4, ROPA[i % 8]]), mAnda, false); movs.add(...andan);
+  // la gente: quien pasea por el anillo, quien está de pie en las plazas y quien se sienta en bancos y terrazas
+  const nP = nivel >= 2 ? 46 : nivel ? 26 : 10, nadie = () => Math.floor(al() * 12), anda = Array.from({ length: nP }, (_, i) => ({ s0: al() * calles[0].T, o: (i % 2 ? 1 : -1) * (6.9 + al() * .8), dir: al() < .5 ? 1 : -1, v: 1.1 + al() * .5, a: nadie(), x: 0, y: .15, z: 0, r: 0, s: .97 + al() * .07, clip: 'anda', fase: al() * 18, luz: [.8, .4, .85, .4] })); for (const p of anda) p.vel = p.v;
+  const quieta = [...datos.inst.persona || [], ...datos.inst.persona2 || []].filter((_, i) => nivel >= 2 || i % 3 < (nivel ? 2 : 1)).map(f => ({ x0: f[0], y0: f[1], z0: f[2], x: f[0], y: f[1], z: f[2], r: f[3], s: .97 + al() * .07, a: nadie(), clip: al() < .5 ? 'quieta' : 'quieta2', fase: al() * 43, luz: f.slice(5, 9), e: {} })), ocupados = new Set();
+  // quien está de pie no puede pisar un banco
+  for (const p of quieta) for (const b of datos.inst.banco || []) { const dx = p.x0 - b[0], dz = p.z0 - b[2], d = Math.hypot(dx, dz); if (d < 1.5) { p.x0 = p.x = b[0] + (d > .05 ? dx / d : 1) * 1.5; p.z0 = p.z = b[2] + (d > .05 ? dz / d : 0) * 1.5; } }
+  for (const p of quieta) { if (p.con) continue; let m = null, d = 3.2; for (const o of quieta) if (o !== p && !o.con) { const q = Math.hypot(o.x0 - p.x0, o.z0 - p.z0); if (q < d && q > .4) { d = q; m = o; } } if (!m) continue; p.con = m; m.con = p; p.r = Math.atan2(-(m.z0 - p.z0), m.x0 - p.x0); m.r = p.r + Math.PI; (al() < .5 ? p : m).clip = 'habla'; if (d > 1.35) { const k = (d - 1.2) / 2 / d, dx = (m.x0 - p.x0) * k, dz = (m.z0 - p.z0) * k; p.x0 += dx; p.z0 += dz; m.x0 -= dx; m.z0 -= dz; } }
+  const sentada = []; for (const n of ['terraza', 'terraza2']) for (const f of datos.inst[n] || []) for (let i = 0; i < 4; i++) { if (al() > (nivel >= 2 ? .3 : .14)) continue; const a = f[3] + TAU * i / 4 + .5; sentada.push({ x: f[0] + Math.cos(a) * .86, y: f[1], z: f[2] - Math.sin(a) * .86, r: a + Math.PI, a: nadie(), clip: al() < .5 ? 'sienta' : 'mesa', fase: al() * 33, luz: [.12, .1, .6, f[8] ?? .4], sin: 1 }); }
+  (datos.inst.banco || []).forEach((f, i) => { if (i % 4 !== 1) return; ocupados.add(i); const a = f[3] - Math.PI / 2, k = (al() - .5) * .8; sentada.push({ x: f[0] + Math.cos(f[3]) * k, y: f[1], z: f[2] - Math.sin(f[3]) * k, r: a, a: nadie(), clip: 'sienta', fase: al() * 33, luz: f.slice(5, 9), sin: 1 }); });
+  const vecinos = [...anda, ...quieta, ...sentada];
   // la gente se aparta de lo que se le acerca
-  const estorbos = [], quietos = { vivos: 0, lista: figurantes }, ap = { x: 0, y: 0, z: 0, m: 0 }; let tM = 0;
+  const estorbos = [], ap = { x: 0, y: 0, z: 0, m: 0 }; let tM = 0;
   function aparta(x, z, e, dt) { let px = 0, pz = 0; for (const o of estorbos) { const dx = x - o.x, dz = z - o.z, d = Math.hypot(dx, dz) || .01, R = o.r + .75; if (d < R) { px += dx / d * (R - d); pz += dz / d * (R - d); } } const k = 1 - Math.exp(-dt * 9), ax = e.ax || 0, az = e.az || 0; e.ax = ax + (px - ax) * k; e.az = az + (pz - az) * k; ap.x = e.ax; ap.z = e.az; ap.m = Math.hypot(e.ax, e.az); ap.y = Math.min(.25, Math.hypot(px - e.ax, pz - e.az) * .3); return ap; }
   const o1 = {}, pone = (lista, i, x, y, z, r, s = 1) => { pon(x, y, z, r, s); for (const m of lista) m.setMatrixAt(i, M); }, sube = l => l.forEach(m => m.instanceMatrix.needsUpdate = true);
   // ---------- parque infantil, pelotas y fuentes ----------
@@ -172,12 +181,12 @@ export async function crearMundo(lienzo, opc = {}) {
     globo.position.y = 14 + Math.sin(t * .35) * 1.1 + (globo.userData.alto || 0); globo.rotation.y = t * .05; amarre.scale.y = (globo.position.y + 4) / 18;
     for (const g of velas) { const [cx, cz, rx, rz, w, f] = g.userData.d, a = t * w + f; g.position.set(cx + Math.cos(a) * rx, NIVEL + .2 + Math.sin(t * .8 + f) * .12, cz + Math.sin(a) * rz); g.rotation.set(Math.sin(t * .6 + f) * .05 + .1, -Math.atan2(Math.cos(a) * rz * w, -Math.sin(a) * rx * w), 0); }
     const dt = clamp(t - tM, 0, .1), Lr = calles[0].T; tM = t;
-    coches.forEach((k, i) => { // frenan si tienen delante a otro coche o a quien pasea
+    coches.forEach((k, i) => { if (k.fuera > 0) { k.fuera -= dt; k.x = k.z = 999; pone(autos, i, 0, -60, 0, 0, .001); if (k.fuera <= 0) { const c = estorbos[0]; let m = -1, s0 = 0; for (let q = 0; q < 24; q++) { const s = Lr * q / 24; calles[0].en(s, 0, o1); let d = c ? Math.hypot(o1.x - c.x, o1.z - c.z) : 99; for (const o of coches) if (o !== k) d = Math.min(d, Math.hypot(o1.x - o.x, o1.z - o.z) * 2); if (d > m) { m = d; s0 = s; } } k.s = s0; k.k = 0; } return; } // frenan si tienen delante a otro coche o a quien pasea
       let q = 1; const fx = Math.cos(k.r), fz = -Math.sin(k.r); for (const o of estorbos) { const dx = o.x - k.x, dz = o.z - k.z, a = dx * fx + dz * fz; if (a > -1 && a < 11 && Math.abs(dx * fz - dz * fx) < 1.3 + o.r) q = Math.min(q, clamp((a - 4 - o.r) / 5, 0, 1)); }
       for (const c of coches) if (c !== k && c.dir === k.dir) { const a = (((c.s - k.s) * k.dir) % Lr + Lr) % Lr; if (a < 11) q = Math.min(q, clamp((a - 6) / 4, 0, 1)); }
       k.k += clamp(q - k.k, -dt * 3.5, dt * .8); k.s += k.dir * k.v * k.k * dt; calles[0].en(k.s, 2.45 * (k.dir > 0 ? 1 : -1), o1); k.x = o1.x; k.z = o1.z; k.r = o1.r + (k.dir > 0 ? 0 : Math.PI); pone(autos, i, k.x, 0, k.z, k.r); }); sube(autos);
-    gente.forEach((k, i) => { calles[0].en(k.s + k.dir * k.v * t, k.o, o1); const a = aparta(o1.x, o1.z, k, dt); pone(andan, i, o1.x + a.x, .15 + a.y, o1.z + a.z, o1.r + (k.dir > 0 ? Math.PI / 2 : -Math.PI / 2)); }); sube(andan);
-    if (estorbos.length || quietos.vivos) { quietos.vivos = 0; for (const { mallas, filas } of quietos.lista) { let toca = false; filas.forEach((f, i) => { const a = aparta(f[0], f[2], f.e ??= {}, dt); if (a.m > .001 || f.e.antes) { pone(mallas, i, f[0] + a.x, f[1] + a.y, f[2] + a.z, f[3], f[4]); f.e.antes = a.m > .001; quietos.vivos++; toca = true; } }); if (toca) sube(mallas); } }
+    for (const k of anda) { calles[0].en(k.s0 + k.dir * k.v * t, k.o, o1); const a = aparta(o1.x, o1.z, k, dt); k.x = o1.x + a.x; k.y = .15; k.z = o1.z + a.z; k.r = o1.r + (k.dir > 0 ? 0 : Math.PI); }
+    for (const k of quieta) { const a = aparta(k.x0, k.z0, k.e, dt); k.x = k.x0 + a.x; k.z = k.z0 + a.z; }
     cosas.ocio?.(t);
     const nG = gav[0].count; for (let i = 0; i < nG; i++) { const f = i * 1.9, w = .11 + (i % 4) * .012, a = t * w + f, R2 = 34 + (i % 5) * 13; pone(gav, i, -12 + Math.cos(a) * R2 * 1.5, 17 + (i % 6) * 4 + Math.sin(t * .4 + f) * 2.5, 112 + Math.sin(a) * R2 * .7, Math.PI / 2 - a + (Math.PI) * 0 + Math.PI, 1.1); } sube(gav);
     haz.rotation.y = t * .55;
@@ -192,17 +201,17 @@ export async function crearMundo(lienzo, opc = {}) {
     plano.set(UP, -NIVEL - .05).applyMatrix4(camR.matrixWorldInverse); v4.set(plano.normal.x, plano.normal.y, plano.normal.z, plano.constant); const m = camR.projectionMatrix, e = m.elements; q4.set((Math.sign(v4.x) + e[8]) / e[0], (Math.sign(v4.y) + e[9]) / e[5], -1, (1 + e[10]) / e[14]); v4.multiplyScalar(2 / v4.dot(q4)); e[2] = v4.x; e[6] = v4.y; e[10] = v4.z + 1; e[14] = v4.w; camR.projectionMatrixInverse.copy(m).invert();
     agua.visible = cielo.visible = false; const vis = [pF, haz, marcas].map(o => { const v = o.visible; if (o !== pF) o.visible = false; return v; }); ren.setRenderTarget(rtR); ren.setClearColor(0, 0); ren.clear(); ren.render(esc, camR); [pF, haz, marcas].forEach((o, i) => o.visible = vis[i]); agua.visible = cielo.visible = true; U.uReflejo.value = rtR.texture; U.uHayReflejo.value = 1;
   }
-  const marcas = new THREE.Group(); esc.add(marcas);
+  const marcas = new THREE.Group(); esc.add(marcas); let sala = null;
 
   // ---------- mapa de entorno: la propia ciudad y su cielo, para que se reflejen en los cristales ----------
   const pm = new THREE.PMREMGenerator(ren); let env = null;
   const capCubo = new THREE.WebGLCubeRenderTarget(nivel >= 2 ? 512 : 256, { type: THREE.HalfFloatType, generateMipmaps: false }), camCubo = new THREE.CubeCamera(1, 2000, capCubo); camCubo.position.set(20, 21, 6);
-  function entorno() { const v = [movs.visible, marcas.visible, haz.visible]; movs.visible = marcas.visible = haz.visible = false; const h = U.uHayReflejo.value; U.uHayReflejo.value = 0; esc.environment = env?.texture || null; camCubo.update(ren, esc); const n = pm.fromCubemap(capCubo.texture); env?.dispose(); env = n; esc.environment = n.texture; [movs.visible, marcas.visible, haz.visible] = v; U.uHayReflejo.value = h; }
+  let envPend = false; function entorno() { if (sala) { envPend = true; return; } const v = [movs.visible, marcas.visible, haz.visible]; movs.visible = marcas.visible = haz.visible = false; const h = U.uHayReflejo.value; U.uHayReflejo.value = 0; esc.environment = env?.texture || null; camCubo.update(ren, esc); const n = pm.fromCubemap(capCubo.texture); env?.dispose(); env = n; esc.environment = n.texture; [movs.visible, marcas.visible, haz.visible] = v; U.uHayReflejo.value = h; }
 
   // ---------- postproceso: desenfoque de maqueta, brillo y revelado ----------
   const tri = new THREE.BufferGeometry(); tri.setAttribute('position', new THREE.Float32BufferAttribute([-1, -1, 0, 3, -1, 0, -1, 3, 0], 3)); const cam2 = new THREE.OrthographicCamera(-1, 1, 1, -1, 0, 1), VS = 'varying vec2 u; void main(){ u = position.xy*0.5 + 0.5; gl_Position = vec4(position.xy, 0.0, 1.0); }', escP = new THREE.Scene(), mt = new THREE.Mesh(tri, null); mt.frustumCulled = false; escP.add(mt);
   const sh = (f, un) => new THREE.ShaderMaterial({ vertexShader: VS, fragmentShader: 'varying vec2 u; uniform sampler2D a, b, c, d; uniform vec2 px;' + f, uniforms: Object.assign({ a: { value: null }, b: { value: null }, c: { value: null }, d: { value: null }, px: { value: new THREE.Vector2() } }, un), depthTest: false, depthWrite: false, toneMapped: false });
-  const mBaja = sh('void main(){ vec3 s = vec3(0.0); s += texture2D(a, u + px*vec2(-1.0,-1.0)).rgb; s += texture2D(a, u + px*vec2(1.0,-1.0)).rgb; s += texture2D(a, u + px*vec2(-1.0,1.0)).rgb; s += texture2D(a, u + px*vec2(1.0,1.0)).rgb; gl_FragColor = vec4(min(s*0.25, vec3(24.0)), 1.0); }'), mSube = sh('uniform float r; void main(){ vec3 s = texture2D(a, u).rgb*4.0; for (int i = 0; i < 4; i++){ float t = float(i)*1.5708; vec2 e = vec2(cos(t), sin(t)); s += texture2D(a, u + px*e*r).rgb*2.0; s += texture2D(a, u + px*vec2(cos(t + .785), sin(t + .785))*1.414*r).rgb; } gl_FragColor = vec4(s/16.0 + texture2D(b, u).rgb, 1.0); }', { r: { value: 1.2 } });
+  const mBaja = sh('void main(){ vec3 s = vec3(0.0); s += texture2D(a, u + px*vec2(-1.0,-1.0)).rgb; s += texture2D(a, u + px*vec2(1.0,-1.0)).rgb; s += texture2D(a, u + px*vec2(-1.0,1.0)).rgb; s += texture2D(a, u + px*vec2(1.0,1.0)).rgb; s = min(s*0.25, vec3(24.0)); gl_FragColor = vec4(s.r >= 0.0 && s.g >= 0.0 && s.b >= 0.0 ? s : vec3(0.0), 1.0); }'), mSube = sh('uniform float r; void main(){ vec3 s = texture2D(a, u).rgb*4.0; for (int i = 0; i < 4; i++){ float t = float(i)*1.5708; vec2 e = vec2(cos(t), sin(t)); s += texture2D(a, u + px*e*r).rgb*2.0; s += texture2D(a, u + px*vec2(cos(t + .785), sin(t + .785))*1.414*r).rgb; } gl_FragColor = vec4(s/16.0 + texture2D(b, u).rgb, 1.0); }', { r: { value: 1.2 } });
   const mDof = sh(/* glsl */`uniform float n, f, foco, fza; uniform float asp; float z(vec2 p){ float d = texture2D(b, p).r; return n*f/(f - d*(f - n)); } float coc(float d){ return clamp(abs(1.0/foco - 1.0/max(d, 1.0))*fza, 0.0, 1.0); }
     void main(){ float d0 = z(u), c0 = coc(d0); vec3 s = texture2D(a, u).rgb; float w = 1.0; for (int i = 0; i < 28; i++){ float k = float(i) + 0.5, r = sqrt(k/28.0), t = k*2.39996; vec2 q = u + vec2(cos(t)/asp, sin(t))*r*0.0105; float d = z(q), c = coc(d); if (d > d0) c = min(c, c0*1.6 + 0.02); float m = smoothstep(r - 0.12, r + 0.12, c); s += texture2D(a, q).rgb*m; w += m; } gl_FragColor = vec4(s/w, c0); }`, { n: { value: 1 }, f: { value: 1 }, foco: { value: 100 }, fza: { value: 0 }, asp: { value: 1 } });
   const mFin = sh(/* glsl */`uniform float br, dofOn, gr, vi, uT, fundido; void main(){ vec3 col = texture2D(a, u).rgb; if (dofOn > 0.5){ vec4 q = texture2D(c, u); col = mix(col, q.rgb, smoothstep(0.02, 0.22, q.a)); } col += texture2D(b, u).rgb*br; vec2 e = u - 0.5; col *= 1.0 - vi*dot(e, e)*1.1; gl_FragColor = vec4(col, 1.0);
@@ -220,7 +229,7 @@ export async function crearMundo(lienzo, opc = {}) {
   }
   const pasa = (m, dst) => { mt.material = m; ren.setRenderTarget(dst); ren.render(escP, cam2); };
   function dibuja() {
-    ren.info.reset(); ren.setClearColor(0, 1); ren.toneMappingExposure = U.u_exp.value; if (rtR) reflejo(); else U.uHayReflejo.value = 0; ren.setRenderTarget(rt); ren.setClearColor(0, 1); ren.clear(); ren.render(esc, cam);
+    ren.info.reset(); ren.setClearColor(0, 1); ren.toneMappingExposure = U.u_exp.value; if (rtR && !sala) reflejo(); else U.uHayReflejo.value = 0; ren.setRenderTarget(rt); ren.setClearColor(0, 1); ren.clear(); ren.render(esc, cam);
     let s = rt; for (const c of cad) { mBaja.uniforms.a.value = s.texture; mBaja.uniforms.px.value.set(.5 / s.width * 1.2, .5 / s.height * 1.2); pasa(mBaja, c); s = c; }
     let up = cad.at(-1); for (let i = sub.length - 1; i >= 0; i--) { mSube.uniforms.a.value = up.texture; mSube.uniforms.b.value = cad[i].texture; mSube.uniforms.px.value.set(1 / up.width, 1 / up.height); pasa(mSube, sub[i]); up = sub[i]; }
     const d = rD && fzaDof > .1; if (d) { const x = mDof.uniforms; x.a.value = cad[0].texture; x.b.value = rt.depthTexture; x.n.value = cam.near; x.f.value = cam.far; x.foco.value = foco; x.fza.value = fzaDof; x.asp.value = W / H; pasa(mDof, rD); }
@@ -249,6 +258,15 @@ export async function crearMundo(lienzo, opc = {}) {
   let objetivo = hora, envT = 0;
   function avanzaHora(dt) { if (!camb) return; camb.k = Math.min(1, camb.k + dt / 2.4); mezclarHoras(camb.de, camb.a, suave(camb.k)); envT -= dt; if (envT <= 0 && nivel) { envT = .3; entorno(); } if (camb.k >= 1) { luces.suelo.a.value = luces.suelo.b.value; luces.edif.a.value = luces.edif.b.value; hora = camb.a; mezclarHoras(hora, hora, 0); camb = null; entorno(); } }
 
+  // ---------- dentro de un edificio: se esconde la ciudad y manda la luz de la sala ----------
+  let miraFuera = null, tV = 0, horaV = '', expC = 1; const deFuera = [fijo, movs, agua, cielo, marcas];
+  const mezclaAhora = () => camb ? mezclarHoras(camb.de, camb.a, suave(camb.k)) : mezclarHoras(hora, hora, 0);
+  function ve(ciudad) { for (const o of deFuera) o.visible = ciudad; for (const x of [pF, haz]) x.visible = ciudad && U.u_noche.value > .3; if (sala) sala.g.visible = !ciudad; actores.visible = !ciudad || !sala; if (w.gente) w.gente.grupo.visible = !ciudad || !sala; }
+  function fotoCiudad(c, rt) { const e = esc.environment; ve(true); if (env) esc.environment = env.texture; U.uHayReflejo.value = 0; c.updateMatrixWorld(); const mm = ren.getRenderTarget(); ren.setRenderTarget(rt); ren.setClearColor(0, 1); ren.clear(); ren.render(esc, c); ren.setRenderTarget(mm); ve(false); esc.environment = e; }
+  function interior(dt) { tV -= dt; if ((camb && tV <= 0) || horaV !== hora) { mezclaAhora(); expC = U.u_exp.value; miraFuera?.(); horaV = hora; tV = .35; } mezclarHoras('sala', 'sala', 0); U.u_exp.value *= sala.expo; }
+  function dentro(s, fuera) { if (sala) sala.g.visible = false; sala = s; miraFuera = fuera; if (!s) { mezclaAhora(); ve(true); esc.environment = env?.texture || null; if (w.gente) w.gente.lista = vecinos; if (envPend) { envPend = false; entorno(); } pide(); return; }
+    horaV = ''; ve(false); interior(1); if (w.gente) w.gente.lista = s.gente; if (!s.env) { const v = actores.visible, q = w.gente?.grupo.visible; actores.visible = false; if (w.gente) w.gente.grupo.visible = false; esc.environment = null; camCubo.position.set(0, 1.9, 0); camCubo.near = .2; camCubo.update(ren, esc); s.env = pm.fromCubemap(capCubo.texture); camCubo.position.set(20, 21, 6); actores.visible = v; if (w.gente) w.gente.grupo.visible = q; } esc.environment = s.env.texture; pide(); }
+
   // ---------- bucle con calidad adaptable ----------
   let escalaDin = 1, t = 0, ant = 0, vivo = false, pausa = false, pend = false, cuenta = 0, acum = 0, tPant = 0, sinCiudad = false; const cbs = [];
   function cuadro(ahora) {
@@ -257,8 +275,8 @@ export async function crearMundo(lienzo, opc = {}) {
     if (real < .5) { cuenta++; acum += real; if (cuenta >= 45) { const m = acum / cuenta; cuenta = acum = 0; if (m > .031 && !opc.fijo) { if (escalaDin > .62) { escalaDin *= .84; tamano(); } else if (nivel === 2) { nivel = 1; escalaDin = .9; tamano(); } } } }
   }
   function avance1(dt) {
-    U.uT.value = t; if (!pausa) mover(t); tPant -= dt; if (tPant <= 0 && !pausa) { tPant = .13; pintaTTD(t); const k = Math.floor(t / 7) % 2; if (k !== ptA) { ptA = k; pintaArena(k); } } avanzaHora(dt);
-    const n = U.u_noche.value; mF.color.setRGB(3.2 * n, 1.9 * n, .85 * n); pF.visible = n > .05; mHz.uniforms.k.value = Math.max(0, n - .35) * 1.5; haz.visible = n > .36; if (ctrl) { const r = ctrl(dt, t, cam); foco = r?.foco ?? foco; fzaDof = r?.dof ?? 8; dx = lerp(dx, r?.dx ?? 0, .07); dy = lerp(dy, r?.dy ?? 0, .07); desplaza(); } else camara(dt, t); for (const f of cbs) f(dt, t); dibuja();
+    U.uT.value = t; if (!pausa && !sala) mover(t); tPant -= dt; if (tPant <= 0 && !pausa && !sala) { tPant = .13; pintaTTD(t); const k = Math.floor(t / 7) % 2; if (k !== ptA) { ptA = k; pintaArena(k); } } avanzaHora(dt); if (sala) interior(dt);
+    const n = U.u_noche.value; mF.color.setRGB(3.2 * n, 1.9 * n, .85 * n); pF.visible = n > .05 && !sala; mHz.uniforms.k.value = Math.max(0, n - .35) * 1.5; haz.visible = n > .36 && !sala; if (ctrl) { const r = ctrl(dt, t, cam); foco = r?.foco ?? foco; fzaDof = r?.dof ?? 8; dx = lerp(dx, r?.dx ?? 0, .07); dy = lerp(dy, r?.dy ?? 0, .07); desplaza(); } else camara(dt, t); for (const f of cbs) f(dt, t); w.gente?.pinta(cam); dibuja();
   }
   ren.compile(esc, cam); tamano(); guia('inicio', 'inicio', 0); salta(); mover(0); entorno(); 
   addEventListener('resize', () => { if (lienzo.clientWidth !== W || Math.abs(lienzo.clientHeight - H) > 90 || !movil) { tamano(); pide(); } }); const pide = () => { pend = true; };
@@ -266,12 +284,14 @@ export async function crearMundo(lienzo, opc = {}) {
   const altura = (x, z) => { if (!altImg) return 0; const i = Math.floor(x + 190), j = Math.floor(z + 150); return i < 0 || j < 0 || i >= altImg.w || j >= altImg.h ? NIVEL : altImg.a[j * altImg.w + i] / 2.5 - 3; };
   await Promise.all(Object.values(cache).map(x => x.image ? 0 : new Promise(r => { const k = setInterval(() => { if (x.image) { clearInterval(k); r(); } }, 30); setTimeout(() => { clearInterval(k); r(); }, 6000); }))); entorno(); avance(1);
 
-  return {
-    esc, cam, ren, movs, marcas, protos, mL, mLD, sitio, pinta, malla, instanciar, datos, altura, gato, globo, noria, cosas, chorros, estorbos, coches, farolas, velas, RAIZ, mueve: mover, movil, reducido, porSoftware, U, halo, pantalla: { lz },
+  const w = {
+    esc, cam, ren, movs, actores, tex, tl, dentro, fotoCiudad, get expCiudad() { return expC; }, flota, cambiaAuto(i, c) { coches[i].t = c; col.set(c); for (const m of autos) { m.geometry.attributes.aTinte.setXYZ(i, col.r, col.g, col.b); m.geometry.attributes.aTinte.needsUpdate = true; } }, ocupados, vecinos, gente: null, conGente: null, marcas, protos, mL, mLD, sitio, pinta, malla, instanciar, datos, altura, gato, globo, noria, cosas, chorros, estorbos, coches, farolas, velas, RAIZ, mueve: mover, movil, reducido, porSoftware, U, halo, pantalla: { lz },
     get hora() { return objetivo; }, get nivel() { return nivel; }, get t() { return t; }, set t(v) { t = v; }, ponHora, precarga: () => ['dia', 'atardecer', 'noche'].forEach(h => cargaLuz(h).catch(() => {})),
     guia(a, b, k, d) { guia(a, b, k, d); pide(); }, salta() { salta(); pide(); }, entra() { pos.add(new THREE.Vector3(26, 30, 74)); lento = 1; pide(); }, control(f) { ctrl = f; if (!f) { pos.copy(cam.position); mira.copy(cam.position).add(cam.getWorldDirection(new THREE.Vector3()).multiplyScalar(60)); campo = cam.fov; } pide(); },
     alCuadro: f => cbs.push(f), arranca() { if (!vivo) { vivo = true; ant = performance.now(); requestAnimationFrame(cuadro); pend = true; } }, para() { vivo = false; }, set pausa(v) { pausa = v; }, get pausa() { return pausa; }, pide,
     foto(tt_ = 3, h) { if (h && h !== hora) { } t = tt_; avance1(.016); if (!ctrl) { for (let i = 0; i < 60; i++) camara(.1, t); dibuja(); } }, proyecta(p, o) { o.set(p[0], p[1], p[2]).project(cam); return o; }, info: () => ({ nivel, dpr, gpu, tris: ren.info.render.triangles, llamadas: ren.info.render.calls }), THREE,
   };
+  w.conGente = creaGente(w, tex).then(g => { g.lista = vecinos; w.gente = g; pide(); return g; }); w.conGente.catch(() => {});
+  return w;
 }
 export { HORAS, NIVEL };
