@@ -3,159 +3,433 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Cristina Caballero Rivas · CV</title>
-<meta name="description" content="Cristina Caballero Rivas's full CV on one simple page: experience, hackathons, projects and education.">
+<title>Cristina Caballero Rivas | Data Science &amp; Engineering</title>
+<meta name="description" content="Cristina Caballero Rivas: experience, projects, achievements and education on one simple page.">
 <link rel="canonical" href="https://criscaballero.github.io/en/cv/">
 <link rel="alternate" hreflang="es" href="https://criscaballero.github.io/cv/">
 <link rel="alternate" hreflang="en" href="https://criscaballero.github.io/en/cv/">
 <link rel="icon" href="/assets/icono.svg" type="image/svg+xml">
-<style>body{max-width:44rem;margin:0 auto;padding:2rem 1.25rem 4rem;font:1rem/1.55 system-ui,sans-serif;color:#1a1d2e;background:#fff}h1{font-size:2rem;line-height:1.15;margin:0 0 .4rem}h2{font-size:1.45rem;margin:2.6rem 0 .8rem;padding-bottom:.3rem;border-bottom:2px solid #1a1d2e}h3{display:inline-block;font-size:1.15rem;margin:1.6rem .4rem 0 0}h4{font-size:1rem;margin:1rem 0 .2rem}p{margin:.4rem 0}ul,ol{margin:.4rem 0;padding-left:1.3rem}li{margin:.2rem 0}dl{margin:.4rem 0}dt{font-weight:700;margin-top:.4rem}dd{margin:0}a{color:#1c3fa8}nav a{margin-right:1rem}@media print{nav{display:none}body{padding:0;max-width:none;font-size:10pt}h2{margin-top:1.2rem}h3,h4{break-after:avoid}}</style>
+<style>
+    :root {
+        --primary: #0f172a; /* Slate 900 */
+        --accent: #2563eb; /* Royal Blue */
+        --text: #334155;
+        --bg: #f8fafc;
+        --card-bg: #ffffff;
+    }
+    body {
+        font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+        line-height: 1.6;
+        color: var(--text);
+        margin: 0;
+        background: var(--bg);
+        overflow-x: hidden; /* Prevents horizontal scroll on the main body */
+    }
+    .container {
+        max-width: 1024px;
+        margin: 0 auto;
+        padding: 0 20px;
+    }
+
+    /* Hero Section */
+    header {
+        background: var(--card-bg);
+        padding: 5rem 0;
+        border-bottom: 1px solid #e2e8f0;
+        margin-bottom: 3rem;
+    }
+    .hero-content {
+        text-align: center;
+    }
+    h1 {
+        color: var(--primary);
+        font-size: 3rem;
+        margin-bottom: 0.5rem;
+        letter-spacing: -1px;
+    }
+    .role {
+        font-size: 1.25rem;
+        color: var(--accent);
+        font-weight: 600;
+        margin-bottom: 1.5rem;
+    }
+    .bio {
+        max-width: 700px;
+        margin: 0 auto 2rem;
+        font-size: 1.1rem;
+        color: #64748b;
+    }
+    .social-links a {
+        color: var(--primary);
+        font-size: 1.8rem;
+        margin: 0 12px;
+        transition: all 0.2s;
+    }
+    .social-links a:hover {
+        color: var(--accent);
+        transform: translateY(-2px);
+    }
+
+    /* Section Styling */
+    section {
+        margin-bottom: 4rem;
+    }
+    h2 {
+        font-size: 1.8rem;
+        color: var(--primary);
+        margin-bottom: 2rem;
+        display: flex;
+        align-items: center;
+        gap: 10px;
+    }
+    h2::after {
+        content: "";
+        flex: 1;
+        height: 2px;
+        background: #e2e8f0;
+        margin-left: 15px;
+    }
+
+    /* Experience & Education Cards */
+    .timeline-item {
+        background: var(--card-bg);
+        border-radius: 12px;
+        padding: 2rem;
+        margin-bottom: 1.5rem;
+        box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05);
+        border: 1px solid #f1f5f9;
+        transition: transform 0.2s;
+    }
+    .timeline-item:hover {
+        transform: translateY(-3px);
+        box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.05);
+    }
+    .job-header {
+        display: flex;
+        justify-content: space-between;
+        align-items: baseline;
+        flex-wrap: wrap;
+        margin-bottom: 1rem;
+    }
+    .job-title {
+        font-size: 1.25rem;
+        font-weight: 700;
+        color: var(--primary);
+    }
+    .job-company {
+        color: var(--accent);
+        font-weight: 600;
+    }
+    .job-date {
+        color: #94a3b8;
+        font-size: 0.9rem;
+        font-family: monospace;
+    }
+    ul.tech-list {
+        margin: 0;
+        padding-left: 1.2rem;
+    }
+    li { margin-bottom: 0.5rem; }
+
+    /* Tech Stack Grid */
+    .skills-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+        gap: 1.5rem;
+    }
+    .skill-card {
+        background: var(--card-bg);
+        padding: 1.5rem;
+        border-radius: 12px;
+        border: 1px solid #e2e8f0;
+    }
+    .skill-card h3 {
+        margin-top: 0;
+        font-size: 1.1rem;
+        color: var(--primary);
+    }
+    .tech-tags {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 0.5rem;
+    }
+    .tag {
+        background: #eff6ff;
+        color: var(--accent);
+        padding: 4px 12px;
+        border-radius: 6px;
+        font-size: 0.85rem;
+        font-weight: 500;
+        border: 1px solid #dbeafe;
+    }
+
+    /* --- PROJECTS SLIDER --- */
+    .project-slider-container {
+        /* Wrapper to handle padding and shadows for the scroll area */
+        margin: 0 -20px; /* Negative margin to align with container padding */
+        padding: 20px; /* Padding for the scroll snap area and shadows */
+        overflow: hidden;
+    }
+
+    .project-slider {
+        display: flex;
+        gap: 2rem;
+        overflow-x: auto;
+        padding-bottom: 1.5rem; /* Space for scrollbar */
+        scroll-snap-type: x mandatory; /* Makes scrolling snap to items */
+        -webkit-overflow-scrolling: touch; /* Smooth scrolling on iOS */
+        
+        /* Styling the scrollbar */
+        scrollbar-width: thin;
+        scrollbar-color: #cbd5e1 #f1f5f9;
+    }
+
+    /* Webkit scrollbar styling */
+    .project-slider::-webkit-scrollbar {
+        height: 8px;
+    }
+    .project-slider::-webkit-scrollbar-track {
+        background: #f1f5f9;
+        border-radius: 4px;
+    }
+    .project-slider::-webkit-scrollbar-thumb {
+        background: #cbd5e1;
+        border-radius: 4px;
+        border: 2px solid #f1f5f9;
+    }
+    .project-slider::-webkit-scrollbar-thumb:hover {
+        background: #94a3b8;
+    }
+
+    .project-card {
+        /* Flex properties for slider */
+        flex: 0 0 auto; /* Don't shrink, keep width */
+        width: 340px;   /* Fixed width for consistency in slider */
+        scroll-snap-align: start; /* Where the item snaps to */
+
+        /* Existing styles */
+        background: var(--card-bg);
+        border-radius: 12px;
+        padding: 2rem;
+        border: 1px solid #e2e8f0;
+        display: flex;
+        flex-direction: column;
+        box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05);
+        transition: transform 0.2s, box-shadow 0.2s;
+    }
+
+    .project-card:hover {
+         transform: translateY(-3px);
+         box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.08);
+    }
+
+    a.project-title {
+        color: var(--primary);
+        text-decoration: none;
+    }
+    a.project-title:hover {
+        color: var(--accent);
+    }
+    .project-title {
+        font-size: 1.25rem;
+        font-weight: 700;
+        color: var(--primary);
+        margin-bottom: 0.5rem;
+        display: block;
+    }
+    .project-desc {
+        font-size: 0.95rem;
+        color: #475569;
+        margin-bottom: 1.5rem;
+        flex-grow: 1; /* Ensures tech tags are pushed to bottom */
+    }
+
+    a.demo-link {
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+        margin-top: 0.75rem;
+        color: var(--accent);
+        text-decoration: none;
+        font-weight: 600;
+        font-size: 0.95rem;
+    }
+    a.demo-link:hover {
+        text-decoration: underline;
+    }
+
+    @media (max-width: 768px) {
+        h1 { font-size: 2.2rem; }
+        .job-header { flex-direction: column; gap: 5px; }
+        .project-card { width: 280px; } /* Slightly narrower on mobile */
+    }
+    /* iconos incluidos en la página, enlaces a la otra web e impresión */
+    .i { width: 1em; height: 1em; fill: currentColor; vertical-align: -.125em; flex: none; }
+    h3.job-title, .project-card h3 { margin: 0; font-size: inherit; }
+    h3.job-title { font-size: 1.25rem; }
+    .timeline-item a { color: var(--accent); }
+    .timeline-item .job-header:last-child { margin-bottom: 0; }
+    .job-date { color: #64748b; }
+    .otras { display: flex; flex-wrap: wrap; justify-content: center; gap: .4rem 1.5rem; margin-top: 1.5rem; font-size: .95rem; }
+    .otras a, footer a { color: var(--accent); }
+    footer { text-align: center; margin-top: 4rem; padding-bottom: 2rem; color: #64748b; font-size: .9rem; }
+    @media (max-width: 768px) { header { padding: 3rem 0; } }
+    @media print { .otras { display: none; } header { padding: 0 0 1rem; margin-bottom: 1rem; } section { margin-bottom: 1.5rem; } .project-slider { flex-wrap: wrap; overflow: visible; } .project-card, .timeline-item, .skill-card { break-inside: avoid; box-shadow: none; } }
+</style>
 </head>
 <body>
-<nav><a href="/en/">See the 3D website</a><a href="/cv-en.pdf">CV (PDF)</a><a href="/cv/" hreflang="es" lang="es">Español</a></nav>
+<!-- Iconos: Font Awesome Free 6.4.0, fontawesome.com, CC BY 4.0 -->
+<svg style="display:none" aria-hidden="true"><symbol id="correo" viewBox="0 0 512 512"><path d="M48 64C21.5 64 0 85.5 0 112c0 15.1 7.1 29.3 19.2 38.4L236.8 313.6c11.4 8.5 27 8.5 38.4 0L492.8 150.4c12.1-9.1 19.2-23.3 19.2-38.4c0-26.5-21.5-48-48-48H48zM0 176V384c0 35.3 28.7 64 64 64H448c35.3 0 64-28.7 64-64V176L294.4 339.2c-22.8 17.1-54 17.1-76.8 0L0 176z"/></symbol><symbol id="linkedin" viewBox="0 0 448 512"><path d="M416 32H31.9C14.3 32 0 46.5 0 64.3v383.4C0 465.5 14.3 480 31.9 480H416c17.6 0 32-14.5 32-32.3V64.3c0-17.8-14.4-32.3-32-32.3zM135.4 416H69V202.2h66.5V416zm-33.2-243c-21.3 0-38.5-17.3-38.5-38.5S80.9 96 102.2 96c21.2 0 38.5 17.3 38.5 38.5 0 21.3-17.2 38.5-38.5 38.5zm282.1 243h-66.4V312c0-24.8-.5-56.7-34.5-56.7-34.6 0-39.9 27-39.9 54.9V416h-66.4V202.2h63.7v29.2h.9c8.9-16.8 30.6-34.5 62.9-34.5 67.2 0 79.7 44.3 79.7 101.9V416z"/></symbol><symbol id="github" viewBox="0 0 496 512"><path d="M165.9 397.4c0 2-2.3 3.6-5.2 3.6-3.3.3-5.6-1.3-5.6-3.6 0-2 2.3-3.6 5.2-3.6 3-.3 5.6 1.3 5.6 3.6zm-31.1-4.5c-.7 2 1.3 4.3 4.3 4.9 2.6 1 5.6 0 6.2-2s-1.3-4.3-4.3-5.2c-2.6-.7-5.5.3-6.2 2.3zm44.2-1.7c-2.9.7-4.9 2.6-4.6 4.9.3 2 2.9 3.3 5.9 2.6 2.9-.7 4.9-2.6 4.6-4.6-.3-1.9-3-3.2-5.9-2.9zM244.8 8C106.1 8 0 113.3 0 252c0 110.9 69.8 205.8 169.5 239.2 12.8 2.3 17.3-5.6 17.3-12.1 0-6.2-.3-40.4-.3-61.4 0 0-70 15-84.7-29.8 0 0-11.4-29.1-27.8-36.6 0 0-22.9-15.7 1.6-15.4 0 0 24.9 2 38.6 25.8 21.9 38.6 58.6 27.5 72.9 20.9 2.3-16 8.8-27.1 16-33.7-55.9-6.2-112.3-14.3-112.3-110.5 0-27.5 7.6-41.3 23.6-58.9-2.6-6.5-11.1-33.3 2.6-67.9 20.9-6.5 69 27 69 27 20-5.6 41.5-8.5 62.8-8.5s42.8 2.9 62.8 8.5c0 0 48.1-33.6 69-27 13.7 34.7 5.2 61.4 2.6 67.9 16 17.7 25.8 31.5 25.8 58.9 0 96.5-58.9 104.2-114.8 110.5 9.2 7.9 17 22.9 17 46.4 0 33.7-.3 75.4-.3 83.6 0 6.5 4.6 14.4 17.3 12.1C428.2 457.8 496 362.9 496 252 496 113.3 383.5 8 244.8 8zM97.2 352.9c-1.3 1-1 3.3.7 5.2 1.6 1.6 3.9 2.3 5.2 1 1.3-1 1-3.3-.7-5.2-1.6-1.6-3.9-2.3-5.2-1zm-10.8-8.1c-.7 1.3.3 2.9 2.3 3.9 1.6 1 3.6.7 4.3-.7.7-1.3-.3-2.9-2.3-3.9-2-.6-3.6-.3-4.3.7zm32.4 35.6c-1.6 1.3-1 4.3 1.3 6.2 2.3 2.3 5.2 2.6 6.5 1 1.3-1.3.7-4.3-1.3-6.2-2.2-2.3-5.2-2.6-6.5-1zm-11.4-14.7c-1.6 1-1.6 3.6 0 5.9 1.6 2.3 4.3 3.3 5.6 2.3 1.6-1.3 1.6-3.9 0-6.2-1.4-2.3-4-3.3-5.6-2z"/></symbol><symbol id="youtube" viewBox="0 0 576 512"><path d="M549.655 124.083c-6.281-23.65-24.787-42.276-48.284-48.597C458.781 64 288 64 288 64S117.22 64 74.629 75.486c-23.497 6.322-42.003 24.947-48.284 48.597-11.412 42.867-11.412 132.305-11.412 132.305s0 89.438 11.412 132.305c6.281 23.65 24.787 41.5 48.284 47.821C117.22 448 288 448 288 448s170.78 0 213.371-11.486c23.497-6.321 42.003-24.171 48.284-47.821 11.412-42.867 11.412-132.305 11.412-132.305s0-89.438-11.412-132.305zm-317.51 213.508V175.185l142.739 81.205-142.739 81.201z"/></symbol><symbol id="codigo" viewBox="0 0 640 512"><path d="M392.8 1.2c-17-4.9-34.7 5-39.6 22l-128 448c-4.9 17 5 34.7 22 39.6s34.7-5 39.6-22l128-448c4.9-17-5-34.7-22-39.6zm80.6 120.1c-12.5 12.5-12.5 32.8 0 45.3L562.7 256l-89.4 89.4c-12.5 12.5-12.5 32.8 0 45.3s32.8 12.5 45.3 0l112-112c12.5-12.5 12.5-32.8 0-45.3l-112-112c-12.5-12.5-32.8-12.5-45.3 0zm-306.7 0c-12.5-12.5-32.8-12.5-45.3 0l-112 112c-12.5 12.5-12.5 32.8 0 45.3l112 112c12.5 12.5 32.8 12.5 45.3 0s12.5-32.8 0-45.3L77.3 256l89.4-89.4c12.5-12.5 12.5-32.8 0-45.3z"/></symbol><symbol id="portatil" viewBox="0 0 640 512"><path d="M64 96c0-35.3 28.7-64 64-64H512c35.3 0 64 28.7 64 64V352H512V96H128V352H64V96zM0 403.2C0 392.6 8.6 384 19.2 384H620.8c10.6 0 19.2 8.6 19.2 19.2c0 42.4-34.4 76.8-76.8 76.8H76.8C34.4 480 0 445.6 0 403.2zM281 209l-31 31 31 31c9.4 9.4 9.4 24.6 0 33.9s-24.6 9.4-33.9 0l-48-48c-9.4-9.4-9.4-24.6 0-33.9l48-48c9.4-9.4 24.6-9.4 33.9 0s9.4 24.6 0 33.9zM393 175l48 48c9.4 9.4 9.4 24.6 0 33.9l-48 48c-9.4 9.4-24.6 9.4-33.9 0s-9.4-24.6 0-33.9l31-31-31-31c-9.4-9.4-9.4-24.6 0-33.9s24.6-9.4 33.9 0z"/></symbol><symbol id="maletin" viewBox="0 0 512 512"><path d="M184 48H328c4.4 0 8 3.6 8 8V96H176V56c0-4.4 3.6-8 8-8zm-56 8V96H64C28.7 96 0 124.7 0 160v96H192 320 512V160c0-35.3-28.7-64-64-64H384V56c0-30.9-25.1-56-56-56H184c-30.9 0-56 25.1-56 56zM512 288H320v32c0 17.7-14.3 32-32 32H224c-17.7 0-32-14.3-32-32V288H0V416c0 35.3 28.7 64 64 64H448c35.3 0 64-28.7 64-64V288z"/></symbol><symbol id="trofeo" viewBox="0 0 576 512"><path d="M400 0H176c-26.5 0-48.1 21.8-47.1 48.2c.2 5.3 .4 10.6 .7 15.8H24C10.7 64 0 74.7 0 88c0 92.6 33.5 157 78.5 200.7c44.3 43.1 98.3 64.8 138.1 75.8c23.4 6.5 39.4 26 39.4 45.6c0 20.9-17 37.9-37.9 37.9H192c-17.7 0-32 14.3-32 32s14.3 32 32 32H384c17.7 0 32-14.3 32-32s-14.3-32-32-32H357.9C337 448 320 431 320 410.1c0-19.6 15.9-39.2 39.4-45.6c39.9-11 93.9-32.7 138.2-75.8C542.5 245 576 180.6 576 88c0-13.3-10.7-24-24-24H446.4c.3-5.2 .5-10.4 .7-15.8C448.1 21.8 426.5 0 400 0zM48.9 112h84.4c9.1 90.1 29.2 150.3 51.9 190.6c-24.9-11-50.8-26.5-73.2-48.3c-32-31.1-58-76-63-142.3zM464.1 254.3c-22.4 21.8-48.3 37.3-73.2 48.3c22.7-40.3 42.8-100.5 51.9-190.6h84.4c-5.1 66.3-31.1 111.2-63 142.3z"/></symbol><symbol id="birrete" viewBox="0 0 640 512"><path d="M320 32c-8.1 0-16.1 1.4-23.7 4.1L15.8 137.4C6.3 140.9 0 149.9 0 160s6.3 19.1 15.8 22.6l57.9 20.9C57.3 229.3 48 259.8 48 291.9v28.1c0 28.4-10.8 57.7-22.3 80.8c-6.5 13-13.9 25.8-22.5 37.6C0 442.7-.9 448.3 .9 453.4s6 8.9 11.2 10.2l64 16c4.2 1.1 8.7 .3 12.4-2s6.3-6.1 7.1-10.4c8.6-42.8 4.3-81.2-2.1-108.7C90.3 344.3 86 329.8 80 316.5V291.9c0-30.2 10.2-58.7 27.9-81.5c12.9-15.5 29.6-28 49.2-35.7l157-61.7c8.2-3.2 17.5 .8 20.7 9s-.8 17.5-9 20.7l-157 61.7c-12.4 4.9-23.3 12.4-32.2 21.6l159.6 57.6c7.6 2.7 15.6 4.1 23.7 4.1s16.1-1.4 23.7-4.1L624.2 182.6c9.5-3.4 15.8-12.5 15.8-22.6s-6.3-19.1-15.8-22.6L343.7 36.1C336.1 33.4 328.1 32 320 32zM128 408c0 35.3 86 72 192 72s192-36.7 192-72L496.7 262.6 354.5 314c-11.1 4-22.8 6-34.5 6s-23.5-2-34.5-6L143.3 262.6 128 408z"/></symbol></svg>
 <header>
-<h1>Cristina Caballero Rivas</h1>
-<p>Data and backend engineer. I make complex systems visible from the inside.</p>
-<p>In 2027 I join <b>Prosper AI as AI Product Manager</b>, through its Excellence Fellowship, and in June I finish my double degree in Data Science and Telecommunication Engineering at UC3M. Based in Madrid.</p>
-<p><a href="mailto:cristina.caballero.rivas@gmail.com">cristina.caballero.rivas@gmail.com</a> · <a href="https://linkedin.com/in/cristina-caballero-rivas">LinkedIn</a> · <a href="https://github.com/criscaballero">GitHub</a></p>
+  <div class="container hero-content">
+    <h1>Cristina Caballero Rivas</h1>
+    <div class="role">Telecommunication Engineering &amp; Data Science</div>
+    <p class="bio">Dual-degree student in Telecommunication Engineering &amp; Data Science at UC3M (graduating 2027). Recently Software Engineering Intern at The Trade Desk, working on observability for large-scale data systems. Joining Prosper AI as AI Product Manager in 2027.</p>
+    <div class="social-links">
+      <a href="mailto:cristina.caballero.rivas@gmail.com" title="Email" aria-label="Email"><svg class="i" aria-hidden="true"><use href="#correo"/></svg></a>
+      <a href="https://linkedin.com/in/cristina-caballero-rivas" target="_blank" rel="noopener" title="LinkedIn" aria-label="LinkedIn"><svg class="i" aria-hidden="true"><use href="#linkedin"/></svg></a>
+      <a href="https://github.com/criscaballero" target="_blank" rel="noopener" title="GitHub" aria-label="GitHub"><svg class="i" aria-hidden="true"><use href="#github"/></svg></a>
+    </div>
+    <nav class="otras"><a href="/en/">See the 3D website</a><a href="/cv-en.pdf">CV (PDF)</a><a href="/cv/" hreflang="es" lang="es">Español</a></nav>
+  </div>
 </header>
-<main>
-<section>
-<h2 id="experiencia">Experience</h2>
-<section id="prosper"><section><div><h3>Prosper AI</h3><p>AI Product Manager, Excellence Fellowship · starting in 2027</p></div>
- <p>I'll be working on the product behind their AI voice agents, which handle calls and paperwork for healthcare providers in the United States: scheduling, insurance and billing.</p>
- <ul><li>The <b>Excellence Fellowship</b> is their programme for final-year students: six full-time months in the AI Product Management team, with a mentor.</li>
- <li>I already knew the problem: <a href="#arena">Vortex</a>, our voice agent for clinics, won the <b>Prosper track</b> at HackSpain.</li></ul>
- <p>Voice agents · LLMs · Product · Healthcare</p>
- <div><h4>What Prosper AI does</h4> <p>Clinics spend hours on the phone about appointments, insurance and bills. Prosper AI makes voice agents that take care of those calls. It is a Y Combinator startup.</p>
- <ol><li>A patient calls, or the clinic needs to call an insurer.</li>
- <li>The agent talks, asks for the details and checks the calendar or the coverage.</li>
- <li>The outcome is written into the clinic's electronic records.</li></ol></div></section></section>
-<section id="ttd"><section><div><h3>The Trade Desk</h3><p>Software Engineering Intern · Jun – Sep 2026 · Madrid</p></div>
- <p>I worked on observability for real-time data pipelines, so that a failure shows up early and people know where to look.</p>
- <ul><li><b>Dashboards and alerts</b> that show whether the system is healthy.</li>
- <li><b>Automatic checks</b> that data arrives complete and on time.</li>
- <li><b>Metrics</b> on data quality.</li></ul>
- <p>Python · Apache Flink · Kafka · Elasticsearch · Prometheus · Grafana</p>
- <div><h4>What The Trade Desk does</h4> <p>When you open a page with ads, each slot is auctioned on the spot. The Trade Desk is the platform brands and their agencies use to buy those slots: on websites, video, connected TV, podcasts and outdoor screens.</p>
- <ol><li>A brand says who it wants to reach and how much it can spend.</li>
- <li>Someone opens a page and the free slot goes up for auction.</li>
- <li>The platform works out what that slot is worth to the brand and bids for it.</li>
- <li>If it wins, the ad appears while the page finishes loading.</li></ol>
- <p>It charges a percentage of what advertisers spend. With so many auctions at once, knowing quickly when something breaks is part of the business, and that is where my work came in.</p></div></section></section>
-<section id="ey"><section><div><h3>EY</h3><p>Summer Intern, AI &amp; Data Center of Excellence · Summer 2025 · Madrid</p></div>
- <p>Python text-summarisation pipelines that halved document processing time.</p>
- <ul><li>Machine learning models deployed with <b>Docker and Azure</b>.</li>
- <li><b>Neo4j</b> integration to extract knowledge from documents as a graph.</li>
- <li>Generative AI solutions as part of an agile team.</li></ul>
- <p>Python · Docker · Azure · Neo4j</p>
- <div><h4>What EY does</h4> <p>It is one of the Big Four professional services firms. Other companies hire it project by project: a team comes in, solves the problem with the client and moves on to the next one.</p>
- <dl><dt>Assurance</dt>
-<dd>Checks that a company's accounts can be trusted.</dd>
- <dt>Consulting</dt>
-<dd>Technology, data and AI so the client works better. I was in the AI and data centre of excellence.</dd>
- <dt>Tax</dt>
-<dd>Taxes and rules in each country.</dd>
- <dt>Strategy and transactions</dt>
-<dd>Buying or selling a company, or changing its course.</dd></dl></div></section></section>
-</section>
-<section>
-<h2 id="hackatones">Hackathons</h2>
-<section id="arena"><section><div><div><h3>Vortex</h3> <a href="https://github.com/jferreiros/vortex">code</a></div>
-<p>Prosper track winner at HackSpain · 2026</p></div>
- <p>A voice agent for clinics that books, reschedules and cancels appointments over real calls, with a live monitoring dashboard.</p>
-  <p><a href="https://youtu.be/1qrWvk4LVIQ">Watch the demo on YouTube</a></p>
-  <p>We cut a booking chain from about 989 ms to about 3 ms.</p>
- <p>Python · FastAPI · Twilio · ElevenLabs · LLM tool calling</p></section>
- <section id="preply"><div><div><h3>Language Progress Tracker</h3> <a href="https://github.com/centenohugo/Project-Barcelona">code</a></div>
-<p>First prize in the Preply challenge at Project Europe · Barcelona, 2026</p></div>
- <p>A web app that measures how a language student improves, using their own lessons. Built in a team of three.</p>
-  <p><a href="https://youtu.be/6ZqDSOONAcM">Watch the demo on YouTube</a></p>
- <p>Python · spaCy · CEFR levels</p></section></section>
-</section>
-<section>
-<h2 id="proyectos">Projects</h2>
-<section id="lab"><section><div><div><h3>next-hop</h3></div>
-<p>Travel planner. We're building it now · since Sep 2026</p></div>
- <p>It turns a short survey into a city itinerary made for you. I'm building it with Marta Sierra at <a href="https://next-hop.eu">next-hop.eu</a>.</p>
- <ul><li>I benchmarked <b>13 routing algorithms</b> to pick the one in the optimiser.</li>
- <li>I built the <b>data pipeline</b> behind a verified catalogue of places.</li></ul>
- <p>Next.js · TypeScript · PostgreSQL · Redis</p>
- <p><a href="https://next-hop.eu">Open next-hop.eu</a></p></section>
- <section id="bidatia"><div><div><h3>BiDATiA</h3></div>
-<p>Data observability system · team project, UC3M, 2026</p></div>
- <p>It watches over a company's data and answers three questions: is it correct, does the expected data arrive and is it up to date?</p>
- <p><a href="/bidatia/">Open the report</a></p>
- <ul><li>The report sums up <b>76 checks</b> on 1.26 million synthetic records.</li>
- <li>I built the <b>volume alerts</b> and the error limits for each period.</li>
- <li>When there is too little data to judge, the system says so.</li></ul>
- <p>Python · PostgreSQL · Spark</p></section>
- <section id="carrera"><div><div><h3>Race strategy</h3> <a href="https://github.com/criscaballero/race-strategy-sim">code</a></div>
-<p>Simulator with reinforcement learning · 2025</p></div>
- <p>An agent (PPO) learns when to push, when to look after the tyres and when to pit, with uncertainty on every lap.</p>
-   <p>Python · Gymnasium · Stable-Baselines3 · Streamlit</p></section>
- <section id="mas-proyectos"><div><h3>More projects</h3></div>
- <ul><li><h4>Distributed column database</h4><p>Python storage engine for analytical queries, with MapReduce. 50% better query performance than row storage.</p></li>
- <li><h4>Face anonymizer</h4><p>Recognises and hides a face from a single example, with transfer learning in PyTorch.</p></li>
- <li><h4>Sign language</h4><p>Hand gesture classifier, using PCA and LDA to reduce dimensions.</p></li>
- <li><h4>Plan your adventure</h4><p>Web app to organise group plans, with calendar and coordination. JavaScript, HTML and CSS.</p></li>
- <li><div><h4>This website</h4> <a href="https://github.com/criscaballero/criscaballero.github.io">code</a></div>
-<p>A city modelled in Python with Blender and drawn with three.js, no frameworks.</p></li></ul>
- <p><a href="https://github.com/criscaballero">My GitHub</a></p></section></section>
-</section>
-<section>
-<h2 id="estudios">Education</h2>
-<section id="uc3m"><section><div><h3>Universidad Carlos III de Madrid</h3><p>Double degree in Data Science &amp; Telecommunication Engineering, with a minor in Business · 2022 – Jun 2027</p></div>
- <ul><li>8.56 GPA out of 10</li><li>top 5 of the class</li><li>4 excellence scholarships</li></ul>
- <p>Machine learning, neural networks, optimisation, databases, distributed systems, operating systems and massive computing.</p></section>
- <section id="asignaturas"><div><h3>Courses</h3><p>First to fifth year. The final one, 2026-27, is under way.</p></div>
- <div><p><b>Data &amp; AI:</b> Introduction to Data Science, Statistical Learning, Machine Learning I &amp; II, Machine Learning Applications, Neural Networks, Predictive Modeling, Bayesian Data Analysis, Optimization and Analytics, Massive Computing, Audio, Video &amp; Computer Vision, Web Analytics, Data Science Project.</p>
- <p><b>Maths &amp; statistics:</b> Calculus I &amp; II, Linear Algebra, Probability and Data Analysis, Introduction to Statistical Modeling, Discrete Mathematics, Advanced Mathematics, Numerical Methods.</p>
- <p><b>Software &amp; systems:</b> Programming, Systems Programming, Algorithms and Data Structures, Databases, Operating Systems, Systems Architecture, Web Applications, Telematic Applications, Microprocessor-based Digital Systems, Data Protection &amp; Cybersecurity.</p>
- <p><b>Networks &amp; telecom:</b> Access Networks and Shared Media, Networks and Communication Services, Switching, Linear Systems, Statistical Signal Processing, Communication Theory, Digital Communications, Electromagnetic Fields, High-Frequency Technologies, Telecommunication Systems, Telecom Projects &amp; Regulation.</p>
- <p><b>Electronics &amp; physics:</b> Physics, Systems and Circuits, Digital Electronics, Electronic Components and Circuits, Electronic Systems, Integrated Circuits and Microelectronics, Photonics.</p>
- <p><b>Business &amp; skills:</b> Introduction to Business, Legal &amp; Ethical Aspects of Data, Skills: Humanities, Information Skills, Interpersonal Professional Skills.</p></div></section>
- <section id="singapur"><div><h3>NTU Singapore</h3><p>A year of exchange in Electrical &amp; Electronic Engineering · 2024 – 2025</p></div>
- <p>A whole year, 11,000 km from home.</p>
- <h4>What I studied there</h4> <ul><li>Distributed systems</li>
- <li>Cloud computing</li>
- <li>Large-scale data management</li></ul></section></section>
-</section>
-<section>
-<h2 id="articulos">Articles</h2>
-<section id="biblioteca"><section id="lecturas"><div><p>Nine articles on data and business I wrote with Emma Rodríguez for the Business Analytics UC3M blog. They are in Spanish.</p></div>
- <ul><li><a href="https://bauc3m.com/la-evolucion-y-el-futuro-de-los-roles-en-data-science/" lang="es"><b>La evolución y el futuro de los roles en Data Science</b> · bauc3m.com</a></li>
- <li><a href="https://bauc3m.com/la-consultoria-estrategica-un-dia-en-oliver-wyman/" lang="es"><b>La consultoría estratégica: un día en Oliver Wyman</b> · bauc3m.com</a></li>
- <li><a href="https://bauc3m.com/fintech-reinventando-el-mundo-de-las-finanzas" lang="es"><b>FinTech: reinventando el mundo de las finanzas</b> · bauc3m.com</a></li>
- <li><a href="https://bauc3m.com/la-etica-en-el-uso-de-datos-responsabilidad-en-la-era-digital" lang="es"><b>La ética en el uso de datos</b> · bauc3m.com</a></li>
- <li><a href="https://bauc3m.com/analisis-empresarial-sin-datos-masivos-gracias-a-la-ia/" lang="es"><b>Análisis empresarial sin datos masivos gracias a la IA</b> · bauc3m.com</a></li>
- <li><a href="https://bauc3m.com/del-servidor-a-la-nube-la-revolucion-de-cloud-computing/" lang="es"><b>Del servidor a la nube: la revolución del Cloud Computing</b> · bauc3m.com</a></li>
- <li><a href="https://bauc3m.com/la-personalizacion-de-los-productos-financieros/" lang="es"><b>La personalización de los productos financieros</b> · bauc3m.com</a></li>
- <li><a href="https://bauc3m.com/sports-data-campus-conexion-entre-los-datos-y-el-mundo-deportivo/" lang="es"><b>Sports Data Campus: los datos en el mundo deportivo</b> · bauc3m.com</a></li>
- <li><a href="https://bauc3m.com/startups-y-datos/" lang="es"><b>Startups y datos: la pareja perfecta</b> · bauc3m.com</a></li></ul>
- <div><h4>Business Analytics UC3M</h4> <p>It is the UC3M student association that brings data and business together. I was its Content Leader, coordinating 10 students who created analytics and BI content.</p></div></section></section>
-</section>
-<section>
-<h2 id="tecnologias">What I work with</h2>
-<dl><dt>Languages</dt>
-<dd>Python (FastAPI), SQL, TypeScript, Java, C++, R, MATLAB</dd>
- <dt>Data &amp; observability</dt>
-<dd>Flink, Kafka, Spark, PostgreSQL, Elasticsearch, Prometheus, Grafana</dd>
- <dt>AI</dt>
-<dd>LLMs and tool-calling agents, voice agents, PyTorch, TensorFlow, scikit-learn, reinforcement learning</dd>
- <dt>Tools &amp; cloud</dt>
-<dd>Docker, Kubernetes, Helm, Azure, Git, GitLab CI, Linux, Twilio, ElevenLabs, Neo4j, Redis, Next.js</dd>
- <dt>AI-assisted coding</dt>
-<dd>Cursor, Claude, Copilot</dd>
- <dt>Spoken</dt>
-<dd>Spanish (native), English (C1), French (B1)</dd></dl>
-</section>
-<section>
-<h2 id="deporte">Sport</h2>
-<section id="range"><section><div><h3>Olympic shooting</h3></div>
- <p>I'm a high-performance athlete in Olympic shooting in the Madrid region. It gives me focus, precision and calm under pressure.</p>
- <p>I also play Touch, rugby without the tackles.</p></section></section>
-</section>
+
+<main class="container">
+  <section>
+    <h2><svg class="i" aria-hidden="true"><use href="#codigo"/></svg> Technical Stack</h2>
+    <div class="skills-grid">
+      <div class="skill-card"><h3>Languages</h3><div class="tech-tags"><span class="tag">Python</span><span class="tag">Java</span><span class="tag">JavaScript</span><span class="tag">SQL</span><span class="tag">R</span><span class="tag">C++</span></div></div>
+      <div class="skill-card"><h3>AI &amp; Data</h3><div class="tech-tags"><span class="tag">PyTorch</span><span class="tag">TensorFlow</span><span class="tag">Pandas</span><span class="tag">Scikit-learn</span><span class="tag">PCA/LDA</span><span class="tag">Neo4j</span></div></div>
+      <div class="skill-card"><h3>Data &amp; Observability</h3><div class="tech-tags"><span class="tag">Apache Flink</span><span class="tag">Apache Kafka</span><span class="tag">Elasticsearch</span><span class="tag">Prometheus</span><span class="tag">Grafana</span></div></div>
+      <div class="skill-card"><h3>AI-assisted Development</h3><div class="tech-tags"><span class="tag">Cursor</span><span class="tag">Claude</span><span class="tag">Copilot</span></div></div>
+      <div class="skill-card"><h3>Infrastructure &amp; Web</h3><div class="tech-tags"><span class="tag">Docker</span><span class="tag">Azure</span><span class="tag">Git</span><span class="tag">HTML5/CSS3</span><span class="tag">MapReduce</span></div></div>
+    </div>
+  </section>
+
+  <section>
+    <h2><svg class="i" aria-hidden="true"><use href="#portatil"/></svg> Engineered Projects</h2>
+    <div class="project-slider-container">
+    <div class="project-slider" tabindex="0" role="group" aria-label="Projects">
+      <div class="project-card">
+        <h3><a class="project-title" href="https://github.com/jferreiros/vortex" target="_blank" rel="noopener">Vortex - HackSpain Prosper track winner <svg class="i" aria-hidden="true"><use href="#github"/></svg></a></h3>
+        <p class="project-desc">Co-built a clinic voice-agent project for appointment booking and rescheduling, with live calls and a monitoring dashboard. Winner of the Prosper track at HackSpain 2026.</p>
+        <div class="tech-tags"><span class="tag">Voice Agents</span><span class="tag">Monitoring</span><span class="tag">Prosper Track Winner</span></div>
+        <a class="demo-link" href="https://youtu.be/1qrWvk4LVIQ" target="_blank" rel="noopener"><svg class="i" aria-hidden="true"><use href="#youtube"/></svg> Watch the demo</a>
+      </div>
+      <div class="project-card">
+        <h3><a class="project-title" href="https://github.com/centenohugo/Project-Barcelona" target="_blank" rel="noopener">Language Progress Tracker - Hackathon Winner <svg class="i" aria-hidden="true"><use href="#github"/></svg></a></h3>
+        <p class="project-desc">First prize at the Project Europe Hackathon 2026 (Preply challenge), Barcelona. Web app that tracks students' language improvement from their lessons; built in a team of 3.</p>
+        <div class="tech-tags"><span class="tag">Web App</span><span class="tag">Hackathon 1st Prize</span></div>
+        <a class="demo-link" href="https://youtu.be/6ZqDSOONAcM" target="_blank" rel="noopener"><svg class="i" aria-hidden="true"><use href="#youtube"/></svg> Watch the demo</a>
+      </div>
+      <div class="project-card">
+        <h3><span class="project-title">Sign Language Classifier</span></h3>
+        <p class="project-desc">Developed a computer vision model to recognize and classify hand gestures into sign language symbols from images. Implemented dimensionality reduction using PCA and LDA techniques to optimize feature extraction and model performance.</p>
+        <div class="tech-tags"><span class="tag">Python</span><span class="tag">PCA &amp; LDA</span><span class="tag">Scikit-learn</span><span class="tag">Computer Vision</span></div>
+      </div>
+      <div class="project-card">
+        <h3><span class="project-title">Plan your adventure</span></h3>
+        <p class="project-desc">Co-developed a responsive web application designed for planning social events and adventures. Implemented interactive user interfaces and frontend logic for user coordination and scheduling.</p>
+        <div class="tech-tags"><span class="tag">JavaScript</span><span class="tag">HTML5</span><span class="tag">CSS3</span></div>
+      </div>
+      <div class="project-card">
+        <h3><span class="project-title">Distributed Column Database</span></h3>
+        <p class="project-desc">Designed a storage engine optimized for read-heavy analytical workloads. Implemented MapReduce algorithms improving query performance by 50% vs row-based baselines.</p>
+        <div class="tech-tags"><span class="tag">Python</span><span class="tag">MapReduce</span><span class="tag">Distributed Systems</span></div>
+      </div>
+      <div class="project-card">
+        <h3><a class="project-title" href="https://github.com/criscaballero/race-strategy-sim" target="_blank" rel="noopener">Race Strategy Simulation (RL) <svg class="i" aria-hidden="true"><use href="#github"/></svg></a></h3>
+        <p class="project-desc">Developed Reinforcement Learning agents that learn when to push, when to save the tyres and when to pit, with uncertainty on every lap.</p>
+        <div class="tech-tags"><span class="tag">Python</span><span class="tag">Reinforcement Learning</span></div>
+      </div>
+      <div class="project-card">
+        <h3><span class="project-title">Few-Shot Face Anonymizer</span></h3>
+        <p class="project-desc">Built a one-shot recognition and anonymization model using Transfer Learning to handle limited data scenarios effectively.</p>
+        <div class="tech-tags"><span class="tag">PyTorch</span><span class="tag">Computer Vision</span></div>
+      </div>
+    </div>
+    </div>
+  </section>
+
+  <section>
+    <h2><svg class="i" aria-hidden="true"><use href="#maletin"/></svg> Professional Experience</h2>
+    <div class="timeline-item">
+      <div class="job-header">
+        <div><h3 class="job-title">AI Product Manager, Excellence Fellowship</h3><div class="job-company">Prosper AI</div></div>
+        <div class="job-date">Starting in 2027</div>
+      </div>
+    </div>
+    <div class="timeline-item">
+      <div class="job-header">
+        <div><h3 class="job-title">Next Hop - currently building</h3></div>
+      </div>
+      <p>Choose where, when, who with and how much to spend, and it plans the trip your way, using open data from each city and its public transport. Marta Sierra and I are building it. <a href="https://next-hop.eu" target="_blank" rel="noopener">next-hop.eu</a></p>
+    </div>
+    <div class="timeline-item">
+      <div class="job-header">
+        <div><h3 class="job-title">Software Engineering Intern</h3><div class="job-company">The Trade Desk</div></div>
+        <div class="job-date">Jun 2026 - Sep 2026 | Madrid</div>
+      </div>
+      <ul class="tech-list">
+        <li>Worked on <strong>observability</strong> for real-time data pipelines.</li>
+        <li>Dashboards, alerts and automatic checks that data arrives complete and on time.</li>
+        <li>Metrics on data quality.</li>
+      </ul>
+    </div>
+    <div class="timeline-item">
+      <div class="job-header">
+        <div><h3 class="job-title">Summer Intern - AI &amp; Data Center of Excellence</h3><div class="job-company">EY (Ernst &amp; Young)</div></div>
+        <div class="job-date">Summer 2025 | Madrid</div>
+      </div>
+      <ul class="tech-list">
+        <li>Engineered Python-based text summarization pipelines, reducing document processing time by <strong>50%</strong>.</li>
+        <li>Deployed Machine Learning models using <strong>Docker</strong> and <strong>Azure</strong>, ensuring scalable environments.</li>
+        <li>Integrated <strong>Neo4j</strong> graph databases to enhance knowledge extraction for complex datasets.</li>
+        <li>Collaborated in an agile team to accelerate Generative AI solution delivery.</li>
+      </ul>
+    </div>
+    <div class="timeline-item">
+      <div class="job-header">
+        <div><h3 class="job-title">Content Leader</h3><div class="job-company">Business Analytics UC3M</div></div>
+        <div class="job-date">2023</div>
+      </div>
+      <ul class="tech-list">
+        <li>Led a team of 10 students producing technical educational content on Analytics and BI.</li>
+        <li>Managed workflows and ensured strict project deadlines were met.</li>
+      </ul>
+    </div>
+  </section>
+
+  <section>
+    <h2><svg class="i" aria-hidden="true"><use href="#trofeo"/></svg> Achievements</h2>
+    <ul class="tech-list">
+      <li><strong>Winner, HackSpain 2026</strong> - Prosper track, with Vortex.</li>
+      <li><strong>Winner, Project Europe Hackathon 2026</strong> - first prize in the Preply challenge, Barcelona.</li>
+      <li><strong>University Excellence Scholarship</strong> (2021/22, 2022/23, 2023/24, 2024/25).</li>
+      <li><strong>High-performance athlete in Olympic Shooting</strong> - focus, precision and calm decision-making under pressure.</li>
+    </ul>
+  </section>
+
+  <section>
+    <h2><svg class="i" aria-hidden="true"><use href="#birrete"/></svg> Education</h2>
+    <div class="timeline-item">
+      <div class="job-header">
+        <div><h3 class="job-title">Double degree in Data Science &amp; Telecommunication Engineering</h3><div class="job-company">Universidad Carlos III de Madrid (UC3M)</div></div>
+        <div class="job-date">2022 - Jun 2027 | GPA: 8.56/10 | Top 5 students in class</div>
+      </div>
+      <p><em>Minor in Business Management</em></p>
+      <p>Relevant Coursework: Algorithms &amp; Data Structures, Operating Systems, Machine Learning, Deep Learning, Distributed Systems, Cloud Computing.</p>
+    </div>
+    <div class="timeline-item">
+      <div class="job-header">
+        <div><h3 class="job-title">Exchange Student - Electrical &amp; Electronic Engineering</h3><div class="job-company">Nanyang Technological University (NTU), Singapore</div></div>
+        <div class="job-date">2024 - 2025</div>
+      </div>
+      <p>Focus Areas: Distributed Systems, Cloud Computing, and Scalable Data Management.</p>
+    </div>
+  </section>
 </main>
+
+<footer><p>© 2026 Cristina Caballero Rivas · <a href="https://github.com/criscaballero/criscaballero.github.io" target="_blank" rel="noopener">Source on GitHub</a></p></footer>
 </body>
 </html>

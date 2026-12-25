@@ -115,7 +115,7 @@ export async function crearMundo(lienzo, opc = {}) {
   function pintaTTD(t) {
     const g = cT.getContext('2d'), w = 690, h = 400; serie.push(clamp(.5 + .13 * Math.sin(t * 1.3) + .06 * Math.sin(t * 4.1) + (Math.random() - .5) * .06 + ((t % 14) > 12.6 ? .32 : 0), .05, .95)); serie.shift();
     g.fillStyle = '#07171a'; g.fillRect(0, 0, w, h); g.strokeStyle = 'rgba(120,220,205,.13)'; g.lineWidth = 2; for (let i = 1; i < 6; i++) { g.beginPath(); g.moveTo(0, 76 + i * 50); g.lineTo(w, 76 + i * 50); g.stroke(); }
-    g.fillStyle = '#d9fbf4'; g.font = '700 40px "Mona Sans", sans-serif'; g.fillText('Flink · Kafka · Elasticsearch', 30, 56); const al = serie.slice(-9).some(v => v > .8);
+    g.fillStyle = '#d9fbf4'; g.font = '700 40px "Mona Sans", sans-serif'; g.fillText(document.documentElement.lang === 'en' ? 'Real-time data' : 'Datos en tiempo real', 30, 56); const al = serie.slice(-9).some(v => v > .8);
     g.fillStyle = al ? '#ff6b52' : '#3ddc84'; g.beginPath(); g.arc(w - 44, 42, 14, 0, TAU); g.fill(); g.strokeStyle = al ? '#ff8a70' : '#49e2c4'; g.lineWidth = 7; g.lineJoin = 'round'; g.beginPath(); serie.forEach((v, i) => g.lineTo(i / 69 * w, h - 24 - v * 250)); g.stroke(); g.lineTo(w, h); g.lineTo(0, h); g.fillStyle = al ? 'rgba(255,107,82,.16)' : 'rgba(73,226,196,.14)'; g.fill();
     g.setLineDash([14, 12]); g.strokeStyle = 'rgba(255,207,74,.8)'; g.lineWidth = 3; g.beginPath(); g.moveTo(0, h - 24 - .8 * 250); g.lineTo(w, h - 24 - .8 * 250); g.stroke(); g.setLineDash([]); tT.needsUpdate = true;
   }

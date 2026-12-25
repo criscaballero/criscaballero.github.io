@@ -10,7 +10,7 @@ El CV es HTML normal. Detrás hay una ciudad en miniatura que se recorre al hace
 | --- | --- |
 | `index.html`, `en/index.html` | Páginas generadas. No se editan a mano. |
 | `bidatia/` | Informe de resultados de BiDATiA, con datos sintéticos (español e inglés). |
-| `tools/web/` | Plantilla bilingüe (`[[español||inglés]]`) y su generador. `sencilla.py` saca de ahí la versión sin 3D ni JavaScript (`cv/` y `en/cv/`). |
+| `tools/web/` | Plantilla bilingüe (`[[español||inglés]]`) y su generador. `anterior.html` es la versión sencilla, con el diseño de la web anterior (`cv/` y `en/cv/`). |
 | `css/`, `js/` | Estilos y módulos, sin compilación. three.js va incluido en `js/vendor/`. |
 | `tools/mundo/` | La ciudad en Python con Blender (`bpy`): piezas, materiales, luz y exportación. |
 | `assets/mundo/` | Modelo de la ciudad y de las salas (`salas/`), personas, texturas, mapa de paso y luz precalculada de día, al atardecer y de noche. |
