@@ -69,6 +69,7 @@ export function creaProtagonista(w, tr, som) {
   caja(.27, .38, .13, .075, '#f2b01e', xB - .165, yB - .02, 0); caja(.21, .17, .06, .04, '#e09c10', xB - .245, yB - .1, 0); caja(.12, .012, .015, .005, '#2b2f3a', xB - .28, yB - .035, 0);
   for (const s of [-1, 1]) { const c = new THREE.CatmullRomCurve3([[-.12, .13, .085], [-.03, .185, .092], [.075, .12, .1], [.1, 0, .105], [.05, -.13, .13], [-.08, -.17, .1]].map(([x, y, z]) => V(xB + x, yB + y, z * s))), t = new THREE.TubeGeometry(c, 24, .013, 6); const m = new THREE.Mesh(w.pinta(t, '#d99a12', .8), mAcc); mochila.add(m); }
   const cono = new THREE.Group(); cono.add(new THREE.Mesh(w.pinta(new THREE.ConeGeometry(.032, .12, 14).rotateX(PI), '#c98a48', .8), mAcc)); for (const [y, c, r] of [[.07, '#ff9ec4', .042], [.12, '#ffe08a', .034]]) { const b = new THREE.Mesh(w.pinta(new THREE.SphereGeometry(r, 16, 12), c, .45), mAcc); b.position.y = y; cono.add(b); } cono.visible = false; man.q.add(cono);
+  const cuch = new THREE.Group(); for (const [ge, c, x, y] of [[new THREE.CapsuleGeometry(.0045, .13, 4, 8).rotateZ(PI / 2), '#cfd3da', .03, 0], [new THREE.SphereGeometry(.021, 14, 8).scale(1.35, .3, 1), '#cfd3da', .115, 0], [new THREE.SphereGeometry(.016, 12, 8).scale(1.2, .7, 1), '#d8681f', .115, .008]]) { const b = new THREE.Mesh(w.pinta(ge, c, .35), mAcc); b.position.set(x, y, 0); cuch.add(b); } cuch.visible = false; man.q.add(cuch);
   // ---------- poses ----------
   const nq = () => Array.from({ length: n }, (_, i) => E.R[i].clone()), P = nq(), B = nq(), cad = V(), cB = V(), q1 = Q(), q2 = Q(), v1 = V(), v2 = V(), v3 = V(), X = V(1, 0, 0);
   const lee1 = (c, t, out, hip) => { let f = t * c.n; f = ((f % c.n) + c.n) % c.n; const i = Math.floor(f), j = (i + 1) % c.n, k = f - i; for (let b = 0; b < NH; b++) { out[b].fromArray(c.q, (i * NH + b) * 4); q1.fromArray(c.q, (j * NH + b) * 4); out[b].slerp(q1, k); } hip.fromArray(c.h, i * 3).lerp(v1.fromArray(c.h, j * 3), k); };
@@ -79,12 +80,12 @@ export function creaProtagonista(w, tr, som) {
   // gira un hueso para que apunte a una dirección (en el espacio de la persona), con fuerza k
   const mundo = i => { q2.copy(P[i]); for (let p = E.P[i]; p >= 0; p = E.P[p]) q2.premultiply(P[p]); return q2; };
   const apunta = (h, x, y, z, k) => { if (k <= .001) return; const i = ix[h], W0 = mundo(i).clone(), d = v2.copy(X).applyQuaternion(W0), qg = Q().setFromUnitVectors(d, v3.set(x, y, z).normalize()); const Wn = qg.multiply(W0), Wp = mundo(E.P[i]).clone().invert(); P[i].slerp(Wp.multiply(Wn), k); };
-  let vel = 0, f = 0, sen = 0, aire = 0, tq = 0, br = 0, sal = 0, hel = 0, hK = 0, parp = 2, mir = 0, idle = 0, tI = 0;
+  let vel = 0, f = 0, sen = 0, aire = 0, tq = 0, br = 0, sal = 0, hel = 0, hK = 0, com = 0, cK = 0, cT = 0, parp = 2, mir = 0, idle = 0, tI = 0;
   const api = {
     g, pel: piel, mat, som, cono, sentada: false, recta: false, brazosArriba: 0, saluda: 0, habla: 0, mira: null,
-    helado(s) { hel = s; },
+    helado(s) { hel = s; }, come(s) { com = s; cT = 0; hel = 0; },
     anima(dt, v, enAire, y0) {
-      const K = r => 1 - Math.exp(-dt * r); vel = mezcla(vel, v, K(10)); sen = mezcla(sen, api.sentada ? 1 : 0, K(9)); aire = mezcla(aire, enAire ? 1 : 0, K(11)); br = mezcla(br, api.brazosArriba, K(8)); tq += dt; if (hel > 0) hel -= dt; hK = mezcla(hK, hel > 0 ? 1 : 0, K(6)); cono.visible = hK > .3; if (api.saluda > 0) api.saluda -= dt; sal = mezcla(sal, api.saluda > 0 ? 1 : 0, K(6)); api.habla = Math.max(0, api.habla - dt);
+      const K = r => 1 - Math.exp(-dt * r); vel = mezcla(vel, v, K(10)); sen = mezcla(sen, api.sentada ? 1 : 0, K(9)); aire = mezcla(aire, enAire ? 1 : 0, K(11)); br = mezcla(br, api.brazosArriba, K(8)); tq += dt; if (hel > 0) hel -= dt; hK = mezcla(hK, hel > 0 ? 1 : 0, K(6)); cono.visible = hK > .3; if (com > 0) { com = v > .4 && cT > 1.2 ? 0 : com - dt; cT += dt; } cK = mezcla(cK, com > 0 ? 1 : 0, K(6)); cuch.visible = cK > .3; if (api.saluda > 0) api.saluda -= dt; sal = mezcla(sal, api.saluda > 0 ? 1 : 0, K(6)); api.habla = Math.max(0, api.habla - dt);
       const an = clamp(vel / .7, 0, 1), co = clamp((vel - 2.1) / .9, 0, 1), largo = clamp((vel - 2.8) / 3.4, 0, 1), paso = mezcla(C('anda').paso, C('corre').paso * mezcla(1.08, 1.5, largo), co); f = (f + vel * dt / paso) % 1;
       tI += dt; if (tI > 9) { tI = 0; idle = idle ? 0 : 1; } mir = mezcla(mir, idle, K(1.5)); lee1(C('quieta'), tq / C('quieta').dur, P, cad); if (mir > .01) { lee1(C('quieta2'), tq / C('quieta2').dur, B, cB); suma(mir); }
       if (an > .001) { lee1(C('anda'), f + f0.anda, B, cB); if (co > .001) { const S = B.map(q => q.clone()), h = cB.clone(); lee1(C('corre'), f + f0.corre, B, cB); if (largo > 0) for (let b = 1; b < NH; b++) { q2.copy(media[b]).invert().multiply(B[b]); const w_ = q2.w < 0 ? -1 : 1, ang = 2 * Math.acos(clamp(q2.w * w_, -1, 1)), s = Math.sqrt(Math.max(1e-9, 1 - q2.w * q2.w)) * w_; if (ang > 1e-3) { q1.setFromAxisAngle(v1.set(q2.x / s, q2.y / s, q2.z / s), ang * (1 + largo * .34)); B[b].copy(media[b]).multiply(q1); } } for (let b = 0; b < NH; b++) B[b].slerpQuaternions(S[b], B[b].clone(), co); cB.lerpVectors(h, cB.clone(), co); } suma(an); }
@@ -94,10 +95,13 @@ export function creaProtagonista(w, tr, som) {
       if (sal > .001) { lee1(C('saluda'), (tq * .9 % C('saluda').dur) / C('saluda').dur, B, cB); suma(sal, 4, 6); suma(sal, ix['R Clavicle'], ix['R Hand'] + 1); }
       if (br > .001) for (const [s, z] of [['L', -1], ['R', 1]]) { const k = clamp(br * 1.15, 0, 1); apunta(s + ' UpperArm', .72, -.42, z * .34, k); apunta(s + ' Forearm', .5, .86, z * .06, k); }
       if (hK > .001) { apunta('R UpperArm', .42, -.86, .22, hK); apunta('R Forearm', .72, .62, -.3 + Math.sin(tq * 1.1) * .06, hK); }
+      // del plato a la boca y vuelta
+      if (cK > .001) { const s = .5 - .5 * Math.cos(cT * PI * 2 / 2.3), u = s * s * (3 - 2 * s); apunta('R UpperArm', mezcla(.5, .62, u), mezcla(-.8, -.62, u), mezcla(.2, .3, u), cK); apunta('R Forearm', mezcla(.95, .16, u), mezcla(-.12, .88, u), mezcla(-.2, -.4, u), cK); cuch.children[2].visible = cT % 2.3 < 1.25; }
       if (api.habla > 0) { const s = Math.sin(tq * 3.1) * .5 + .5; apunta('R Forearm', .8, .25 + s * .35, -.15, .7); }
       // parpadeo
       parp -= dt; if (parp < 0) parp = 2.2 + Math.random() * 3.6; const pc = parp < .16 ? Math.sin(parp / .16 * PI) : 0; for (const [h, s] of [['REyeBlinkTop', 1], ['LEyeBlinkTop', 1], ['REyeBlinkBottom', -.25], ['LEyeBlinkBottom', -.25]]) { const i = ix[h]; if (i != null) P[i].copy(E.R[i]).multiply(q1.setFromAxisAngle(v1.set(...EJE_P), pc * s * ANG_P)); }
       E.monta(P, cad); E.escribe(dat, 0); tx.needsUpdate = true; for (const c of colg) { c.q.matrix.copy(E.W[c.h]); c.q.matrixWorldNeedsUpdate = true; } if (cono.visible) { cono.position.set(.095, .02, .03); q1.setFromRotationMatrix(E.W[ix['R Hand']]).invert(); cono.quaternion.copy(q1); }
+      if (cuch.visible) { cuch.position.set(.085, .01, .02); q1.setFromRotationMatrix(E.W[ix['R Hand']]).invert(); cuch.quaternion.copy(q1).multiply(q2.setFromAxisAngle(v1.set(0, 1, 0), .5 + (.5 - .5 * Math.cos(cT * PI * 2 / 2.3)) * 1.5)); }
       som.position.set(g.position.x, y0 + .03, g.position.z); const al = g.position.y - y0; som.visible = g.visible && al < 5 && al > -.6; som.scale.setScalar(1 + Math.max(0, al) * .3); som.material.opacity = .55 / (1 + Math.max(0, al) * 1.6);
     },
     ve(b) { g.visible = b; som.visible = b; }, quita() { g.parent?.remove(g); som.parent?.remove(som); tx.dispose(); }, E, P, ix,

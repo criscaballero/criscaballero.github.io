@@ -52,16 +52,17 @@ export function llamada(sitio) {
     persona: { a: t('Por supuesto. Te paso con recepción y les cuento lo que hemos hablado para que no lo repitas.', 'Of course. I’ll put you through to reception and tell them what we’ve covered, so you don’t have to repeat it.'), h: [t('Resume la llamada', 'Summarises the call'), t('Pasa la llamada a una persona', 'Hands the call to a person')], o: [], fin: true },
     adios: { a: t('Gracias a ti. Que te mejores.', 'Thank you. Get well soon.'), h: [t('Cuelga y guarda el resumen', 'Hangs up and saves the summary')], o: [], fin: true },
   });
-  const chat = el('div', { class: 'llamada', 'aria-live': 'polite' }), dentro = el('ul', { class: 'por-dentro' }), ops = el('div', { class: 'fila' }), habla = 'speechSynthesis' in window; let voz = false, turno = 0;
-  const bV = habla && el('button', { type: 'button', class: 'mini', 'aria-pressed': false, onclick: () => { voz = !voz; bV.setAttribute('aria-pressed', voz); bV.textContent = voz ? t('Silenciar', 'Mute') : t('Oír la voz', 'Hear the voice'); if (voz) dice(chat.querySelector('.ia:last-of-type')?.textContent); else speechSynthesis.cancel(); } }, t('Oír la voz', 'Hear the voice'));
-  function dice(s) { if (!voz || !s || !chat.isConnected) return; speechSynthesis.cancel(); const u = new SpeechSynthesisUtterance(s); u.lang = lang() === 'en' ? 'en-GB' : 'es-ES'; speechSynthesis.speak(u); }
+  const chat = el('div', { class: 'llamada', 'aria-live': 'polite' }), dentro = el('ul', { class: 'por-dentro' }), ops = el('div', { class: 'fila' }), au = new Audio(); let voz = false, turno = 0, clave = 'inicio'; au.ontimeupdate = () => { if (!chat.isConnected) au.pause(); };
+  const bV = el('button', { type: 'button', class: 'mini', 'aria-pressed': false, onclick: () => { voz = !voz; bV.setAttribute('aria-pressed', voz); bV.textContent = voz ? t('Silenciar', 'Mute') : t('Oír la voz', 'Hear the voice'); if (voz) dice(); else au.pause(); } }, t('Oír la voz', 'Hear the voice'));
+  // las frases están grabadas (tools/web/voz.py)
+  function dice() { au.pause(); if (!voz || !clave || !chat.isConnected) return; au.src = new URL(`../assets/voz/${lang()}-${clave}.mp3`, import.meta.url).href; au.play().catch(() => {}); }
   async function va(k, dicho, foco = dicho) {
-    const n = ++turno, N = G()[k]; if (dicho) chat.append(el('p', { class: 'pa' }, dicho)); ops.replaceChildren(); const p = el('p', { class: 'ia espera' }, '···'); chat.append(p); chat.scrollTop = 1e6; for (const h of N.h) { await espera(.38); if (n !== turno) return; dentro.append(el('li', {}, h)); while (dentro.children.length > 6) dentro.firstChild.remove(); } p.classList.remove('espera'); p.textContent = N.a; dice(N.a); chat.scrollTop = 1e6;
+    const n = ++turno, N = G()[k]; clave = ''; au.pause(); if (dicho) chat.append(el('p', { class: 'pa' }, dicho)); ops.replaceChildren(); const p = el('p', { class: 'ia espera' }, '···'); chat.append(p); chat.scrollTop = 1e6; for (const h of N.h) { await espera(.38); if (n !== turno) return; dentro.append(el('li', {}, h)); while (dentro.children.length > 6) dentro.firstChild.remove(); } p.classList.remove('espera'); p.textContent = N.a; clave = k; dice(); chat.scrollTop = 1e6;
     ops.replaceChildren(...(N.fin ? [el('button', { type: 'button', class: 'boton', onclick: empieza }, t('Otra llamada', 'Another call'))] : N.o.map(([x, s]) => el('button', { type: 'button', class: 'opcion', onclick: () => va(s, x) }, x)))); if (foco) ops.firstChild?.focus({ preventScroll: true });
   }
   function empieza(e) { chat.replaceChildren(); dentro.replaceChildren(); va('inicio', null, !!e); }
-  sitio.replaceChildren(el('div', { class: 'telefono' }, el('div', {}, chat, ops), el('div', {}, el('h4', {}, t('Lo que hace por dentro', 'What it does behind the scenes')), dentro, bV || null)));
-  sitio.closest('details')?.addEventListener('toggle', e => { if (!e.target.open) window.speechSynthesis?.cancel(); });
+  sitio.replaceChildren(el('div', { class: 'telefono' }, el('div', {}, chat, ops), el('div', {}, el('h4', {}, t('Lo que hace por dentro', 'What it does behind the scenes')), dentro, bV)));
+  sitio.closest('details')?.addEventListener('toggle', e => { if (!e.target.open) au.pause(); });
   new IntersectionObserver((e, o) => { if (e[0].isIntersecting) { o.disconnect(); empieza(sitio.closest('.v-panel')); } }).observe(sitio);
 }
 

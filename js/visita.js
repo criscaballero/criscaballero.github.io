@@ -8,7 +8,7 @@ const PARADAS = () => [
   ['range', t('Tiro y hobbies', 'Shooting & hobbies'), t('Fuera del trabajo compito en tiro olímpico. Aquí puedes probar diez disparos o jugar al buscaminas.', 'Outside work I compete in Olympic shooting. Here you can try ten shots or play Minesweeper.')],
   ['arena', t('Hackatones', 'Hackathons'), t('Dos hackatones y dos premios en 2026, con un agente de voz para clínicas y una web para aprender idiomas.', 'Two hackathons and two prizes in 2026, with a voice agent for clinics and a language-learning web app.')],
   ['ttd', 'The Trade Desk', t('Mis prácticas de ingeniería de software de 2026. Trabajé en observabilidad de datos en tiempo real.', 'My 2026 software engineering internship. I worked on observability for real-time data.')],
-  ['ey', 'EY', t('Mis prácticas de 2025 en IA y datos, resumiendo documentos con Python.', 'My 2025 AI and data internship, summarising documents with Python.')],
+  ['ey', 'EY', t('Mis prácticas de 2025 en el wavespace de Madrid: IA y datos, resumiendo documentos con Python.', 'My 2025 internship at the Madrid wavespace: AI and data, summarising documents with Python.')],
   ['prosper', 'Prosper AI', t('Lo siguiente: en 2027 empiezo aquí como AI Product Manager.', 'What comes next: in 2027 I start here as an AI Product Manager.')],
   ['lab', t('Proyectos', 'Projects'), t('El taller. Aquí están next-hop, BiDATiA y una carrera que puedes jugar.', 'The workshop, with next-hop, BiDATiA and a race you can play.')],
   ['post', t('Contacto', 'Contact'), t('Y en Correos puedes escribirme.', 'And at the post office you can write to me.')],

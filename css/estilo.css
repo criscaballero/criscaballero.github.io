@@ -117,6 +117,7 @@ html:not([data-hora=atardecer]):not([data-hora=noche]) .hechos li::before{backgr
 .video button:hover img{transform:scale(1.03)}
 .video button span{position:absolute;left:1rem;bottom:1rem;background:#ffc93c;color:#12183a;font-weight:680;padding:.55rem 1rem .55rem 2.3rem;border-radius:4px}
 .video button span::before{content:"";position:absolute;left:1rem;top:50%;translate:0 -50%;border:.42rem solid transparent;border-left:.65rem solid;border-right:0}
+.video.der button span{left:auto;right:1rem}
 .video iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
 
 form label{display:block;font-size:.95rem;font-weight:580}form label+label,form .dos+label{margin-top:.9rem}

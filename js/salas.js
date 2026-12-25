@@ -6,12 +6,13 @@ import { matFijo, matUtil } from './luz.js';
 import { LUGARES } from './mundo.js';
 import { t } from './comun.js';
 import { PINTA, IMAGENES } from './pantallas.js';
+import { creaPuesto, PUESTO } from './puesto.js';
 
 const clamp = (x, a, b) => Math.min(b, Math.max(a, x)), TAU = Math.PI * 2;
 // qué se puede hacer con cada cosa de cada sala: nombre corto y texto del botón
 export const COSAS = {
   uc3m: { titulo: ['El doble grado', 'The double degree', 'Leer la pizarra', 'Read the blackboard'], asignaturas: ['Asignaturas', 'Courses', 'Ver las asignaturas', 'See the courses'], club: ['Business Analytics UC3M', 'Business Analytics UC3M', 'Leer el cartel', 'Read the poster'] },
-  singapur: { cursos: ['Asignaturas en NTU', 'NTU courses', 'Ver las asignaturas', 'See the courses'], intercambio: ['El intercambio', 'The exchange', 'Mirar el mapa', 'Look at the map'], mahjong: [null, null, 'Sentarse a jugar', 'Sit down and play'] },
+  singapur: { cursos: ['Asignaturas en NTU', 'NTU courses', 'Ver las asignaturas', 'See the courses'], intercambio: ['El intercambio', 'The exchange', 'Mirar el mapa', 'Look at the map'], mahjong: [null, null, 'Sentarse a jugar', 'Sit down and play'], comida: ['Butter chicken', 'Butter chicken', 'Comer butter chicken', 'Eat butter chicken'] },
   biblioteca: { articulos: ['Artículos que escribí', 'Articles I wrote', 'Hojear los artículos', 'Browse the articles'], palabra: ['La palabra del día', 'Word of the day', 'Jugar', 'Play'], revista: ['Business Analytics UC3M', 'Business Analytics UC3M', 'Leer', 'Read'] },
   ttd: { que: ['Qué hace la empresa', 'What the company does', 'Ver la explicación', 'See how it works'], subasta: ['Subasta en 100 ms', 'Auction in 100 ms', 'Pujar por un anuncio', 'Bid for an ad'], trabajo: ['Mi mesa', 'My desk', 'Ver qué hice aquí', 'See what I did here'] },
   ey: { que: ['Qué hace la empresa', 'What the company does', 'Ver la explicación', 'See how it works'], trabajo: ['Mi mesa', 'My desk', 'Ver qué hice aquí', 'See what I did here'], grafo: ['Del texto al grafo', 'From text to graph', 'Probar', 'Try it'] },
@@ -23,10 +24,10 @@ export const COSAS = {
 // lo que dice quien está en la sala cuando se le habla
 const GUIAS = {
   uc3m: ['En la pizarra está el doble grado de Cristina, y en la pared de la derecha las asignaturas.', 'Cristina’s double degree is on the blackboard, and her courses are on the right-hand wall.'],
-  singapur: ['Aquí vino de intercambio. Y si sabes jugar, en la mesa del fondo falta una persona.', 'This is where she came on exchange. And if you know how to play, that table at the back is one person short.'],
+  singapur: ['Aquí vino de intercambio. Prueba el butter chicken del puesto, era su favorito. Y si sabes jugar, en la mesa del fondo falta una persona.', 'This is where she came on exchange. Try the butter chicken at the stall, it was her favourite. And if you know how to play, that table at the back is one person short.'],
   biblioteca: ['Los nueve artículos de la mesa los escribió ella. En el ordenador hay una palabra nueva cada día.', 'She wrote the nine articles on the table. There’s a new word on the computer every day.'],
   ttd: ['¿Primera vez? La pantalla grande explica qué hace la empresa. En el tótem puedes pujar por un anuncio.', 'First time here? The big screen explains what the company does. You can bid for an ad on the kiosk.'],
-  ey: ['La pantalla cuenta a qué se dedica EY. La mesa de Cristina es la del fondo a la derecha.', 'The screen explains what EY does. Cristina’s desk is at the back on the right.'],
+  ey: ['Este es el wavespace de Madrid. La pantalla cuenta a qué se dedica EY. La mesa de Cristina es la del fondo a la derecha.', 'This is the Madrid wavespace. The screen explains what EY does. Cristina’s desk is at the back on the right.'],
   prosper: ['Si suena el teléfono del mostrador, cógelo: contesta un agente de voz.', 'If the phone on the counter rings, pick it up: a voice agent will answer.'],
   arena: ['Hay dos trofeos, uno por cada hackatón. Acércate y mira las demos.', 'There are two trophies, one per hackathon. Walk up and watch the demos.'],
   lab: ['Cada panel es un proyecto. Y ese asiento de carreras funciona.', 'Each panel is a project. And that racing seat works.'],
@@ -68,9 +69,11 @@ export function creaSalas(w) {
   // ---------- cargar una sala ----------
   const carga = k => listas[k] ??= (async () => {
     const [g, d, lm] = await Promise.all([lector.loadAsync(R + k + '.glb'), fetch(R + k + '.json').then(r => { if (!r.ok) throw new Error(k); return r.json(); }), w.tl.loadAsync(R + k + '.webp')]); lm.flipY = false; lm.channel = 1; lm.minFilter = THREE.LinearMipmapLinearFilter; lm.anisotropy = 4;
+    if (k === 'singapur') { d.obs.push(PUESTO.obs); d.cosas.push(PUESTO.cosa); }
     const s = { k, d, g: new THREE.Group(), tr: terreno(d), vivas: [], repinta: [] }, luces = { vacio: lm, sala: { a: { value: lm }, b: { value: lm } } }; g.scene.updateMatrixWorld(true); const M = []; g.scene.traverse(o => { if (o.isMesh) M.push(o); });
     for (const o of M) { let q = o; while (q && !q.name.includes('|')) q = q.parent; const n = q?.name || '|', [tipo, a] = n.split('|'), m = new THREE.Mesh(o.geometry, null); m.matrixAutoUpdate = false; m.matrix.copy(o.matrixWorld); s.g.add(m);
       if (tipo === 'E') m.material = matFijo(a, 'sala', luces, w.tex); else if (tipo === 'D') m.material = mD; else if (a === 'luz') m.material = new THREE.MeshBasicMaterial({ color: new THREE.Color(5.5, 5, 4.3) }); else if (a === 'neon1') m.material = new THREE.MeshBasicMaterial({ color: new THREE.Color(5, .7, 2.6) }); else if (a === 'neon2') m.material = new THREE.MeshBasicMaterial({ color: new THREE.Color(.6, 3.6, 3.2) }); else if (a === 'ventana') m.material = mV; else pantallas(k, m, a, d.aspecto[a] || 1.6, s); }
+    if (k === 'singapur') { s.puesto = creaPuesto(w); s.g.add(s.puesto.g); s.vivas.push(s.puesto); s.repinta.push(s.puesto.rotulo); }
     // la gente de la sala: avatares variados, sin repetir hasta que se acaben
     const G = await w.conGente, usa = { m: [...G.deSexo.f], h: [...G.deSexo.m] }, sig = { m: k.length * 3, h: k.length * 5 }; s.gente = d.gente.map((p, i) => { const q = usa[p.sexo] || usa.m, z = p.sexo === 'h' ? 'h' : 'm'; return { ...p, a: q[sig[z]++ % q.length], s: 1, fase: i * 7.3 + 1, luz: [.6, .6, .85, 0], sin: /mesa|sienta/.test(p.clip) }; }); s.guia = s.gente.find(p => p.clip === 'habla') || s.gente.find(p => /quieta/.test(p.clip));
     s.expo = { biblioteca: 1.5, uc3m: 1.12, arena: 1.35 }[k] || 1; s.cosas = d.cosas.filter(c => COSAS[k]?.[c.id] && (c.id !== 'equipo' || IMAGENES.hayFotos)).map(c => { const T = COSAS[k][c.id]; return { ...c, y: BAJAS.has(k + '.' + c.id) ? .6 : c.y, k, get nombre() { return T[0] && t(T[0], T[1]); }, get txt() { return t(T[2], T[3]); } }; }); return s;
