@@ -104,6 +104,12 @@ main.mando{max-width:520px}
 #mandos button:disabled{opacity:.45}
 .num{font-size:2.4rem;letter-spacing:.15em;color:#245716}
 body:has(main.mando) .adorno{display:none}
+main.tele .botones[hidden]{display:none}
+.panel{margin:auto;max-width:100%}
+.panel h2{margin:0 0 8px}
+.panel .aj{margin:6px auto}
+.panel p{margin:10px 0}
+.otros{border-top:2px solid #c9c7a6;padding-top:8px;display:flex;flex-wrap:wrap;justify-content:center;width:min(640px,94vw);margin:0 auto}
 @media (prefers-reduced-motion:reduce){#aro.va .f{animation:none}}
 </style>
 </head>
@@ -308,8 +314,7 @@ function botonera(v){
     u=m.u;
     ['m_sig','m_rep','m_ver','m_pau','m_chk'].forEach(function(i){ver(i,m.juego)});
     ver('m_seguir',!m.juego&&m.seguir);ver('m_nueva',true);
-    $('num').textContent=m.juego?m.cab.split(' · código')[0]:'';
-    $('a').textContent=m.juego?m.a:(u?'Entre rondas':'Todo listo');$('b').textContent=m.juego?m.b:'';
+    $('num').textContent=m.juego?m.cab:'';$('a').textContent=m.juego?m.a:(u?'Entre rondas':'Todo listo');$('b').textContent=m.juego?m.b:'';
     $('m_nueva').textContent=u?'Empezar la ronda '+(u+1):'Empezar la ronda 1';
     if(m.juego){$('m_sig').textContent=m.sig;$('m_sig').disabled=m.nosig;$('m_rep').disabled=m.norep;$('m_ver').disabled=m.nover;$('m_pau').textContent=m.pau}
   }
@@ -367,16 +372,23 @@ function invitado(c){
 var audio=new Audio(),corte=null,tick=null,G=store('bm-juego2')||{};
 var A={dur:15,pensar:4,auto:1,pausa:8},autoT=null,guardado=store('bm-ajustes')||{};
 for(var k_ in guardado)A[k_]=guardado[k_];
-function ajustes(alCerrar){
+function ajustes(alCerrar,acciones){
   function campo(id,texto,min,max){return '<label class="aj">'+texto+'<input type="number" inputmode="numeric" id="'+id+'" min="'+min+'" max="'+max+'" value="'+A[id]+'"></label>'}
-  var v=velo('<h2>Ajustes</h2>'+campo('dur','Segundos que suena la canción',5,29)+campo('pensar','Segundos para pensar',0,60)+
-    '<label class="aj">Pasar sola a la siguiente<input type="checkbox" id="auto"'+(A.auto?' checked':'')+'></label>'+campo('pausa','Segundos con el nombre antes de pasar',3,90)+'<br>');
-  v.querySelectorAll('input').forEach(function(i){i.onchange=function(){
-    if(i.type==='checkbox')A.auto=i.checked?1:0;
-    else{var n=parseInt(i.value,10);if(isNaN(n))n=A[i.id];A[i.id]=i.value=Math.min(+i.max,Math.max(+i.min,n))}
-    store('bm-ajustes',A);
-  }});
-  if(alCerrar)v.querySelector('[data-cerrar]').addEventListener('click',alCerrar);
+  var otros='';(acciones||[]).forEach(function(a){otros+='<button data-ir="'+a[0]+'">'+a[1]+'</button>'});
+  var v=velo('<div class="panel"><h2>Ajustes</h2>'+campo('dur','Segundos que suena la canción',5,29)+campo('pensar','Segundos para pensar',0,60)+
+    '<label class="aj">Pasar sola a la siguiente<input type="checkbox" id="auto"'+(A.auto?' checked':'')+'></label>'+campo('pausa','Segundos con el nombre antes de pasar',3,90)+
+    '<p><button class="pri" id="guardar">Guardar</button><button id="cancelar">Cancelar</button></p>'+(otros?'<div class="otros">'+otros+'</div>':'')+'</div>');
+  v.querySelector('[data-cerrar]').remove();
+  function cierra(){v.remove();if(alCerrar)alCerrar()}
+  v.querySelector('#guardar').onclick=function(){
+    v.querySelectorAll('input').forEach(function(i){
+      if(i.type==='checkbox'){A.auto=i.checked?1:0;return}
+      var n=parseInt(i.value,10);if(!isNaN(n))A[i.id]=Math.min(+i.max,Math.max(+i.min,n));
+    });
+    store('bm-ajustes',A);cierra();
+  };
+  v.querySelector('#cancelar').onclick=cierra;
+  v.querySelectorAll('[data-ir]').forEach(function(b){b.onclick=function(){cierra();document.getElementById(b.dataset.ir).click()}});
 }
 function parar(){clearInterval(autoT);var b_=document.getElementById('sig');if(b_)b_.textContent='Siguiente canción';if(anfitrion)enviar({t:'stop'});audio.pause();clearTimeout(corte);clearInterval(tick);var a=document.getElementById('aro');if(a)a.classList.remove('va')}
 function barajar(){var a=[];for(var i=0;i<24;i++)a.push(i);for(i=23;i>0;i--){var j=Math.floor(Math.random()*(i+1)),t=a[i];a[i]=a[j];a[j]=t}return a}
@@ -400,7 +412,7 @@ function juego(num){
   h('<div class="cab" id="cab">Ronda '+num+' · cartón '+(r+1)+' · <span id="num"></span> · código <b id="codigo"></b> · <span id="cuantos">0</span> conectados</div><div id="escena">'+
     '<div id="grande">¿Preparados?</div><div id="sub">Premio a línea y a bingo</div></div>'+
     '<div class="botones"><button class="pri" id="sig">Siguiente canción</button><button id="rep">Repetir</button><button id="ver">Decir cuál es</button>'+
-    '<button id="pau">Pausar</button><button id="aju">Ajustes</button><button id="man">Mando</button><button id="chk">Comprobar premio</button><button id="nueva">Nueva ronda</button><button id="volver">Rondas</button></div>'+
+    '<button id="pau">Pausar</button><button id="aju">Ajustes</button></div><div class="botones" id="extra" hidden><button id="chk">Comprobar premio</button><button id="nueva">Nueva ronda</button><button id="man">Mando</button><button id="volver">Rondas</button></div>'+
     '<h3>Ya han sonado</h3><ul id="lista"></ul>');
   app.className='tele';
   var $=function(i){return document.getElementById(i)};
@@ -448,10 +460,11 @@ function juego(num){
   $('sig').onclick=function(){if(g.n>=24)return;enPausa=false;$('pau').textContent='Pausar';g.n++;store('bm-juego2',G);cur=D.songs[r][g.o[g.n-1]];revelada=false;pinta();sonar();precargar()};
   $('rep').onclick=sonar;
   $('pau').onclick=function(){enPausa=!enPausa;this.textContent=enPausa?'Seguir':'Pausar';programar()};
-  $('aju').onclick=function(){clearInterval(autoT);$('sig').textContent='Siguiente canción';ajustes(programar)};
+  $('aju').onclick=function(){clearInterval(autoT);$('sig').textContent='Siguiente canción';ajustes(programar,[['chk','Comprobar premio'],['nueva','Nueva ronda'],['man','Mando'],['volver','Rondas']])};
   $('ver').onclick=revelar;
   $('volver').onclick=rondas;
   $('man').onclick=clavemando;
+
   comprobarYa=comprobar;
   $('nueva').onclick=function(){clearInterval(autoT);if(confirm('¿Empezar la ronda '+(ultima()+1)+'?'))juego(ultima()+1)};
   function comprobar(p){
