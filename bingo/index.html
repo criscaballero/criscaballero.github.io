@@ -293,12 +293,12 @@ function juego(num){
       enviar({t:'play',u:u.u});
       var p=audio.play();
       if(p)p.catch(function(){parar();escena('Silencio','Pulsa «Repetir» para que suene')});
-      tick=setInterval(function(){seg--;if(seg>0)$('sub').textContent=seg+' segundos'},1000);
+      tick=setInterval(function(){seg--;if(seg>0)escena('¿Cuál es?',seg+' segundos')},1000);
       corte=setTimeout(function(){
         parar();
         if(revelada){escena(cur.t,cur.a);return}
         var c=4;escena('Pensad…',String(c));
-        tick=setInterval(function(){c--;if(c>0)$('sub').textContent=c;else revelar()},1000);
+        tick=setInterval(function(){c--;if(c>0)escena('Pensad…',String(c));else revelar()},1000);
       },15000);
     }
     if(urls[key(cur)])play(urls[key(cur)]);else{escena('Un momento','Cargando…');find(cur,play)}
