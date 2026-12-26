@@ -56,6 +56,13 @@ background:linear-gradient(180deg,var(--foco),var(--noche));box-shadow:0 0 40px 
 .nums button{padding:0;margin:0;height:56px}
 table{margin:12px auto;font-size:1.05rem;border-collapse:collapse;text-align:left}
 td{padding:4px 8px;border-bottom:1px solid #b8924a66}
+@media (min-width:800px){
+main.tele{max-width:none;padding:1vh 1.5vw}
+main.tele #escena{height:calc(100vh - 130px);min-height:360px;margin:1.5vh 8px;border-radius:80px 80px 18px 18px}
+main.tele #grande{font-size:min(11vw,19vh);max-width:95%}
+main.tele #sub{font-size:min(5vw,9vh)}
+main.tele #aro{width:18vh;height:18vh}
+}
 @media (prefers-reduced-motion:reduce){.titular{animation:none}#aro.va .f{animation:none}}
 </style>
 </head>
@@ -68,7 +75,7 @@ var app=document.getElementById('app');
 var calma=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
 var parado=false,salir=null;
 function store(k,v){try{if(v===undefined)return JSON.parse(localStorage.getItem(k));localStorage.setItem(k,JSON.stringify(v))}catch(e){return null}}
-function h(s){if(salir){salir();salir=null}document.querySelectorAll('.velo').forEach(function(v){v.remove()});app.innerHTML=s;window.scrollTo(0,0)}
+function h(s){app.className='';if(salir){salir();salir=null}document.querySelectorAll('.velo').forEach(function(v){v.remove()});app.innerHTML=s;window.scrollTo(0,0)}
 function on(id,fn){var e=document.getElementById(id);if(e)e.onclick=fn}
 function norm(s){return String(s).toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'')}
 
@@ -169,6 +176,7 @@ function juego(r){
     '<button class="pri" id="sig">Siguiente canción</button><button id="rep">Repetir</button><button id="ver">Decir cuál es</button>'+
     '<button id="chk">Comprobar premio</button><button id="volver">Rondas</button>'+
     '<h3>Ya han sonado</h3><ul id="lista"></ul>');
+  app.className='tele';
   var $=function(i){return document.getElementById(i)};
   function pinta(){
     $('num').textContent='canción '+g.n+' de 24';
