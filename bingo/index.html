@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Bingo musical de Nochevieja</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;background:#0d3b2a;color:#fff;text-align:center}
+main{max-width:1200px;margin:0 auto;padding:2vh 16px}
+h1{font-size:clamp(28px,5vw,60px);margin:2vh 0}
+h2{font-size:clamp(22px,3vw,36px);margin:1vh 0}
+p{font-size:clamp(18px,2vw,26px)}
+button,select{font:inherit;font-size:clamp(20px,2.2vw,30px);font-weight:700;border:0;border-radius:14px;padding:14px 26px;margin:6px;background:#f4c542;color:#1b1b1b;cursor:pointer}
+button.sec{background:#fff}
+button:disabled{opacity:.4;cursor:default}
+button:focus-visible,select:focus-visible{outline:5px solid #7fd4ff}
+#escena{background:#a3121f;border-radius:24px;min-height:42vh;display:flex;flex-direction:column;justify-content:center;align-items:center;padding:20px;margin:1vh 0}
+#grande{font-size:clamp(36px,7vw,96px);font-weight:800;line-height:1.1}
+#sub{font-size:clamp(24px,4vw,52px);margin-top:12px}
+#lista{display:flex;flex-wrap:wrap;justify-content:center;gap:6px;padding:0}
+#lista li{list-style:none;background:#fff;color:#111;border-radius:8px;padding:6px 12px;font-size:clamp(16px,1.6vw,22px)}
+.linea{margin:14px 0}
+.linea h3{margin:4px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.cas{margin:0;background:#fff;color:#111;min-height:120px;padding:8px;font-size:24px;line-height:1.15;overflow-wrap:anywhere}
+.cas small{display:block;font-weight:400;font-size:18px;margin-top:6px}
+.cas.on{background:#f4c542;text-decoration:line-through}
+img.qr{width:min(220px,50vw);border-radius:12px}
+table{margin:0 auto;font-size:20px;border-collapse:collapse;text-align:left}
+td{padding:4px 10px;border-bottom:1px solid #ffffff44}
+</style>
+</head>
+<body>
+<main id="app"></main>
+<script>
+var D={"songs": [[{"t": "Mi gran noche", "a": "Raphael", "ka": "raphael", "kt": "gran noche"}, {"t": "Y viva España", "a": "Manolo Escobar", "ka": "escobar", "kt": "viva espa"}, {"t": "Resistiré", "a": "Dúo Dinámico", "ka": "dinamico", "kt": "resistire"}, {"t": "¿Y cómo es él?", "a": "José Luis Perales", "ka": "perales", "kt": "como es el"}, {"t": "Eres tú", "a": "Mocedades", "ka": "mocedades", "kt": "eres tu"}, {"t": "Me olvidé de vivir", "a": "Julio Iglesias", "ka": "julio iglesias", "kt": "olvide de vivir"}, {"t": "El chacachá del tren", "a": "El Consorcio", "ka": "consorcio", "kt": "chacacha"}, {"t": "Vivir así es morir de amor", "a": "Camilo Sesto", "ka": "camilo", "kt": "vivir asi"}, {"t": "La vida es una tómbola", "a": "Marisol", "ka": "marisol", "kt": "tombola"}, {"t": "Rivers of Babylon", "a": "Boney M.", "ka": "boney", "kt": "babylon"}, {"t": "Dancing Queen", "a": "ABBA", "ka": "abba", "kt": "dancing queen"}, {"t": "Hijo de la luna", "a": "Mecano", "ka": "mecano", "kt": "hijo de la luna"}, {"t": "A quién le importa", "a": "Alaska y Dinarama", "ka": "dinarama", "kt": "quien le importa"}, {"t": "Devuélveme a mi chica", "a": "Hombres G", "ka": "hombres g", "kt": "mi chica"}, {"t": "Macarena", "a": "Los del Río", "ka": "del rio", "kt": "macarena"}, {"t": "Aserejé", "a": "Las Ketchup", "ka": "ketchup", "kt": "asereje"}, {"t": "La playa", "a": "La Oreja de Van Gogh", "ka": "oreja", "kt": "la playa"}, {"t": "Ave María", "a": "David Bisbal", "ka": "bisbal", "kt": "ave maria"}, {"t": "Gasolina", "a": "Daddy Yankee", "ka": "daddy yankee", "kt": "gasolina"}, {"t": "Mon Amour (Remix)", "a": "Zzoilo y Aitana", "ka": "zzoilo", "kt": "mon amour"}, {"t": "Quédate", "a": "Quevedo y Bizarrap", "ka": "bizarrap", "kt": "52"}, {"t": "DtMF", "a": "Bad Bunny", "ka": "bad bunny", "kt": "dtmf"}, {"t": "Mi burrito sabanero", "a": "Villancico", "ka": "", "kt": "burrito sabanero"}, {"t": "Hola, don Pepito", "a": "Los payasos de la tele", "ka": "", "kt": "don pepito"}], [{"t": "Como una ola", "a": "Rocío Jurado", "ka": "jurado", "kt": "como una ola"}, {"t": "Mi carro", "a": "Manolo Escobar", "ka": "escobar", "kt": "mi carro"}, {"t": "Un beso y una flor", "a": "Nino Bravo", "ka": "nino bravo", "kt": "beso y una flor"}, {"t": "Mi Salamanca", "a": "Rafael Farina", "ka": "farina", "kt": "salamanca"}, {"t": "Quince años tiene mi amor", "a": "Dúo Dinámico", "ka": "dinamico", "kt": "quince a"}, {"t": "La, la, la", "a": "Massiel", "ka": "massiel", "kt": "la, la"}, {"t": "Eva María", "a": "Fórmula V", "ka": "formula", "kt": "eva maria"}, {"t": "Un rayo de sol", "a": "Los Diablos", "ka": "diablos", "kt": "rayo de sol"}, {"t": "Porque te vas", "a": "Jeanette", "ka": "jeanette", "kt": "porque te vas"}, {"t": "Mamma Mia", "a": "ABBA", "ka": "abba", "kt": "mamma mia"}, {"t": "Me cuesta tanto olvidarte", "a": "Mecano", "ka": "mecano", "kt": "cuesta tanto"}, {"t": "Cadillac solitario", "a": "Loquillo", "ka": "loquillo", "kt": "cadillac"}, {"t": "Corazón partío", "a": "Alejandro Sanz", "ka": "alejandro sanz", "kt": "corazon part"}, {"t": "La camisa negra", "a": "Juanes", "ka": "juanes", "kt": "camisa negra"}, {"t": "Zapatillas", "a": "El Canto del Loco", "ka": "canto del loco", "kt": "zapatillas"}, {"t": "Sin ti no soy nada", "a": "Amaral", "ka": "amaral", "kt": "sin ti no soy"}, {"t": "Waka Waka", "a": "Shakira", "ka": "shakira", "kt": "waka"}, {"t": "Danza Kuduro", "a": "Don Omar", "ka": "don omar", "kt": "kuduro"}, {"t": "Formentera", "a": "Aitana y Nicki Nicole", "ka": "aitana", "kt": "formentera"}, {"t": "Despechá", "a": "Rosalía", "ka": "rosal", "kt": "despech"}, {"t": "Si antes te hubiera conocido", "a": "Karol G", "ka": "karol", "kt": "si antes"}, {"t": "Feliz Navidad", "a": "José Feliciano", "ka": "feliciano", "kt": "feliz navidad"}, {"t": "Los peces en el río", "a": "Villancico", "ka": "", "kt": "peces en el"}, {"t": "La gallina Turuleca", "a": "Los payasos de la tele", "ka": "", "kt": "turuleca"}], [{"t": "Libre", "a": "Nino Bravo", "ka": "nino bravo", "kt": "libre"}, {"t": "Soy un truhán, soy un señor", "a": "Julio Iglesias", "ka": "julio iglesias", "kt": "truh"}, {"t": "Escándalo", "a": "Raphael", "ka": "raphael", "kt": "escandalo"}, {"t": "Un velero llamado libertad", "a": "José Luis Perales", "ka": "perales", "kt": "velero"}, {"t": "Un ramito de violetas", "a": "Cecilia", "ka": "cecilia", "kt": "ramito"}, {"t": "El baúl de los recuerdos", "a": "Karina", "ka": "karina", "kt": "baul de los"}, {"t": "La barbacoa", "a": "Georgie Dann", "ka": "georgie", "kt": "barbacoa"}, {"t": "Black Is Black", "a": "Los Bravos", "ka": "bravos", "kt": "black is black"}, {"t": "Chiquitita (en español)", "a": "ABBA", "ka": "abba", "kt": "chiquitita"}, {"t": "We Will Rock You", "a": "Queen", "ka": "queen", "kt": "rock you"}, {"t": "La fuerza del destino", "a": "Mecano", "ka": "mecano", "kt": "fuerza del destino"}, {"t": "La bomba", "a": "King África", "ka": "africa", "kt": "bomba"}, {"t": "Bulería", "a": "David Bisbal", "ka": "bisbal", "kt": "buleria"}, {"t": "Rosas", "a": "La Oreja de Van Gogh", "ka": "oreja", "kt": "rosas"}, {"t": "Bailando", "a": "Enrique Iglesias", "ka": "enrique iglesias", "kt": "bailando"}, {"t": "Vas a quedarte", "a": "Aitana", "ka": "aitana", "kt": "vas a quedarte"}, {"t": "Las Babys", "a": "Aitana", "ka": "aitana", "kt": "babys"}, {"t": "Columbia", "a": "Quevedo", "ka": "quevedo", "kt": "columbia"}, {"t": "Tacones rojos", "a": "Sebastián Yatra", "ka": "yatra", "kt": "tacones"}, {"t": "Baile inolvidable", "a": "Bad Bunny", "ka": "bad bunny", "kt": "baile inolvidable"}, {"t": "All I Want for Christmas", "a": "Mariah Carey", "ka": "mariah", "kt": "all i want for christmas"}, {"t": "El tamborilero", "a": "Raphael", "ka": "raphael", "kt": "tamborilero"}, {"t": "Campana sobre campana", "a": "Villancico", "ka": "", "kt": "campana sobre"}, {"t": "Un año más", "a": "Mecano", "ka": "mecano", "kt": "un ano mas"}]], "cards": [[[7, 21, 10, 13, 18, 11, 3, 4, 12, 1, 9, 16], [11, 10, 17, 19, 9, 8, 12, 20, 5, 21, 16, 1], [5, 3, 2, 20, 13, 4, 23, 12, 1, 17, 15, 6], [6, 10, 14, 23, 22, 16, 2, 21, 4, 0, 17, 19], [21, 3, 11, 2, 10, 8, 5, 4, 15, 20, 16, 1], [8, 6, 16, 3, 12, 7, 4, 15, 22, 10, 0, 13], [6, 19, 0, 1, 14, 17, 16, 4, 2, 11, 13, 18], [8, 6, 23, 14, 2, 7, 3, 9, 12, 19, 16, 15], [5, 9, 11, 22, 3, 20, 18, 17, 4, 10, 7, 14], [23, 14, 7, 3, 15, 5, 9, 4, 22, 16, 13, 6], [0, 3, 20, 9, 18, 15, 23, 11, 13, 6, 2, 5], [16, 15, 1, 19, 22, 13, 20, 18, 11, 17, 10, 6], [2, 21, 3, 14, 18, 23, 4, 8, 20, 13, 15, 9], [21, 1, 19, 5, 22, 7, 8, 0, 10, 20, 18, 14], [8, 11, 9, 10, 2, 5, 23, 18, 13, 6, 7, 19], [14, 13, 20, 7, 12, 11, 22, 8, 2, 19, 0, 15], [21, 6, 12, 0, 17, 4, 3, 8, 23, 11, 16, 19], [4, 1, 6, 12, 5, 15, 2, 17, 0, 7, 9, 16], [8, 3, 17, 22, 11, 21, 14, 1, 0, 23, 18, 13]], [[6, 8, 1, 3, 11, 9, 0, 18, 15, 17, 23, 20], [22, 9, 15, 0, 8, 20, 12, 6, 1, 5, 10, 16], [16, 21, 5, 3, 9, 2, 17, 20, 0, 8, 22, 23], [22, 9, 21, 7, 15, 13, 4, 11, 3, 18, 1, 12], [18, 7, 20, 23, 22, 11, 15, 14, 1, 9, 16, 6], [5, 13, 11, 14, 12, 19, 7, 15, 22, 8, 4, 0], [19, 18, 10, 17, 11, 23, 15, 9, 22, 13, 12, 21], [15, 11, 12, 2, 21, 16, 14, 23, 7, 3, 0, 6], [20, 21, 6, 0, 17, 23, 5, 2, 13, 10, 19, 1], [6, 2, 20, 7, 3, 4, 17, 19, 22, 8, 18, 9], [12, 16, 18, 11, 13, 17, 8, 0, 15, 14, 5, 7], [17, 23, 14, 20, 8, 3, 1, 0, 4, 18, 21, 10], [13, 2, 3, 10, 8, 5, 18, 4, 1, 21, 6, 11], [10, 6, 4, 14, 7, 9, 15, 8, 11, 21, 2, 19], [19, 4, 11, 17, 12, 13, 16, 10, 5, 15, 8, 0], [7, 3, 12, 22, 14, 9, 20, 19, 2, 21, 13, 11], [21, 0, 16, 19, 23, 17, 2, 14, 10, 7, 13, 5], [4, 8, 9, 21, 18, 17, 19, 22, 0, 3, 5, 14], [10, 1, 13, 16, 18, 5, 14, 2, 22, 19, 3, 20]], [[23, 18, 0, 20, 19, 3, 13, 15, 7, 11, 21, 10], [1, 22, 8, 6, 3, 9, 20, 11, 2, 19, 10, 18], [9, 20, 12, 0, 10, 21, 6, 4, 16, 2, 13, 11], [10, 7, 15, 18, 4, 0, 13, 8, 14, 12, 1, 5], [0, 4, 21, 6, 1, 15, 23, 5, 3, 14, 19, 7], [2, 18, 19, 1, 14, 11, 17, 13, 23, 15, 22, 0], [13, 8, 17, 14, 2, 5, 3, 16, 23, 4, 12, 15], [13, 10, 11, 16, 6, 19, 3, 20, 12, 7, 18, 1], [21, 4, 3, 5, 7, 13, 15, 14, 0, 22, 11, 10], [16, 15, 19, 18, 12, 20, 1, 5, 10, 2, 22, 17], [23, 20, 1, 9, 8, 2, 5, 3, 15, 14, 18, 22], [19, 8, 11, 5, 14, 22, 17, 7, 9, 16, 15, 10], [11, 20, 9, 2, 10, 12, 5, 17, 1, 19, 8, 21], [20, 6, 16, 4, 2, 12, 9, 21, 8, 14, 17, 7], [22, 13, 12, 3, 21, 5, 4, 6, 23, 17, 9, 14], [4, 23, 9, 17, 0, 12, 13, 16, 15, 20, 19, 10], [15, 9, 1, 4, 19, 16, 22, 20, 6, 11, 10, 23], [20, 18, 4, 14, 0, 21, 9, 23, 8, 1, 2, 13], [4, 1, 12, 6, 5, 13, 9, 21, 8, 2, 3, 7]]]};
+var app=document.getElementById('app');
+function store(k,v){try{if(v===undefined)return JSON.parse(localStorage.getItem(k));localStorage.setItem(k,JSON.stringify(v))}catch(e){return null}}
+function h(s){app.innerHTML=s}
+function on(id,fn){var e=document.getElementById(id);if(e)e.onclick=fn}
+function norm(s){return String(s).toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'')}
+
+/* ---- buscar fragmentos en iTunes ---- */
+var urls=store('bm-urls')||{},pend={},nj=0;
+function key(s){return s.t+'|'+s.a}
+function jsonp(term,cb){
+  var name='bmcb'+(++nj),sc=document.createElement('script'),done=false;
+  function end(res){if(done)return;done=true;clearTimeout(t);window[name]=function(){};sc.remove();cb(res)}
+  var t=setTimeout(function(){end(null)},8000);
+  window[name]=function(d){end(d.results||[])};
+  sc.onerror=function(){end(null)};
+  sc.src='https://itunes.apple.com/search?media=music&entity=song&country=ES&limit=25&term='+encodeURIComponent(term)+'&callback='+name;
+  document.head.appendChild(sc);
+}
+function pick(res,s){
+  var bad=/karaoke|tribute|tributo|instrumental|cover|made famous|8-bit|lullaby|playback/;
+  var ok=res.filter(function(x){
+    var a=norm(x.artistName),all=a+' '+norm(x.trackName)+' '+norm(x.collectionName||'');
+    return x.previewUrl&&norm(x.trackName).indexOf(norm(s.kt))>=0&&(!s.ka||a.indexOf(norm(s.ka))>=0)&&!bad.test(all);
+  });
+  return ok[0]||null;
+}
+function find(s,cb){
+  var k=key(s);
+  if(urls[k])return cb(urls[k]);
+  if(pend[k]){pend[k].push(cb);return}
+  pend[k]=[cb];
+  function fin(u){var l=pend[k];delete pend[k];if(u){urls[k]=u;store('bm-urls',urls)}l.forEach(function(f){f(u)})}
+  jsonp(s.t.replace(/\(.*?\)|[¿?]/g,'')+(s.ka?' '+s.a:''),function(res){
+    var x=res&&pick(res,s);
+    if(x)return fin({u:x.previewUrl,a:x.artistName,n:x.trackName});
+    jsonp(s.kt+' '+s.ka,function(r2){var y=r2&&pick(r2,s);fin(y?{u:y.previewUrl,a:y.artistName,n:y.trackName}:null)});
+  });
+}
+
+/* ---- inicio ---- */
+function inicio(){
+  parar();location.hash='';
+  h('<h1>🎄 Bingo musical 🎶</h1><p>Nochevieja en familia</p>'+
+    '<button id="b1">Presentar en la tele</button><button id="b2">Mi cartón</button>'+
+    '<p>Para jugar en el móvil, escanead este código:</p><img class="qr" src="qr.png" alt="Código QR para abrir el cartón">'+
+    '<p><button class="sec" id="b3">Probar las canciones</button></p>');
+  on('b1',rondas);on('b2',carton);on('b3',probar);
+}
+
+/* ---- presentador ---- */
+var audio=new Audio(),corte=null,tick=null,G=store('bm-juego')||{};
+function parar(){audio.pause();clearTimeout(corte);clearInterval(tick)}
+function barajar(){var a=[];for(var i=0;i<24;i++)a.push(i);for(i=23;i>0;i--){var j=Math.floor(Math.random()*(i+1)),t=a[i];a[i]=a[j];a[j]=t}return a}
+function rondas(){
+  parar();
+  var s='<h1>¿Qué ronda?</h1>';
+  for(var r=0;r<3;r++){var g=G[r];s+='<button data-r="'+r+'">Ronda '+(r+1)+(g&&g.n?' (seguir, '+g.n+'/24)':'')+'</button>'}
+  h(s+'<p><button class="sec" id="reset">Empezar de cero</button> <button class="sec" id="home">Inicio</button></p>');
+  app.querySelectorAll('[data-r]').forEach(function(b){b.onclick=function(){juego(+b.dataset.r)}});
+  on('reset',function(){if(confirm('¿Borrar las rondas jugadas?')){G={};store('bm-juego',G);rondas()}});
+  on('home',inicio);
+}
+function juego(r){
+  var g=G[r]||(G[r]={o:barajar(),n:0});store('bm-juego',G);
+  var cur=g.n?D.songs[r][g.o[g.n-1]]:null,revelada=true;
+  h('<h2>Ronda '+(r+1)+' · <span id="num"></span></h2><div id="escena"><div id="grande">¿Preparados?</div><div id="sub">Premio a línea y a bingo</div></div>'+
+    '<button id="sig">▶ Siguiente canción</button><button class="sec" id="rep">Repetir</button><button class="sec" id="ver">Decir cuál es</button>'+
+    '<button class="sec" id="chk">Comprobar premio</button><button class="sec" id="volver">Rondas</button>'+
+    '<h2>Ya han sonado</h2><ul id="lista"></ul>');
+  var $=function(i){return document.getElementById(i)};
+  function pinta(){
+    $('num').textContent='canción '+g.n+' de 24';
+    var hasta=revelada?g.n:g.n-1;
+    $('lista').innerHTML=g.o.slice(0,hasta).map(function(i){return '<li>'+D.songs[r][i].t+'</li>'}).join('');
+    $('sig').disabled=g.n>=24;$('rep').disabled=!cur;$('ver').disabled=revelada;
+  }
+  function escena(a,b){$('grande').textContent=a;$('sub').textContent=b}
+  function revelar(){parar();revelada=true;escena(cur.t,cur.a);pinta()}
+  function precargar(){if(g.n<24)find(D.songs[r][g.o[g.n]],function(){})}
+  function sonar(){
+    parar();
+    var mia=cur;
+    function play(u){
+      if(!document.getElementById('grande')||cur!==mia)return;
+      if(!u){escena('Sin sonido','Pulsa «Decir cuál es» y cantadla vosotros 🎤');return}
+      var seg=15;escena('🎵 ¿Cuál es?',seg+' segundos');
+      audio.src=u.u;audio.currentTime=0;
+      var p=audio.play();
+      if(p)p.catch(function(){clearInterval(tick);clearTimeout(corte);escena('🔇','Pulsa «Repetir» para que suene')});
+      tick=setInterval(function(){seg--;if(seg>0)$('sub').textContent=seg+' segundos'},1000);
+      corte=setTimeout(function(){
+        parar();
+        if(revelada){escena(cur.t,cur.a);return}
+        var c=4;escena('🤔',c+'…');
+        tick=setInterval(function(){c--;if(c>0)$('sub').textContent=c+'…';else revelar()},1000);
+      },15000);
+    }
+    if(urls[key(cur)])play(urls[key(cur)]);else{escena('⏳','Cargando…');find(cur,play)}
+  }
+  $('sig').onclick=function(){g.n++;store('bm-juego',G);cur=D.songs[r][g.o[g.n-1]];revelada=false;pinta();sonar();precargar()};
+  $('rep').onclick=sonar;
+  $('ver').onclick=revelar;
+  $('volver').onclick=rondas;
+  $('chk').onclick=function(){
+    var v=prompt('Número de jugador (1 a 19)');var p=parseInt(v,10);
+    if(!(p>=1&&p<=19))return;
+    parar();if(cur&&!revelada){revelada=true;pinta()}
+    var salidas=g.o.slice(0,g.n),c=D.cards[r][p-1],lineas=0,faltan=0;
+    for(var i=0;i<12;i+=4){var f=c.slice(i,i+4).filter(function(x){return salidas.indexOf(x)<0}).length;if(!f)lineas++;faltan+=f}
+    escena(!faltan?'🎉 ¡BINGO!':lineas?'✅ ¡Línea!':'❌ Todavía no','Jugador '+p+(!faltan?'':lineas?' · le faltan '+faltan+' para bingo':' · aún no tiene línea'));
+  };
+  precargar();pinta();
+}
+
+/* ---- cartón en el móvil ---- */
+function carton(){
+  parar();location.hash='carton';
+  var yo=store('bm-yo')||{p:0,r:0},m=store('bm-marcas')||{};
+  var op='<option value="0">Elige tu número</option>';
+  for(var i=1;i<=19;i++)op+='<option value="'+i+'"'+(i===yo.p?' selected':'')+'>Jugador '+i+(i>14?' (Washington)':'')+'</option>';
+  var s='<h2>Mi cartón</h2><select id="p" aria-label="Número de jugador">'+op+'</select><br>';
+  for(var r=0;r<3;r++)s+='<button class="'+(r===yo.r?'':'sec')+'" data-r="'+r+'">Ronda '+(r+1)+'</button>';
+  if(yo.p){
+    var c=D.cards[yo.r][yo.p-1],k=yo.r+'-'+yo.p,marc=m[k]||[];
+    for(var l=0;l<3;l++){
+      s+='<div class="linea"><h3>Línea '+(l+1)+'</h3><div class="grid">';
+      c.slice(l*4,l*4+4).forEach(function(x){var q=D.songs[yo.r][x];s+='<button class="cas'+(marc.indexOf(x)>=0?' on':'')+'" data-s="'+x+'">'+q.t+'<small>'+q.a+'</small></button>'});
+      s+='</div></div>';
+    }
+  }
+  h(s+'<p><button class="sec" id="home">Inicio</button></p>');
+  document.getElementById('p').onchange=function(){yo.p=+this.value;store('bm-yo',yo);carton()};
+  app.querySelectorAll('[data-r]').forEach(function(b){b.onclick=function(){yo.r=+b.dataset.r;store('bm-yo',yo);carton()}});
+  app.querySelectorAll('[data-s]').forEach(function(b){b.onclick=function(){
+    var k=yo.r+'-'+yo.p,x=+b.dataset.s,a=m[k]||(m[k]=[]),i=a.indexOf(x);
+    if(i<0)a.push(x);else a.splice(i,1);
+    b.classList.toggle('on',i<0);store('bm-marcas',m);
+  }});
+  on('home',inicio);
+}
+
+/* ---- comprobación previa ---- */
+function probar(){
+  parar();
+  var all=[];D.songs.forEach(function(r,i){r.forEach(function(s){all.push({s:s,r:i+1})})});
+  h('<h2>Probar las canciones</h2><p id="est">Tarda unos 4 minutos. No cierres la página.</p><button id="home" class="sec">Inicio</button><table id="tb"></table>');
+  var i=0,mal=0,vivo=true;
+  on('home',function(){vivo=false;inicio()});
+  function sig(){
+    if(!vivo)return;
+    if(i>=all.length){document.getElementById('est').textContent='Terminado: '+mal+' sin fragmento.';return}
+    var it=all[i++],cached=!!urls[key(it.s)];
+    find(it.s,function(u){
+      if(!vivo)return;
+      if(!u)mal++;
+      var tr=document.getElementById('tb').insertRow();
+      tr.insertCell().textContent='R'+it.r;
+      tr.insertCell().textContent=(u?'✅ ':'❌ ')+it.s.t;
+      tr.insertCell().textContent=u?u.n+' · '+u.a:'No encontrada';
+      if(u){var b=document.createElement('button');b.textContent='▶';b.className='sec';b.onclick=function(){parar();audio.src=u.u;audio.play();corte=setTimeout(parar,15000)};tr.insertCell().appendChild(b)}
+      document.getElementById('est').textContent=i+' de '+all.length+' · '+mal+' sin fragmento';
+      setTimeout(sig,cached?0:3200);
+    });
+  }
+  sig();
+}
+if(location.hash==='#carton')carton();else inicio();
+</script>
+</body>
+</html>
