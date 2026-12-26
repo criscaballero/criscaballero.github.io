@@ -137,11 +137,9 @@ function inicio(){
   parar();history.replaceState(null,'',location.pathname+location.search);
   h('<div class="cab">Nochevieja en familia · 2026</div><h1 class="titular">Bingo</h1><p class="lema">Escucha la canción y táchala en tu cartón.</p>'+
     '<div class="menu"><button class="pri" id="b1">Poner la música</button><button class="pri" id="b2">Mi cartón</button></div>'+
-    '<p><button id="qr">Jugar con el móvil</button><button id="b3">Probar las canciones</button><button id="pausa"></button></p>');
-  function efectos(){document.body.classList.toggle('parado',parado);document.getElementById('pausa').textContent=parado?'Activar brillos':'Pausar brillos'}
-  on('b1',rondas);on('b2',carton);on('b3',probar);on('pausa',function(){parado=!parado;efectos()});
+    '<p><button id="qr">Jugar con el móvil</button><button id="b3">Probar las canciones</button></p>');
+  on('b1',rondas);on('b2',carton);on('b3',probar);
   on('qr',function(){velo('<h2>Tu cartón en el móvil</h2><img src="qr.png" alt="Código QR para abrir el cartón"><br>')});
-  efectos();
 }
 function velo(html){
   var v=document.createElement('div');v.className='velo';v.innerHTML=html+'<button data-cerrar>Cerrar</button>';
