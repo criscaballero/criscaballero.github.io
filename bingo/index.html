@@ -93,6 +93,17 @@ main.mio .cas small{font-size:clamp(.7rem,3vw,.95rem);margin-top:4px}
 main.mio p{margin:4px 0}
 }
 @media (max-width:799px){main.mio{padding-top:6px}}
+.aj{display:flex;justify-content:space-between;align-items:center;gap:16px;width:min(560px,90vw);margin:10px auto;text-align:left}
+.aj input{font:inherit;width:4.5em;padding:6px;text-align:center;border-radius:10px;border:3px solid #245716;background:#fdfbf4;color:#245716}
+.aj input[type=checkbox]{width:1.8em;height:1.8em;accent-color:#245716;flex:none}
+main.mando{max-width:520px}
+#mandos{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+#mandos button{margin:0;min-height:56px}
+#mandos #m_sig,#mandos #m_nueva{grid-column:1/-1}
+#mandos #m_sig{min-height:110px;font-size:1.5rem}
+#mandos button:disabled{opacity:.45}
+.num{font-size:2.4rem;letter-spacing:.15em;color:#245716}
+body:has(main.mando) .adorno{display:none}
 @media (prefers-reduced-motion:reduce){#aro.va .f{animation:none}}
 </style>
 </head>
@@ -175,8 +186,8 @@ function inicio(){
   parar();history.replaceState(null,'',location.pathname+location.search);
   h('<div class="cab">Nochevieja en familia · 2026</div><h1 class="titular">Bingo musical</h1><p class="lema">Escucha la canción y táchala en tu cartón.</p>'+
     '<div class="menu"><button class="pri" id="b1">Poner la música</button><button class="pri" id="b2">Mi cartón</button></div>'+
-    '<p><button id="qr">Jugar con el móvil</button><button id="b4">Entrar con código</button><button id="b3">Probar las canciones</button></p>');
-  on('b1',rondas);on('b2',carton);on('b3',probar);on('b4',unirse);
+    '<p><button id="qr">Jugar con el móvil</button><button id="b4">Entrar con código</button><button id="b5">Mando</button><button id="b3">Probar las canciones</button></p>');
+  on('b1',rondas);on('b2',carton);on('b3',probar);on('b4',unirse);on('b5',mando);
   on('qr',function(){velo('<h2>Tu cartón en el móvil</h2><img src="qr.png" alt="Código QR para abrir el cartón"><br>')});
 }
 function velo(html){
@@ -191,7 +202,31 @@ function enviar(m){
   invitados.forEach(function(c){if(c.open)c.send(m)});
   cuantos();
 }
-function cuantos(){var e=document.getElementById('cuantos');if(e)e.textContent=invitados.filter(function(c){return c.open}).length}
+function cuantos(){var e=document.getElementById('cuantos');if(e)e.textContent=invitados.filter(function(c){return c.open&&!c.mando}).length}
+var clave=store('bm-clave'),fallos=0,comprobarYa=null;
+if(!clave){clave=String(1000+Math.floor(Math.random()*9000));store('bm-clave',clave)}
+function estado(){
+  function e(i){return document.getElementById(i)}
+  var u=ultima(),g=G[u];
+  if(!e('sig'))return {t:'estado',juego:false,u:u,seguir:!!(g&&g.n&&g.n<24)};
+  return {t:'estado',juego:true,u:u,num:e('num').textContent,a:e('grande').textContent,b:e('sub').textContent,sig:e('sig').textContent,
+    nosig:e('sig').disabled,norep:e('rep').disabled,nover:e('ver').disabled,pau:e('pau').textContent,cab:e('cab').textContent};
+}
+function avisar(){invitados.forEach(function(c){if(c.mando&&c.open)c.send(estado())})}
+setInterval(avisar,500);
+function orden(que,p){
+  document.querySelectorAll('.velo').forEach(function(v){v.remove()});
+  var u=ultima();
+  if(que==='nueva')juego(u+1);
+  else if(que==='seguir'&&u)juego(u);
+  else if(que==='chk'){if(comprobarYa&&document.getElementById('sig')&&p>=1&&p<=19)comprobarYa(p)}
+  else if(['sig','rep','ver','pau'].indexOf(que)>=0){var b=document.getElementById(que);if(b)b.click()}
+  avisar();
+}
+function clavemando(){
+  emitir();
+  velo('<h2>Mando desde el móvil</h2><p>En el móvil, abre la web y entra en <b>Mando</b>.</p><p>Código: <b class="num">'+(codigo||'—')+'</b></p><p>Clave: <b class="num">'+clave+'</b></p>');
+}
 function emitir(){
   if(anfitrion||!window.Peer)return;
   if(!codigo){codigo=String(10000+Math.floor(Math.random()*90000));store('bm-codigo',codigo)}
@@ -199,6 +234,13 @@ function emitir(){
   anfitrion.on('connection',function(c){
     c.on('open',function(){invitados.push(c);if(ultimo.t)c.send(ultimo);cuantos()});
     c.on('close',function(){invitados=invitados.filter(function(x){return x!==c});cuantos()});
+    c.on('data',function(m){
+      if(!m)return;
+      if(m.t==='mando'){
+        c.mando=fallos<10&&String(m.clave)===clave;if(!c.mando)fallos++;
+        c.send({t:'mando',ok:c.mando});cuantos();if(c.mando)c.send(estado());
+      }else if(m.t==='cmd'&&c.mando)orden(m.c,+m.p);
+    });
   });
   anfitrion.on('disconnected',function(){setTimeout(function(){if(anfitrion&&!anfitrion.destroyed)anfitrion.reconnect()},2000)});
   anfitrion.on('error',function(e){if(e.type==='unavailable-id'){anfitrion.destroy();anfitrion=null;setTimeout(emitir,4000)}});
@@ -218,6 +260,69 @@ function unirse(){
     audio.src=silencio();var p=audio.play();if(p)p.catch(function(){});
     invitado(c);
   });
+}
+function mando(){
+  parar();
+  var v=store('bm-mando')||{c:'',k:''};
+  h('<div class="cab">Mando</div><h2>Controla la partida</h2><p>Los números salen en el ordenador, en el botón <b>Mando</b>.</p>'+
+    '<label class="aj">Código (5 cifras)<input id="mc" inputmode="numeric" maxlength="5" autocomplete="off"></label><label class="aj">Clave (4 cifras)<input id="mk" inputmode="numeric" maxlength="4" autocomplete="off"></label>'+
+    '<p><button class="pri" id="ok">Conectar</button><button id="home">Inicio</button></p>');
+  document.getElementById('mc').value=v.c;document.getElementById('mk').value=v.k;
+  on('home',inicio);
+  on('ok',function(){
+    v={c:document.getElementById('mc').value.replace(/\D/g,''),k:document.getElementById('mk').value.replace(/\D/g,'')};
+    if(v.c.length!==5||v.k.length!==4){alert('El código tiene 5 cifras y la clave 4');return}
+    store('bm-mando',v);botonera(v);
+  });
+}
+function botonera(v){
+  h('<div class="cab" id="estado">Conectando…</div><p class="cab" id="num"></p><h2 id="a"></h2><p id="b"></p><div id="mandos">'+
+    '<button class="pri" id="m_sig">Siguiente canción</button><button id="m_rep">Repetir</button><button id="m_ver">Decir cuál es</button><button id="m_pau">Pausar</button><button id="m_chk">Comprobar premio</button>'+
+    '<button id="m_seguir">Seguir la ronda</button><button id="m_nueva">Nueva ronda</button></div><p><button id="salirm">Salir</button></p>');
+  app.className='mando';
+  var peer=null,con=null,vivo=true,reintento=null,u=0;
+  function $(i){return document.getElementById(i)}
+  function ver(i,si){$(i).style.display=si?'':'none'}
+  ['m_sig','m_rep','m_ver','m_pau','m_chk','m_seguir','m_nueva'].forEach(function(i){ver(i,false)});
+  function manda(c,p){if(con&&con.open)con.send({t:'cmd',c:c,p:p})}
+  function otra(){if(!vivo)return;$('estado').textContent='Sin conexión. Reintentando…';clearTimeout(reintento);reintento=setTimeout(conectar,3000)}
+  function conectar(){
+    if(!vivo)return;
+    if(peer)peer.destroy();
+    var yo=peer=new Peer();
+    yo.on('error',function(){if(yo===peer)otra()});
+    yo.on('open',function(){
+      var k=con=yo.connect('bingo-cris-'+v.c,{reliable:true});
+      k.on('open',function(){k.send({t:'mando',clave:v.k})});
+      k.on('data',recibir);
+      k.on('close',function(){if(yo===peer)otra()});
+    });
+  }
+  function recibir(m){
+    if(!vivo||!m)return;
+    if(m.t==='mando'){
+      $('estado').textContent=m.ok?'Mando conectado':'La clave no es correcta';
+      if(!m.ok){vivo=false;if(peer)peer.destroy()}
+    }
+    if(m.t!=='estado')return;
+    u=m.u;
+    ['m_sig','m_rep','m_ver','m_pau','m_chk'].forEach(function(i){ver(i,m.juego)});
+    ver('m_seguir',!m.juego&&m.seguir);ver('m_nueva',true);
+    $('num').textContent=m.juego?m.cab.split(' · código')[0]:'';
+    $('a').textContent=m.juego?m.a:(u?'Entre rondas':'Todo listo');$('b').textContent=m.juego?m.b:'';
+    $('m_nueva').textContent=u?'Empezar la ronda '+(u+1):'Empezar la ronda 1';
+    if(m.juego){$('m_sig').textContent=m.sig;$('m_sig').disabled=m.nosig;$('m_rep').disabled=m.norep;$('m_ver').disabled=m.nover;$('m_pau').textContent=m.pau}
+  }
+  ['sig','rep','ver','pau','seguir'].forEach(function(c){on('m_'+c,function(){manda(c)})});
+  on('m_nueva',function(){if(confirm('¿Empezar la ronda '+(u+1)+'?'))manda('nueva')});
+  on('m_chk',function(){
+    var n='';for(var i=1;i<=19;i++)n+='<button data-p="'+i+'">'+i+'</button>';
+    var w=velo('<h2>¿Qué jugador canta?</h2><div class="nums">'+n+'</div><br>');
+    w.querySelectorAll('[data-p]').forEach(function(b){b.onclick=function(){w.remove();manda('chk',+b.dataset.p)}});
+  });
+  on('salirm',inicio);
+  salir=function(){vivo=false;clearTimeout(reintento);if(peer)peer.destroy()};
+  if(window.Peer)conectar();else $('estado').textContent='Recarga la página para conectar';
 }
 function invitado(c){
   h('<div class="cab" id="estado">Conectando…</div><div id="escena"><div id="grande">Un momento</div><div id="sub"></div></div><div class="botones"><button class="pri" id="oir" hidden>Tocar para oír</button><button id="salirc">Salir</button></div>');
@@ -249,7 +354,7 @@ function invitado(c){
       clearTimeout(fin);audio.src=m.u;
       var p=audio.play();
       if(p)p.catch(function(){$('oir').hidden=false});
-      fin=setTimeout(function(){audio.pause()},15000);
+      fin=setTimeout(function(){audio.pause()},(Math.min(29,+m.d)||15)*1000);
     }
   }
   $('oir').onclick=function(){this.hidden=true;audio.play()};
@@ -260,7 +365,20 @@ function invitado(c){
 
 /* ---- presentador ---- */
 var audio=new Audio(),corte=null,tick=null,G=store('bm-juego2')||{};
-function parar(){if(anfitrion)enviar({t:'stop'});audio.pause();clearTimeout(corte);clearInterval(tick);var a=document.getElementById('aro');if(a)a.classList.remove('va')}
+var A={dur:15,pensar:4,auto:1,pausa:8},autoT=null,guardado=store('bm-ajustes')||{};
+for(var k_ in guardado)A[k_]=guardado[k_];
+function ajustes(alCerrar){
+  function campo(id,texto,min,max){return '<label class="aj">'+texto+'<input type="number" inputmode="numeric" id="'+id+'" min="'+min+'" max="'+max+'" value="'+A[id]+'"></label>'}
+  var v=velo('<h2>Ajustes</h2>'+campo('dur','Segundos que suena la canción',5,29)+campo('pensar','Segundos para pensar',0,60)+
+    '<label class="aj">Pasar sola a la siguiente<input type="checkbox" id="auto"'+(A.auto?' checked':'')+'></label>'+campo('pausa','Segundos con el nombre antes de pasar',3,90)+'<br>');
+  v.querySelectorAll('input').forEach(function(i){i.onchange=function(){
+    if(i.type==='checkbox')A.auto=i.checked?1:0;
+    else{var n=parseInt(i.value,10);if(isNaN(n))n=A[i.id];A[i.id]=i.value=Math.min(+i.max,Math.max(+i.min,n))}
+    store('bm-ajustes',A);
+  }});
+  if(alCerrar)v.querySelector('[data-cerrar]').addEventListener('click',alCerrar);
+}
+function parar(){clearInterval(autoT);var b_=document.getElementById('sig');if(b_)b_.textContent='Siguiente canción';if(anfitrion)enviar({t:'stop'});audio.pause();clearTimeout(corte);clearInterval(tick);var a=document.getElementById('aro');if(a)a.classList.remove('va')}
 function barajar(){var a=[];for(var i=0;i<24;i++)a.push(i);for(i=23;i>0;i--){var j=Math.floor(Math.random()*(i+1)),t=a[i];a[i]=a[j];a[j]=t}return a}
 function cual(n){return (n-1)%3}
 function ultima(){return Object.keys(G).reduce(function(a,k){return Math.max(a,+k)},0)}
@@ -269,19 +387,20 @@ function rondas(){
   var u=ultima(),g=G[u],s='<div class="cab">Nochevieja en familia</div><h2>¿Jugamos?</h2>';
   if(g&&g.n&&g.n<24)s+='<p><button class="pri" data-r="'+u+'">Seguir la ronda '+u+' ('+g.n+'/24)</button></p>';
   s+='<p><button class="pri" data-r="'+(u+1)+'">Empezar la ronda '+(u+1)+'</button></p><p>Usad el <b>cartón '+(cual(u+1)+1)+'</b></p>';
-  h(s+'<p><button id="reset">Volver a la ronda 1</button><button id="home">Inicio</button></p>');
+  h(s+'<p><button id="aj">Ajustes</button><button id="md">Mando</button><button id="reset">Volver a la ronda 1</button><button id="home">Inicio</button></p>');
   app.querySelectorAll('[data-r]').forEach(function(b){b.onclick=function(){juego(+b.dataset.r)}});
   on('reset',function(){if(confirm('¿Empezar otra vez desde la ronda 1?')){G={};store('bm-juego2',G);rondas()}});
+  on('aj',function(){ajustes()});on('md',clavemando);emitir();
   on('home',inicio);
 }
 function juego(num){
   parar();
   var r=cual(num),g=G[num]||(G[num]={o:barajar(),n:0});store('bm-juego2',G);
-  var cur=g.n?D.songs[r][g.o[g.n-1]]:null,revelada=true;
-  h('<div class="cab">Ronda '+num+' · cartón '+(r+1)+' · <span id="num"></span> · código <b id="codigo"></b> · <span id="cuantos">0</span> conectados</div><div id="escena">'+
+  var cur=g.n?D.songs[r][g.o[g.n-1]]:null,revelada=true,enPausa=false;
+  h('<div class="cab" id="cab">Ronda '+num+' · cartón '+(r+1)+' · <span id="num"></span> · código <b id="codigo"></b> · <span id="cuantos">0</span> conectados</div><div id="escena">'+
     '<div id="grande">¿Preparados?</div><div id="sub">Premio a línea y a bingo</div></div>'+
     '<div class="botones"><button class="pri" id="sig">Siguiente canción</button><button id="rep">Repetir</button><button id="ver">Decir cuál es</button>'+
-    '<button id="chk">Comprobar premio</button><button id="nueva">Nueva ronda</button><button id="volver">Rondas</button></div>'+
+    '<button id="pau">Pausar</button><button id="aju">Ajustes</button><button id="man">Mando</button><button id="chk">Comprobar premio</button><button id="nueva">Nueva ronda</button><button id="volver">Rondas</button></div>'+
     '<h3>Ya han sonado</h3><ul id="lista"></ul>');
   app.className='tele';
   var $=function(i){return document.getElementById(i)};
@@ -294,7 +413,16 @@ function juego(num){
     $('sig').disabled=g.n>=24;$('rep').disabled=!cur;$('ver').disabled=revelada;
   }
   function escena(a,b){enviar({t:'esc',a:a,b:b});$('grande').classList.toggle('largo',a.length>16);$('grande').textContent=a;$('sub').textContent=b}
-  function revelar(){parar();revelada=true;escena(cur.t,cur.a);pinta()}
+  function revelar(){parar();revelada=true;escena(cur.t,cur.a);pinta();programar()}
+  function programar(){
+    clearInterval(autoT);$('sig').textContent='Siguiente canción';
+    if(!A.auto||enPausa||!revelada||!cur||g.n>=24)return;
+    var c=A.pausa;$('sig').textContent='Siguiente canción ('+c+')';
+    autoT=setInterval(function(){
+      if(!document.body.contains($('sig'))&&!document.getElementById('sig')){clearInterval(autoT);return}
+      c--;if(c>0)$('sig').textContent='Siguiente canción ('+c+')';else $('sig').onclick();
+    },1000);
+  }
   function precargar(){if(g.n<24)find(D.songs[r][g.o[g.n]],function(){})}
   function sonar(){
     parar();
@@ -302,26 +430,30 @@ function juego(num){
     function play(u){
       if(!document.getElementById('grande')||cur!==mia)return;
       if(!u){escena('Sin sonido','Pulsa «Decir cuál es» y cantadla vosotros');return}
-      var seg=15;escena('¿Cuál es?',seg+' segundos');
+      var seg=A.dur;escena('¿Cuál es?',seg+' segundos');
       audio.src=u.u;audio.currentTime=0;
-      enviar({t:'play',u:u.u});
+      enviar({t:'play',u:u.u,d:A.dur});
       var p=audio.play();
       if(p)p.catch(function(){parar();escena('Silencio','Pulsa «Repetir» para que suene')});
       tick=setInterval(function(){seg--;if(seg>0)escena('¿Cuál es?',seg+' segundos')},1000);
       corte=setTimeout(function(){
         parar();
-        if(revelada){escena(cur.t,cur.a);return}
-        var c=4;escena('Pensad…',String(c));
+        if(revelada){escena(cur.t,cur.a);programar();return}
+        var c=A.pensar;if(!c){revelar();return}escena('Pensad…',String(c));
         tick=setInterval(function(){c--;if(c>0)escena('Pensad…',String(c));else revelar()},1000);
-      },15000);
+      },A.dur*1000);
     }
     if(urls[key(cur)])play(urls[key(cur)]);else{escena('Un momento','Cargando…');find(cur,play)}
   }
-  $('sig').onclick=function(){g.n++;store('bm-juego2',G);cur=D.songs[r][g.o[g.n-1]];revelada=false;pinta();sonar();precargar()};
+  $('sig').onclick=function(){if(g.n>=24)return;enPausa=false;$('pau').textContent='Pausar';g.n++;store('bm-juego2',G);cur=D.songs[r][g.o[g.n-1]];revelada=false;pinta();sonar();precargar()};
   $('rep').onclick=sonar;
+  $('pau').onclick=function(){enPausa=!enPausa;this.textContent=enPausa?'Seguir':'Pausar';programar()};
+  $('aju').onclick=function(){clearInterval(autoT);$('sig').textContent='Siguiente canción';ajustes(programar)};
   $('ver').onclick=revelar;
   $('volver').onclick=rondas;
-  $('nueva').onclick=function(){if(confirm('¿Empezar la ronda '+(ultima()+1)+'?'))juego(ultima()+1)};
+  $('man').onclick=clavemando;
+  comprobarYa=comprobar;
+  $('nueva').onclick=function(){clearInterval(autoT);if(confirm('¿Empezar la ronda '+(ultima()+1)+'?'))juego(ultima()+1)};
   function comprobar(p){
     parar();if(cur&&!revelada){revelada=true;pinta()}
     var salidas=g.o.slice(0,g.n),c=D.cards[r][p-1],lineas=0,faltan=0;
