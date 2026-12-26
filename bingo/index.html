@@ -4,70 +4,72 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex">
-<title>Bingo musical · La noche dorada</title>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400;1,6..96,400&family=Jost:wght@300;500&display=swap">
+<title>Bingo musical de Navidad</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fredoka:wght@600&family=Roboto:wght@400;500&display=swap">
 <style>
-:root{--burdeos:#4A0A1C;--noche:#1E0209;--foco:#8A1C37;--champan:#E8CF9B;--oro:#B8924A;--marfil:#FBF1DC;
---serif:'Bodoni Moda',Didot,'Bodoni MT',serif;--sans:Jost,Futura,'Century Gothic',sans-serif;--w:min(56vw,260px,26vh)}
+:root{--crema:#f5eace;--blanco:#fdfbf6;--rojo:#c63b3d;--coral:#d1574a;--verde:#245716;--hoja:#52963e;--sol:#ffb700;--rosa:#e7a098;
+--tit:Fredoka,'Arial Rounded MT Bold',sans-serif;--sans:Roboto,system-ui,sans-serif}
 *{box-sizing:border-box}
-body{margin:0;min-height:100vh;font-family:var(--sans);font-weight:300;color:var(--marfil);text-align:center;overflow-x:hidden;
-background:radial-gradient(ellipse 80% 60% at 50% 45%,var(--foco) 0%,var(--burdeos) 45%,var(--noche) 100%) fixed var(--noche)}
+body{margin:0;min-height:100vh;font-family:var(--sans);color:var(--verde);text-align:center;overflow-x:hidden;background:var(--crema)}
 canvas#polvo{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:0}
-main{position:relative;z-index:1;max-width:1100px;margin:0 auto;padding:1.5vh 16px 3vh}
-h1,h2,h3{font-family:var(--serif);font-weight:400;margin:1vh 0}
-h2{font-size:clamp(1.8rem,4vw,2.6rem)}
-h3{color:var(--champan);font-style:italic;font-size:1.6rem}
-.cab{font-weight:500;letter-spacing:.28em;text-transform:uppercase;color:var(--champan);font-size:.85rem}
-.titular{font-size:clamp(4rem,min(28vw,20vh),11rem);line-height:.86;margin:1.5vh 0;
-background:linear-gradient(100deg,var(--marfil) 40%,var(--champan) 47%,#fff 50%,var(--oro) 56%,var(--marfil) 64%);background-size:300% 100%;background-position:100% 0;
--webkit-background-clip:text;background-clip:text;color:transparent;animation:brillo 9s linear infinite;padding-bottom:.22em;margin-bottom:0}
-@keyframes brillo{0%{background-position:100% 0}25%,100%{background-position:0 0}}
-.parado .titular{animation-play-state:paused}
-.lema{font-size:clamp(1.2rem,3vw,1.8rem);margin:1vh 0 4vh}
+.adorno{position:fixed;pointer-events:none;background:no-repeat center/contain;z-index:0}
+.a1{left:-8px;top:0;width:min(340px,38vw);height:80px;background-image:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%20400%2090%22%3E%3Cpath%20d%3D%22M0%2014Q50%2052%20100%2022T200%2022T300%2022T400%2014%22%20fill%3D%22none%22%20stroke%3D%22%23245716%22%20stroke-width%3D%224%22/%3E%3Crect%20x%3D%2225%22%20y%3D%2229%22%20width%3D%2210%22%20height%3D%229%22%20fill%3D%22%23245716%22/%3E%3Cpath%20d%3D%22M30%2037c14%208%2012%2030%200%2040c-12-10-14-32%200-40Z%22%20fill%3D%22%2373c065%22/%3E%3Crect%20x%3D%2275%22%20y%3D%2230%22%20width%3D%2210%22%20height%3D%229%22%20fill%3D%22%23245716%22/%3E%3Cpath%20d%3D%22M80%2038c14%208%2012%2030%200%2040c-12-10-14-32%200-40Z%22%20fill%3D%22%23ffb700%22/%3E%3Crect%20x%3D%22130%22%20y%3D%2235%22%20width%3D%2210%22%20height%3D%229%22%20fill%3D%22%23245716%22/%3E%3Cpath%20d%3D%22M135%2043c14%208%2012%2030%200%2040c-12-10-14-32%200-40Z%22%20fill%3D%22%23e7a098%22/%3E%3Crect%20x%3D%22180%22%20y%3D%2225%22%20width%3D%2210%22%20height%3D%229%22%20fill%3D%22%23245716%22/%3E%3Cpath%20d%3D%22M185%2033c14%208%2012%2030%200%2040c-12-10-14-32%200-40Z%22%20fill%3D%22%23c63b3d%22/%3E%3Crect%20x%3D%22230%22%20y%3D%2235%22%20width%3D%2210%22%20height%3D%229%22%20fill%3D%22%23245716%22/%3E%3Cpath%20d%3D%22M235%2043c14%208%2012%2030%200%2040c-12-10-14-32%200-40Z%22%20fill%3D%22%2373c065%22/%3E%3Crect%20x%3D%22280%22%20y%3D%2225%22%20width%3D%2210%22%20height%3D%229%22%20fill%3D%22%23245716%22/%3E%3Cpath%20d%3D%22M285%2033c14%208%2012%2030%200%2040c-12-10-14-32%200-40Z%22%20fill%3D%22%23ffb700%22/%3E%3Crect%20x%3D%22330%22%20y%3D%2235%22%20width%3D%2210%22%20height%3D%229%22%20fill%3D%22%23245716%22/%3E%3Cpath%20d%3D%22M335%2043c14%208%2012%2030%200%2040c-12-10-14-32%200-40Z%22%20fill%3D%22%23e7a098%22/%3E%3Crect%20x%3D%22375%22%20y%3D%2220%22%20width%3D%2210%22%20height%3D%229%22%20fill%3D%22%23245716%22/%3E%3Cpath%20d%3D%22M380%2028c14%208%2012%2030%200%2040c-12-10-14-32%200-40Z%22%20fill%3D%22%23c63b3d%22/%3E%3C/svg%3E")}
+.a2{right:-8px;top:0;width:min(340px,38vw);height:80px;background-image:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%20400%2090%22%3E%3Cpath%20d%3D%22M0%2014Q50%2052%20100%2022T200%2022T300%2022T400%2014%22%20fill%3D%22none%22%20stroke%3D%22%23245716%22%20stroke-width%3D%224%22/%3E%3Crect%20x%3D%2225%22%20y%3D%2229%22%20width%3D%2210%22%20height%3D%229%22%20fill%3D%22%23245716%22/%3E%3Cpath%20d%3D%22M30%2037c14%208%2012%2030%200%2040c-12-10-14-32%200-40Z%22%20fill%3D%22%2373c065%22/%3E%3Crect%20x%3D%2275%22%20y%3D%2230%22%20width%3D%2210%22%20height%3D%229%22%20fill%3D%22%23245716%22/%3E%3Cpath%20d%3D%22M80%2038c14%208%2012%2030%200%2040c-12-10-14-32%200-40Z%22%20fill%3D%22%23ffb700%22/%3E%3Crect%20x%3D%22130%22%20y%3D%2235%22%20width%3D%2210%22%20height%3D%229%22%20fill%3D%22%23245716%22/%3E%3Cpath%20d%3D%22M135%2043c14%208%2012%2030%200%2040c-12-10-14-32%200-40Z%22%20fill%3D%22%23e7a098%22/%3E%3Crect%20x%3D%22180%22%20y%3D%2225%22%20width%3D%2210%22%20height%3D%229%22%20fill%3D%22%23245716%22/%3E%3Cpath%20d%3D%22M185%2033c14%208%2012%2030%200%2040c-12-10-14-32%200-40Z%22%20fill%3D%22%23c63b3d%22/%3E%3Crect%20x%3D%22230%22%20y%3D%2235%22%20width%3D%2210%22%20height%3D%229%22%20fill%3D%22%23245716%22/%3E%3Cpath%20d%3D%22M235%2043c14%208%2012%2030%200%2040c-12-10-14-32%200-40Z%22%20fill%3D%22%2373c065%22/%3E%3Crect%20x%3D%22280%22%20y%3D%2225%22%20width%3D%2210%22%20height%3D%229%22%20fill%3D%22%23245716%22/%3E%3Cpath%20d%3D%22M285%2033c14%208%2012%2030%200%2040c-12-10-14-32%200-40Z%22%20fill%3D%22%23ffb700%22/%3E%3Crect%20x%3D%22330%22%20y%3D%2235%22%20width%3D%2210%22%20height%3D%229%22%20fill%3D%22%23245716%22/%3E%3Cpath%20d%3D%22M335%2043c14%208%2012%2030%200%2040c-12-10-14-32%200-40Z%22%20fill%3D%22%23e7a098%22/%3E%3Crect%20x%3D%22375%22%20y%3D%2220%22%20width%3D%2210%22%20height%3D%229%22%20fill%3D%22%23245716%22/%3E%3Cpath%20d%3D%22M380%2028c14%208%2012%2030%200%2040c-12-10-14-32%200-40Z%22%20fill%3D%22%23c63b3d%22/%3E%3C/svg%3E");transform:scaleX(-1)}
+.a3{left:1vw;bottom:1vh;width:min(110px,14vw);height:min(190px,25vw);background-image:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%20100%20180%22%3E%3Cpath%20d%3D%22M30%20170V55a25%2025%200%200%201%2050%200v12%22%20fill%3D%22none%22%20stroke%3D%22%23fdfbf6%22%20stroke-width%3D%2220%22%20stroke-linecap%3D%22round%22/%3E%3Cpath%20d%3D%22M30%20170V55a25%2025%200%200%201%2050%200v12%22%20fill%3D%22none%22%20stroke%3D%22%23c63b3d%22%20stroke-width%3D%2220%22%20stroke-dasharray%3D%2214%2016%22/%3E%3Cpath%20d%3D%22M30%20110%206%2096v28ZM30%20110%2054%2096v28Z%22%20fill%3D%22%23ffb700%22/%3E%3Ccircle%20cx%3D%2230%22%20cy%3D%22110%22%20r%3D%228%22%20fill%3D%22%23dfa30c%22/%3E%3C/svg%3E");transform:rotate(-12deg)}
+.a4{right:1vw;bottom:1vh;width:min(130px,17vw);height:min(160px,21vw);background-image:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%20120%20150%22%3E%3Ccircle%20cx%3D%2260%22%20cy%3D%2218%22%20r%3D%2210%22%20fill%3D%22none%22%20stroke%3D%22%23dfa30c%22%20stroke-width%3D%224%22/%3E%3Crect%20x%3D%2247%22%20y%3D%2224%22%20width%3D%2226%22%20height%3D%2218%22%20rx%3D%223%22%20fill%3D%22%23ffb700%22/%3E%3Ccircle%20cx%3D%2260%22%20cy%3D%2290%22%20r%3D%2252%22%20fill%3D%22%23e7a098%22/%3E%3Cpath%20d%3D%22M11%2074q49%2024%2098%200M9%20100q51%2026%20102%200%22%20fill%3D%22none%22%20stroke%3D%22%23c63b3d%22%20stroke-width%3D%229%22/%3E%3Cpath%20d%3D%22m14%2087%2012-7%2012%2012%2011-11%2011%2011%2011-11%2011%2011%2012-12%2012%207%22%20fill%3D%22none%22%20stroke%3D%22%23fdfbf6%22%20stroke-width%3D%224%22/%3E%3C/svg%3E");transform:rotate(10deg)}
+main{position:relative;z-index:1;max-width:1100px;margin:0 auto;padding:2vh 16px 3vh}
+h1,h2,h3{font-family:var(--tit);font-weight:600;margin:1vh 0;color:var(--rojo)}
+h2{font-size:clamp(2rem,4vw,3rem)}
+h3{font-size:1.7rem}
+.cab{font-family:var(--tit);color:var(--verde);font-size:1.1rem;display:inline-block;background:var(--blanco);border-radius:999px;padding:4px 18px}
+.titular{font-size:clamp(3.8rem,min(17vw,19vh),9.5rem);line-height:.95;margin:2vh 0}
+.lema{font-size:clamp(1.2rem,3vw,1.7rem);margin:1vh 0 4vh}
 .menu{display:flex;flex-direction:column;align-items:center;gap:10px;margin-bottom:5vh}
-.menu button{width:min(420px,90%);min-height:72px;font-size:1.6rem}
-button,select{font-family:var(--sans);font-weight:500;font-size:clamp(1rem,2vw,1.35rem);min-height:48px;min-width:48px;margin:5px;padding:10px 24px;
-border-radius:999px;border:1px solid var(--champan);background:#1e020999;color:var(--champan);cursor:pointer;box-shadow:inset 0 0 0 3px #1e0209,inset 0 0 0 4px #b8924a88}
-button:hover{background:var(--foco);color:var(--marfil)}
-button.pri{color:var(--marfil);background:var(--foco);border-width:2px}
-button:disabled{opacity:.35;cursor:default}
-button:focus-visible,select:focus-visible{outline:3px solid var(--marfil);outline-offset:3px}
-.marco{border:2px solid var(--champan);outline:1px solid var(--oro);outline-offset:6px;border-radius:999px 999px 18px 18px/160px 160px 18px 18px;
-background:linear-gradient(180deg,var(--foco),var(--noche));box-shadow:0 0 40px #e8cf9b44}
+.menu button{width:min(420px,90%);min-height:72px;font-size:1.8rem}
+button,select{font-family:var(--tit);font-weight:600;font-size:clamp(1.1rem,2vw,1.45rem);min-height:48px;min-width:48px;margin:5px;padding:10px 24px;border-radius:999px;border:0;background:var(--blanco);color:var(--verde);cursor:pointer;box-shadow:0 3px 0 #24571633}
+button.pri{background:var(--rojo);color:var(--blanco)}
+button:hover{filter:brightness(1.05);transform:translateY(-1px)}
+button:disabled{opacity:.4;cursor:default;transform:none}
+button:focus-visible,select:focus-visible{outline:4px solid var(--verde);outline-offset:3px}
+.marco{background:var(--blanco);border:6px solid var(--rojo);border-radius:44px;position:relative;box-shadow:0 8px 0 #24571622}
+.marco:before,.marco:after{content:'';position:absolute;top:-10px;width:min(120px,16vw);height:min(100px,13vw);background:no-repeat center/contain;background-image:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%20120%20100%22%3E%3Cg%20fill%3D%22%23245716%22%3E%3Cpath%20d%3D%22M58%2056C40%2062%2022%2052%204%2056c10-8%208-14%204-22%2012%204%2016%200%2020-8%206%2010%2014%208%2022%206%200%2010%202%2016%208%2024Z%22/%3E%3Cpath%20d%3D%22M62%2056c18%206%2036-4%2054%200-10-8-8-14-4-22-12%204-16%200-20-8-6%2010-14%208-22%206%200%2010-2%2016-8%2024Z%22/%3E%3Cpath%20fill%3D%22%2352963e%22%20d%3D%22M60%2052C48%2040%2052%2028%2046%2016c10%204%2012%200%2014-10%204%2010%208%2012%2016%2010-6%2012-2%2024-16%2036Z%22/%3E%3C/g%3E%3Cg%20fill%3D%22%23c63b3d%22%3E%3Ccircle%20cx%3D%2250%22%20cy%3D%2262%22%20r%3D%2211%22/%3E%3Ccircle%20cx%3D%2270%22%20cy%3D%2262%22%20r%3D%2211%22/%3E%3Ccircle%20cx%3D%2260%22%20cy%3D%2276%22%20r%3D%2211%22%20fill%3D%22%23d1574a%22/%3E%3C/g%3E%3C/svg%3E")}
+.marco:before{left:-6px;transform:rotate(-25deg)}
+.marco:after{right:-6px;transform:rotate(25deg)}
 #escena{min-height:66vh;display:flex;flex-direction:column;justify-content:center;align-items:center;padding:28px 18px;margin:2vh 8px}
-#grande{font-family:var(--serif);font-size:clamp(3.2rem,10vw,8.5rem);line-height:1.02}
-#sub{font-size:clamp(2rem,5vw,4.2rem);margin-top:14px;color:var(--champan)}
+#grande{font-family:var(--tit);color:var(--rojo);font-size:clamp(3.2rem,10vw,8.5rem);line-height:1.05}
+#sub{font-size:clamp(2rem,5vw,4.2rem);margin-top:14px}
 #aro{width:min(130px,16vh);height:min(130px,16vh);margin-bottom:12px;transform:rotate(-90deg)}
-#aro circle{fill:none;stroke-width:3}
-#aro .f{stroke:var(--champan);stroke-width:5;stroke-dasharray:283;stroke-dashoffset:283}
+#aro circle{fill:none;stroke-width:8}
+#aro .f{stroke:var(--sol);stroke-dasharray:283;stroke-dashoffset:283}
 #aro.va .f{animation:cuenta 15s linear forwards}
 @keyframes cuenta{from{stroke-dashoffset:0}to{stroke-dashoffset:283}}
 #lista{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;padding:0}
-#lista li{list-style:none;border:1px solid var(--oro);border-radius:999px;padding:6px 14px;font-size:1.1rem}
+#lista li{list-style:none;background:var(--blanco);border-radius:999px;padding:6px 14px;font-size:1.15rem}
 .linea{margin:18px 0}
 .grid{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:0 -10px}
-.cas{margin:0;border-radius:40px 40px 10px 10px;background:var(--marfil);color:var(--noche);min-height:190px;padding:18px 6px;font-size:clamp(1.55rem,6.6vw,2.2rem);line-height:1.15;overflow-wrap:anywhere}
-.cas:hover{background:var(--marfil);color:var(--noche)}
-.cas small{display:block;font-weight:300;font-size:1.3rem;margin-top:6px}
-.cas.on,.cas.on:hover{background:var(--noche);color:var(--champan);border:4px solid var(--champan);text-decoration:line-through}
-.velo{position:fixed;inset:0;z-index:5;background:#1e0209ee;display:flex;align-items:center;justify-content:center;flex-direction:column;padding:16px;overflow:auto}
-.velo img{width:min(300px,70vw);border:6px solid var(--champan);border-radius:12px}
-.nums{display:grid;grid-template-columns:repeat(5,minmax(52px,80px));gap:4px;justify-content:center}
+.cas{margin:0;border-radius:22px;border:4px solid var(--hoja);min-height:190px;padding:18px 6px;font-size:clamp(1.55rem,6.6vw,2.2rem);line-height:1.15;overflow-wrap:anywhere}
+.cas small{display:block;font-family:var(--sans);font-size:1.3rem;margin-top:6px;color:var(--rojo)}
+.cas.on{background:var(--verde);color:var(--blanco);text-decoration:line-through}
+.cas.on small{color:var(--blanco)}
+.velo{position:fixed;inset:0;z-index:5;background:#f5eacefa;display:flex;align-items:center;justify-content:center;flex-direction:column;padding:16px;overflow:auto}
+.velo img{width:min(300px,70vw);border:8px solid var(--rojo);border-radius:20px}
+.nums{display:grid;grid-template-columns:repeat(5,minmax(52px,80px));gap:6px;justify-content:center}
 .nums button{padding:0;margin:0;height:56px}
 table{margin:12px auto;font-size:1.05rem;border-collapse:collapse;text-align:left}
-td{padding:4px 8px;border-bottom:1px solid #b8924a66}
+td{padding:4px 8px;border-bottom:1px solid #24571644}
 @media (min-width:800px){
-main.tele{max-width:none;padding:1vh 1.5vw}
-main.tele #escena{height:calc(100vh - 130px);min-height:360px;margin:1.5vh 8px;border-radius:80px 80px 18px 18px}
-main.tele #grande{font-size:min(11vw,19vh);max-width:95%}
+main.tele{max-width:none;padding:1vh 2.5vw}
+main.tele #escena{height:calc(100vh - 140px);min-height:360px;margin:1.5vh 8px}
+main.tele #grande{font-size:min(10vw,18vh);max-width:92%}
 main.tele #sub{font-size:min(5vw,9vh)}
 main.tele #aro{width:18vh;height:18vh}
 }
-@media (prefers-reduced-motion:reduce){.titular{animation:none}#aro.va .f{animation:none}}
+@media (max-width:700px){main{padding-top:76px}.a3,.a4{display:none}.titular{font-size:min(19vw,6rem)}}
+@media (prefers-reduced-motion:reduce){#aro.va .f{animation:none}}
 </style>
 </head>
 <body>
-<canvas id="polvo" aria-hidden="true"></canvas>
+<canvas id="polvo" aria-hidden="true"></canvas><div class="adorno a1"></div><div class="adorno a2"></div><div class="adorno a3"></div><div class="adorno a4"></div>
 <main id="app"></main>
 <script>
 var D={"songs": [[{"t": "Mi gran noche", "a": "Raphael", "ka": "raphael", "kt": "gran noche"}, {"t": "Y viva España", "a": "Manolo Escobar", "ka": "escobar", "kt": "viva espa"}, {"t": "Resistiré", "a": "Dúo Dinámico", "ka": "dinamico", "kt": "resistire"}, {"t": "¿Y cómo es él?", "a": "José Luis Perales", "ka": "perales", "kt": "como es el"}, {"t": "Eres tú", "a": "Mocedades", "ka": "mocedades", "kt": "eres tu"}, {"t": "Me olvidé de vivir", "a": "Julio Iglesias", "ka": "julio iglesias", "kt": "olvide de vivir"}, {"t": "El chacachá del tren", "a": "El Consorcio", "ka": "consorcio", "kt": "chacacha"}, {"t": "Vivir así es morir de amor", "a": "Camilo Sesto", "ka": "camilo", "kt": "vivir asi"}, {"t": "La vida es una tómbola", "a": "Marisol", "ka": "marisol", "kt": "tombola"}, {"t": "Rivers of Babylon", "a": "Boney M.", "ka": "boney", "kt": "babylon"}, {"t": "Dancing Queen", "a": "ABBA", "ka": "abba", "kt": "dancing queen"}, {"t": "Hijo de la luna", "a": "Mecano", "ka": "mecano", "kt": "hijo de la luna"}, {"t": "A quién le importa", "a": "Alaska y Dinarama", "ka": "dinarama", "kt": "quien le importa"}, {"t": "Devuélveme a mi chica", "a": "Hombres G", "ka": "hombres g", "kt": "mi chica"}, {"t": "Macarena", "a": "Los del Río", "ka": "del rio", "kt": "macarena"}, {"t": "Aserejé", "a": "Las Ketchup", "ka": "ketchup", "kt": "asereje"}, {"t": "La playa", "a": "La Oreja de Van Gogh", "ka": "oreja", "kt": "la playa"}, {"t": "Ave María", "a": "David Bisbal", "ka": "bisbal", "kt": "ave maria"}, {"t": "Gasolina", "a": "Daddy Yankee", "ka": "daddy yankee", "kt": "gasolina"}, {"t": "Mon Amour (Remix)", "a": "Zzoilo y Aitana", "ka": "zzoilo", "kt": "mon amour"}, {"t": "Quédate", "a": "Quevedo y Bizarrap", "ka": "bizarrap", "kt": "52"}, {"t": "Provenza", "a": "Karol G", "ka": "karol", "kt": "provenza"}, {"t": "Mi burrito sabanero", "a": "Villancico", "ka": "", "kt": "burrito sabanero"}, {"t": "Hola, don Pepito", "a": "Los payasos de la tele", "ka": "", "kt": "don pepito"}], [{"t": "Como una ola", "a": "Rocío Jurado", "ka": "jurado", "kt": "como una ola"}, {"t": "Mi carro", "a": "Manolo Escobar", "ka": "escobar", "kt": "mi carro"}, {"t": "Un beso y una flor", "a": "Nino Bravo", "ka": "nino bravo", "kt": "beso y una flor"}, {"t": "Mi Salamanca", "a": "Rafael Farina", "ka": "farina", "kt": "salamanca"}, {"t": "Quince años tiene mi amor", "a": "Dúo Dinámico", "ka": "dinamico", "kt": "quince a"}, {"t": "La, la, la", "a": "Massiel", "ka": "massiel", "kt": "la, la"}, {"t": "Eva María", "a": "Fórmula V", "ka": "formula", "kt": "eva maria"}, {"t": "Un rayo de sol", "a": "Los Diablos", "ka": "diablos", "kt": "rayo de sol"}, {"t": "Porque te vas", "a": "Jeanette", "ka": "jeanette", "kt": "porque te vas"}, {"t": "Mamma Mia", "a": "ABBA", "ka": "abba", "kt": "mamma mia"}, {"t": "Me cuesta tanto olvidarte", "a": "Mecano", "ka": "mecano", "kt": "cuesta tanto"}, {"t": "Cadillac solitario", "a": "Loquillo", "ka": "loquillo", "kt": "cadillac"}, {"t": "Corazón partío", "a": "Alejandro Sanz", "ka": "alejandro sanz", "kt": "corazon part"}, {"t": "La camisa negra", "a": "Juanes", "ka": "juanes", "kt": "camisa negra"}, {"t": "Zapatillas", "a": "El Canto del Loco", "ka": "canto del loco", "kt": "zapatillas"}, {"t": "Sin ti no soy nada", "a": "Amaral", "ka": "amaral", "kt": "sin ti no soy"}, {"t": "Waka Waka", "a": "Shakira", "ka": "shakira", "kt": "waka"}, {"t": "Danza Kuduro", "a": "Don Omar", "ka": "don omar", "kt": "kuduro"}, {"t": "Formentera", "a": "Aitana y Nicki Nicole", "ka": "aitana", "kt": "formentera"}, {"t": "Despacito", "a": "Luis Fonsi", "ka": "fonsi", "kt": "despacito"}, {"t": "Si antes te hubiera conocido", "a": "Karol G", "ka": "karol", "kt": "si antes"}, {"t": "Feliz Navidad", "a": "José Feliciano", "ka": "feliciano", "kt": "feliz navidad"}, {"t": "Los peces en el río", "a": "Villancico", "ka": "", "kt": "peces en el"}, {"t": "La gallina Turuleca", "a": "Los payasos de la tele", "ka": "", "kt": "turuleca"}], [{"t": "Libre", "a": "Nino Bravo", "ka": "nino bravo", "kt": "libre"}, {"t": "Soy un truhán, soy un señor", "a": "Julio Iglesias", "ka": "julio iglesias", "kt": "truh"}, {"t": "Escándalo", "a": "Raphael", "ka": "raphael", "kt": "escandalo"}, {"t": "Un velero llamado libertad", "a": "José Luis Perales", "ka": "perales", "kt": "velero"}, {"t": "Un ramito de violetas", "a": "Cecilia", "ka": "cecilia", "kt": "ramito"}, {"t": "El baúl de los recuerdos", "a": "Karina", "ka": "karina", "kt": "baul de los"}, {"t": "La barbacoa", "a": "Georgie Dann", "ka": "georgie", "kt": "barbacoa"}, {"t": "Black Is Black", "a": "Los Bravos", "ka": "bravos", "kt": "black is black"}, {"t": "Chiquitita (en español)", "a": "ABBA", "ka": "abba", "kt": "chiquitita"}, {"t": "We Will Rock You", "a": "Queen", "ka": "queen", "kt": "rock you"}, {"t": "La fuerza del destino", "a": "Mecano", "ka": "mecano", "kt": "fuerza del destino"}, {"t": "La bomba", "a": "King África", "ka": "africa", "kt": "bomba"}, {"t": "Bulería", "a": "David Bisbal", "ka": "bisbal", "kt": "buleria"}, {"t": "Rosas", "a": "La Oreja de Van Gogh", "ka": "oreja", "kt": "rosas"}, {"t": "Bailando", "a": "Enrique Iglesias", "ka": "enrique iglesias", "kt": "bailando"}, {"t": "Vas a quedarte", "a": "Aitana", "ka": "aitana", "kt": "vas a quedarte"}, {"t": "Potra salvaje", "a": "Isabel Aaiún", "ka": "aaiun", "kt": "potra salvaje"}, {"t": "Columbia", "a": "Quevedo", "ka": "quevedo", "kt": "columbia"}, {"t": "Tacones rojos", "a": "Sebastián Yatra", "ka": "yatra", "kt": "tacones"}, {"t": "La bicicleta", "a": "Carlos Vives y Shakira", "ka": "vives", "kt": "bicicleta"}, {"t": "All I Want for Christmas", "a": "Mariah Carey", "ka": "mariah", "kt": "all i want for christmas"}, {"t": "El tamborilero", "a": "Raphael", "ka": "raphael", "kt": "tamborilero"}, {"t": "Campana sobre campana", "a": "Villancico", "ka": "", "kt": "campana sobre"}, {"t": "Un año más", "a": "Mecano", "ka": "mecano", "kt": "un ano mas"}]], "cards": [[[7, 21, 10, 13, 18, 11, 3, 4, 12, 1, 9, 16], [11, 10, 17, 19, 9, 8, 12, 20, 5, 21, 16, 1], [5, 3, 2, 20, 13, 4, 23, 12, 1, 17, 15, 6], [6, 10, 14, 23, 22, 16, 2, 21, 4, 0, 17, 19], [21, 3, 11, 2, 10, 8, 5, 4, 15, 20, 16, 1], [8, 6, 16, 3, 12, 7, 4, 15, 22, 10, 0, 13], [6, 19, 0, 1, 14, 17, 16, 4, 2, 11, 13, 18], [8, 6, 23, 14, 2, 7, 3, 9, 12, 19, 16, 15], [5, 9, 11, 22, 3, 20, 18, 17, 4, 10, 7, 14], [23, 14, 7, 3, 15, 5, 9, 4, 22, 16, 13, 6], [0, 3, 20, 9, 18, 15, 23, 11, 13, 6, 2, 5], [16, 15, 1, 19, 22, 13, 20, 18, 11, 17, 10, 6], [2, 21, 3, 14, 18, 23, 4, 8, 20, 13, 15, 9], [21, 1, 19, 5, 22, 7, 8, 0, 10, 20, 18, 14], [8, 11, 9, 10, 2, 5, 23, 18, 13, 6, 7, 19], [14, 13, 20, 7, 12, 11, 22, 8, 2, 19, 0, 15], [21, 6, 12, 0, 17, 4, 3, 8, 23, 11, 16, 19], [4, 1, 6, 12, 5, 15, 2, 17, 0, 7, 9, 16], [8, 3, 17, 22, 11, 21, 14, 1, 0, 23, 18, 13]], [[6, 8, 1, 3, 11, 9, 0, 18, 15, 17, 23, 20], [22, 9, 15, 0, 8, 20, 12, 6, 1, 5, 10, 16], [16, 21, 5, 3, 9, 2, 17, 20, 0, 8, 22, 23], [22, 9, 21, 7, 15, 13, 4, 11, 3, 18, 1, 12], [18, 7, 20, 23, 22, 11, 15, 14, 1, 9, 16, 6], [5, 13, 11, 14, 12, 19, 7, 15, 22, 8, 4, 0], [19, 18, 10, 17, 11, 23, 15, 9, 22, 13, 12, 21], [15, 11, 12, 2, 21, 16, 14, 23, 7, 3, 0, 6], [20, 21, 6, 0, 17, 23, 5, 2, 13, 10, 19, 1], [6, 2, 20, 7, 3, 4, 17, 19, 22, 8, 18, 9], [12, 16, 18, 11, 13, 17, 8, 0, 15, 14, 5, 7], [17, 23, 14, 20, 8, 3, 1, 0, 4, 18, 21, 10], [13, 2, 3, 10, 8, 5, 18, 4, 1, 21, 6, 11], [10, 6, 4, 14, 7, 9, 15, 8, 11, 21, 2, 19], [19, 4, 11, 17, 12, 13, 16, 10, 5, 15, 8, 0], [7, 3, 12, 22, 14, 9, 20, 19, 2, 21, 13, 11], [21, 0, 16, 19, 23, 17, 2, 14, 10, 7, 13, 5], [4, 8, 9, 21, 18, 17, 19, 22, 0, 3, 5, 14], [10, 1, 13, 16, 18, 5, 14, 2, 22, 19, 3, 20]], [[23, 18, 0, 20, 19, 3, 13, 15, 7, 11, 21, 10], [1, 22, 8, 6, 3, 9, 20, 11, 2, 19, 10, 18], [9, 20, 12, 0, 10, 21, 6, 4, 16, 2, 13, 11], [10, 7, 15, 18, 4, 0, 13, 8, 14, 12, 1, 5], [0, 4, 21, 6, 1, 15, 23, 5, 3, 14, 19, 7], [2, 18, 19, 1, 14, 11, 17, 13, 23, 15, 22, 0], [13, 8, 17, 14, 2, 5, 3, 16, 23, 4, 12, 15], [13, 10, 11, 16, 6, 19, 3, 20, 12, 7, 18, 1], [21, 4, 3, 5, 7, 13, 15, 14, 0, 22, 11, 10], [16, 15, 19, 18, 12, 20, 1, 5, 10, 2, 22, 17], [23, 20, 1, 9, 8, 2, 5, 3, 15, 14, 18, 22], [19, 8, 11, 5, 14, 22, 17, 7, 9, 16, 15, 10], [11, 20, 9, 2, 10, 12, 5, 17, 1, 19, 8, 21], [20, 6, 16, 4, 2, 12, 9, 21, 8, 14, 17, 7], [22, 13, 12, 3, 21, 5, 4, 6, 23, 17, 9, 14], [4, 23, 9, 17, 0, 12, 13, 16, 15, 20, 19, 10], [15, 9, 1, 4, 19, 16, 22, 20, 6, 11, 10, 23], [20, 18, 4, 14, 0, 21, 9, 23, 8, 1, 2, 13], [4, 1, 12, 6, 5, 13, 9, 21, 8, 2, 3, 7]]]};
@@ -91,8 +93,8 @@ function polvo(t){
   cx.clearRect(0,0,cv.width,cv.height);
   motas.forEach(function(m){
     if(!quieto){m.y+=m.v*dt*f;if(m.y>1){m.y=0;m.x=Math.random()}m.f+=dt*2.2}
-    cx.globalAlpha=.3+.6*Math.abs(Math.sin(m.f));cx.fillStyle='#E8CF9B';
-    cx.beginPath();cx.arc(m.x*cv.width,m.y*cv.height,m.r*(f>1?1.8:1),0,7);cx.fill();
+    cx.globalAlpha=.3+.6*Math.abs(Math.sin(m.f));cx.fillStyle='#ffffff';
+    cx.beginPath();cx.arc(m.x*cv.width,m.y*cv.height,m.r*(f>1?3.5:1.8),0,7);cx.fill();
   });
   requestAnimationFrame(polvo);
 }
@@ -142,7 +144,7 @@ function find(s,cb){
 /* ---- inicio ---- */
 function inicio(){
   parar();history.replaceState(null,'',location.pathname+location.search);
-  h('<div class="cab">Nochevieja en familia · 2026</div><h1 class="titular">Bingo</h1><p class="lema">Escucha la canción y táchala en tu cartón.</p>'+
+  h('<div class="cab">Nochevieja en familia · 2026</div><h1 class="titular">Bingo musical</h1><p class="lema">Escucha la canción y táchala en tu cartón.</p>'+
     '<div class="menu"><button class="pri" id="b1">Poner la música</button><button class="pri" id="b2">Mi cartón</button></div>'+
     '<p><button id="qr">Jugar con el móvil</button><button id="b3">Probar las canciones</button></p>');
   on('b1',rondas);on('b2',carton);on('b3',probar);
@@ -154,27 +156,30 @@ function velo(html){
 }
 
 /* ---- presentador ---- */
-var audio=new Audio(),corte=null,tick=null,G=store('bm-juego')||{};
+var audio=new Audio(),corte=null,tick=null,G=store('bm-juego2')||{};
 function parar(){audio.pause();clearTimeout(corte);clearInterval(tick);var a=document.getElementById('aro');if(a)a.classList.remove('va')}
 function barajar(){var a=[];for(var i=0;i<24;i++)a.push(i);for(i=23;i>0;i--){var j=Math.floor(Math.random()*(i+1)),t=a[i];a[i]=a[j];a[j]=t}return a}
+function cual(n){return (n-1)%3}
+function ultima(){return Object.keys(G).reduce(function(a,k){return Math.max(a,+k)},0)}
 function rondas(){
   parar();
-  var s='<div class="cab">Nochevieja en familia</div><h2>Elige la ronda</h2>';
-  for(var r=0;r<3;r++){var g=G[r];s+='<button class="pri" data-r="'+r+'">Ronda '+(r+1)+(g&&g.n?' · seguir ('+g.n+'/24)':'')+'</button>'}
-  h(s+'<p><button id="reset">Empezar de cero</button><button id="home">Inicio</button></p>');
+  var u=ultima(),g=G[u],s='<div class="cab">Nochevieja en familia</div><h2>¿Jugamos?</h2>';
+  if(g&&g.n&&g.n<24)s+='<p><button class="pri" data-r="'+u+'">Seguir la ronda '+u+' ('+g.n+'/24)</button></p>';
+  s+='<p><button class="pri" data-r="'+(u+1)+'">Empezar la ronda '+(u+1)+'</button></p><p>Usad el <b>cartón '+(cual(u+1)+1)+'</b></p>';
+  h(s+'<p><button id="reset">Volver a la ronda 1</button><button id="home">Inicio</button></p>');
   app.querySelectorAll('[data-r]').forEach(function(b){b.onclick=function(){juego(+b.dataset.r)}});
-  on('reset',function(){if(confirm('¿Borrar las rondas jugadas?')){G={};store('bm-juego',G);rondas()}});
+  on('reset',function(){if(confirm('¿Empezar otra vez desde la ronda 1?')){G={};store('bm-juego2',G);rondas()}});
   on('home',inicio);
 }
-function juego(r){
+function juego(num){
   parar();
-  var g=G[r]||(G[r]={o:barajar(),n:0});store('bm-juego',G);
+  var r=cual(num),g=G[num]||(G[num]={o:barajar(),n:0});store('bm-juego2',G);
   var cur=g.n?D.songs[r][g.o[g.n-1]]:null,revelada=true;
-  h('<div class="cab">Ronda '+(r+1)+' · <span id="num"></span></div><div id="escena" class="marco">'+
+  h('<div class="cab">Ronda '+num+' · cartón '+(r+1)+' · <span id="num"></span></div><div id="escena" class="marco">'+
     '<svg id="aro" viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="45" stroke="#B8924A55"/><circle class="f" cx="50" cy="50" r="45"/></svg>'+
     '<div id="grande">¿Preparados?</div><div id="sub">Premio a línea y a bingo</div></div>'+
     '<button class="pri" id="sig">Siguiente canción</button><button id="rep">Repetir</button><button id="ver">Decir cuál es</button>'+
-    '<button id="chk">Comprobar premio</button><button id="volver">Rondas</button>'+
+    '<button id="chk">Comprobar premio</button><button id="nueva">Nueva ronda</button><button id="volver">Rondas</button>'+
     '<h3>Ya han sonado</h3><ul id="lista"></ul>');
   app.className='tele';
   var $=function(i){return document.getElementById(i)};
@@ -208,10 +213,11 @@ function juego(r){
     }
     if(urls[key(cur)])play(urls[key(cur)]);else{escena('Un momento','Cargando…');find(cur,play)}
   }
-  $('sig').onclick=function(){g.n++;store('bm-juego',G);cur=D.songs[r][g.o[g.n-1]];revelada=false;pinta();sonar();precargar()};
+  $('sig').onclick=function(){g.n++;store('bm-juego2',G);cur=D.songs[r][g.o[g.n-1]];revelada=false;pinta();sonar();precargar()};
   $('rep').onclick=sonar;
   $('ver').onclick=revelar;
   $('volver').onclick=rondas;
+  $('nueva').onclick=function(){if(confirm('¿Empezar la ronda '+(ultima()+1)+'?'))juego(ultima()+1)};
   function comprobar(p){
     parar();if(cur&&!revelada){revelada=true;pinta()}
     var salidas=g.o.slice(0,g.n),c=D.cards[r][p-1],lineas=0,faltan=0;
@@ -235,7 +241,7 @@ function carton(){
   var op='<option value="0">Elige tu número</option>';
   for(var i=1;i<=19;i++)op+='<option value="'+i+'"'+(i===yo.p?' selected':'')+'>Jugador '+i+(i>14?' (Washington)':'')+'</option>';
   var s='<h2>Mi cartón</h2><select id="p" aria-label="Número de jugador">'+op+'</select><br>';
-  for(var r=0;r<3;r++)s+='<button class="'+(r===yo.r?'pri':'')+'" data-r="'+r+'">Ronda '+(r+1)+'</button>';
+  for(var r=0;r<3;r++)s+='<button class="'+(r===yo.r?'pri':'')+'" data-r="'+r+'">Cartón '+(r+1)+'</button>';
   if(yo.p){
     var c=D.cards[yo.r][yo.p-1],k=yo.r+'-'+yo.p,marc=m[k]||[];
     for(var l=0;l<3;l++){
@@ -245,7 +251,8 @@ function carton(){
     }
   }
   var y=window.scrollY;
-  h(s+'<p><button id="home">Inicio</button></p>');
+  h(s+'<p>'+(yo.p?'<button id="limpiar">Borrar tachones</button>':'')+'<button id="home">Inicio</button></p>');
+  on('limpiar',function(){if(confirm('¿Borrar los tachones de este cartón?')){delete m[yo.r+'-'+yo.p];store('bm-marcas',m);carton()}});
   history.replaceState(null,'','#carton');
   document.getElementById('p').onchange=function(){yo.p=+this.value;store('bm-yo',yo);carton()};
   app.querySelectorAll('[data-r]').forEach(function(b){b.onclick=function(){yo.r=+b.dataset.r;store('bm-yo',yo);carton()}});
