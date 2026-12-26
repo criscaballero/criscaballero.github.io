@@ -45,34 +45,42 @@ function norm(s){return String(s).toLowerCase().normalize('NFD').replace(/[\u030
 /* ---- buscar fragmentos en iTunes ---- */
 var urls=store('bm-urls')||{},pend={},nj=0;
 function key(s){return s.t+'|'+s.a}
-function jsonp(term,cb){
+function jsonp(term,cb,lim){
   var name='bmcb'+(++nj),sc=document.createElement('script'),done=false;
   function end(res){if(done)return;done=true;clearTimeout(t);window[name]=function(){};sc.remove();cb(res)}
   var t=setTimeout(function(){end(null)},8000);
   window[name]=function(d){end(d.results||[])};
   sc.onerror=function(){end(null)};
-  sc.src='https://itunes.apple.com/search?media=music&entity=song&country=ES&limit=25&term='+encodeURIComponent(term)+'&callback='+name;
+  sc.src='https://itunes.apple.com/search?media=music&entity=song&country=ES&limit='+lim+'&term='+encodeURIComponent(term)+'&callback='+name;
   document.head.appendChild(sc);
 }
+var alt=/remix|live|en vivo|directo|concierto|version 20|sped up|acustic|mix\)/;
+function nota(x,s){return alt.test(norm(x.trackName+' '+(x.collectionName||'')))&&norm(s.t).indexOf('remix')<0?1:0}
 function pick(res,s){
   var bad=/karaoke|tribute|tributo|instrumental|cover|made famous|8-bit|lullaby|playback/;
   var ok=res.filter(function(x){
     var a=norm(x.artistName),all=a+' '+norm(x.trackName)+' '+norm(x.collectionName||'');
     return x.previewUrl&&norm(x.trackName).indexOf(norm(s.kt))>=0&&(!s.ka||a.indexOf(norm(s.ka))>=0)&&!bad.test(all);
   });
+  ok.sort(function(x,y){return nota(x,s)-nota(y,s)});
   return ok[0]||null;
 }
+Object.keys(urls).forEach(function(k){if(k.indexOf('(Remix)')<0&&alt.test(norm(urls[k].n)))delete urls[k]});
 function find(s,cb){
   var k=key(s);
   if(urls[k])return cb(urls[k]);
   if(pend[k]){pend[k].push(cb);return}
   pend[k]=[cb];
-  function fin(u){var l=pend[k];delete pend[k];if(u){urls[k]=u;store('bm-urls',urls)}l.forEach(function(f){f(u)})}
-  jsonp(s.t.replace(/\(.*?\)|[¿?]/g,'')+(s.ka?' '+s.a:''),function(res){
-    var x=res&&pick(res,s);
-    if(x)return fin({u:x.previewUrl,a:x.artistName,n:x.trackName});
-    jsonp(s.kt+' '+s.ka,function(r2){var y=r2&&pick(r2,s);fin(y?{u:y.previewUrl,a:y.artistName,n:y.trackName}:null)});
-  });
+  var q=[s.t.replace(/\(.*?\)|[¿?]/g,'')+(s.ka?' '+s.a:''),s.kt+' '+s.ka,s.ka?s.a:s.kt],best=null;
+  function fin(){var l=pend[k];delete pend[k];var u=best?{u:best.previewUrl,a:best.artistName,n:best.trackName}:null;if(u){urls[k]=u;store('bm-urls',urls)}l.forEach(function(f){f(u)})}
+  (function paso(i){
+    if(i>=q.length)return fin();
+    jsonp(q[i],function(res){
+      var x=res&&pick(res,s);
+      if(x&&(!best||nota(x,s)<nota(best,s)))best=x;
+      if(best&&!nota(best,s))fin();else paso(i+1);
+    },i===2?200:25);
+  })(0);
 }
 
 /* ---- inicio ---- */
