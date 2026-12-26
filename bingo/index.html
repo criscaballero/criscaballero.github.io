@@ -78,7 +78,21 @@ main.tele h3{margin:1vh 0 0;font-size:1.2rem}
 main.tele #lista{max-height:11vh;overflow:auto;margin:.8vh 8vw 0;flex:none}
 main.tele #lista li{font-size:1rem;padding:3px 10px}
 }
+body:has(main.mio) .adorno{display:none}
 @media (max-width:700px){main{padding-top:76px}.a3,.a4{display:none}.titular{font-size:min(19vw,6rem)}}
+@media (max-width:799px){
+main.mio{padding:6px 4px}
+main.mio h2,main.mio h3{display:none}
+main.mio br{display:none}
+main.mio select,main.mio button:not(.cas){font-size:.95rem;min-height:40px;min-width:0;padding:6px 12px;margin:3px}
+main.mio select{display:block;margin:0 auto 4px}
+main.mio .linea{margin:0 0 6px}
+main.mio .grid{grid-template-columns:repeat(4,minmax(0,1fr));gap:4px;margin:0}
+main.mio .cas{min-height:0;height:calc((100vh - 190px)/3);height:calc((100svh - 165px)/3);max-height:170px;padding:4px 2px;border-width:3px;border-radius:12px;font-size:clamp(.8rem,3.7vw,1.15rem);overflow:hidden;hyphens:auto;-webkit-hyphens:auto}
+main.mio .cas small{font-size:clamp(.7rem,3vw,.95rem);margin-top:4px}
+main.mio p{margin:4px 0}
+}
+@media (max-width:799px){main.mio{padding-top:6px}}
 @media (prefers-reduced-motion:reduce){#aro.va .f{animation:none}}
 </style>
 </head>
@@ -340,10 +354,10 @@ function carton(){
       s+='</div></div>';
     }
   }
-  var y=window.scrollY;
   h(s+'<p>'+(yo.p?'<button id="limpiar">Borrar tachones</button>':'')+'<button id="home">Inicio</button></p>');
   on('limpiar',function(){if(confirm('¿Borrar los tachones de este cartón?')){delete m[yo.r+'-'+yo.p];store('bm-marcas',m);carton()}});
   history.replaceState(null,'','#carton');
+  app.className='mio';
   document.getElementById('p').onchange=function(){yo.p=+this.value;store('bm-yo',yo);carton()};
   app.querySelectorAll('[data-r]').forEach(function(b){b.onclick=function(){yo.r=+b.dataset.r;store('bm-yo',yo);carton()}});
   app.querySelectorAll('[data-s]').forEach(function(b){b.onclick=function(){
