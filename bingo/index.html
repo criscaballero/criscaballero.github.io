@@ -58,11 +58,24 @@ button:focus-visible,select:focus-visible{outline:4px solid var(--verde);outline
 table{margin:12px auto;font-size:1.05rem;border-collapse:collapse;text-align:left}
 td{padding:4px 8px;border-bottom:1px solid #24571644}
 @media (min-width:800px){
-main.tele{max-width:none;padding:1vh 2.5vw}
-main.tele #escena{height:calc(100vh - 140px);min-height:360px;margin:1.5vh 8px}
-main.tele #grande{font-size:min(10vw,18vh);max-width:92%}
-main.tele #sub{font-size:min(5vw,9vh)}
-main.tele #aro{width:18vh;height:18vh}
+main{max-width:1300px}
+.titular{font-size:min(11vw,22vh)}
+.menu{flex-direction:row;justify-content:center;gap:30px}
+.menu button{width:min(440px,34vw);min-height:100px;font-size:2.2rem}
+.grid{grid-template-columns:repeat(4,1fr);margin:0;gap:14px}
+.cas{min-height:17vh;font-size:clamp(1.3rem,2.2vw,2.1rem)}
+.linea{margin:6px 0}
+.linea h3{margin:4px}
+.nums{grid-template-columns:repeat(10,72px)}
+main.tele{max-width:none;height:100vh;display:flex;flex-direction:column;padding:2vh 3vw}
+main.tele #escena{flex:1;min-height:0;margin:0;padding:0}
+main.tele #grande{font-size:min(10vw,20vh);max-width:94vw;line-height:1}
+main.tele #grande.largo{font-size:min(7vw,15vh)}
+main.tele #sub{font-size:min(4.5vw,8vh)}
+main.tele .cab{align-self:center}
+main.tele h3{margin:1vh 0 0;font-size:1.2rem}
+main.tele #lista{max-height:11vh;overflow:auto;margin:.8vh 8vw 0;flex:none}
+main.tele #lista li{font-size:1rem;padding:3px 10px}
 }
 @media (max-width:700px){main{padding-top:76px}.a3,.a4{display:none}.titular{font-size:min(19vw,6rem)}}
 @media (prefers-reduced-motion:reduce){#aro.va .f{animation:none}}
@@ -175,11 +188,10 @@ function juego(num){
   parar();
   var r=cual(num),g=G[num]||(G[num]={o:barajar(),n:0});store('bm-juego2',G);
   var cur=g.n?D.songs[r][g.o[g.n-1]]:null,revelada=true;
-  h('<div class="cab">Ronda '+num+' · cartón '+(r+1)+' · <span id="num"></span></div><div id="escena" class="marco">'+
-    '<svg id="aro" viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="45" stroke="#B8924A55"/><circle class="f" cx="50" cy="50" r="45"/></svg>'+
+  h('<div class="cab">Ronda '+num+' · cartón '+(r+1)+' · <span id="num"></span></div><div id="escena">'+
     '<div id="grande">¿Preparados?</div><div id="sub">Premio a línea y a bingo</div></div>'+
-    '<button class="pri" id="sig">Siguiente canción</button><button id="rep">Repetir</button><button id="ver">Decir cuál es</button>'+
-    '<button id="chk">Comprobar premio</button><button id="nueva">Nueva ronda</button><button id="volver">Rondas</button>'+
+    '<div class="botones"><button class="pri" id="sig">Siguiente canción</button><button id="rep">Repetir</button><button id="ver">Decir cuál es</button>'+
+    '<button id="chk">Comprobar premio</button><button id="nueva">Nueva ronda</button><button id="volver">Rondas</button></div>'+
     '<h3>Ya han sonado</h3><ul id="lista"></ul>');
   app.className='tele';
   var $=function(i){return document.getElementById(i)};
@@ -189,7 +201,7 @@ function juego(num){
     $('lista').innerHTML=g.o.slice(0,hasta).map(function(i){return '<li>'+D.songs[r][i].t+'</li>'}).join('');
     $('sig').disabled=g.n>=24;$('rep').disabled=!cur;$('ver').disabled=revelada;
   }
-  function escena(a,b){$('grande').textContent=a;$('sub').textContent=b}
+  function escena(a,b){$('grande').classList.toggle('largo',a.length>16);$('grande').textContent=a;$('sub').textContent=b}
   function revelar(){parar();revelada=true;escena(cur.t,cur.a);pinta()}
   function precargar(){if(g.n<24)find(D.songs[r][g.o[g.n]],function(){})}
   function sonar(){
@@ -199,7 +211,6 @@ function juego(num){
       if(!document.getElementById('grande')||cur!==mia)return;
       if(!u){escena('Sin sonido','Pulsa «Decir cuál es» y cantadla vosotros');return}
       var seg=15;escena('¿Cuál es?',seg+' segundos');
-      void $('aro').getBoundingClientRect();$('aro').classList.add('va');
       audio.src=u.u;audio.currentTime=0;
       var p=audio.play();
       if(p)p.catch(function(){parar();escena('Silencio','Pulsa «Repetir» para que suene')});
