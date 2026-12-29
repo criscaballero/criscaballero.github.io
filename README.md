@@ -68,6 +68,10 @@ Con `?3d=1` se fuerza el 3D y con `?3d=0` se ven las fotografías.
 
 Las direcciones `#historia`, `#pasear`, `#conducir` y `#volar` abren cada modo.
 
+## El museo (prototipo)
+
+`tools/museo/` es una propuesta para cambiar la ciudad por un museo con seis salas, cada una a la manera de un artista. Todavía no forma parte de la web. `obras.js` tiene los textos y la posición de cada cuadro, `museo.js` el edificio y el paseo, y `taller.js` pinta los cuadros. Para volver a pintarlos: `node tools/museo/pintar.cjs [clave…]`.
+
 ## Añadir fotos del equipo en los hackatones
 
 Copia las fotos a `assets/fotos/equipo/` y apúntalas en la lista `FOTOS` de `js/pantallas.js`. Aparecen en la pared del pabellón.
