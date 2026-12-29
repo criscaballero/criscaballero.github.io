@@ -17,7 +17,7 @@ class Sala:
 S = {}; EMI, FOCOS, GAP, CARRIL = [], [], [], []
 for k, r in P['salas'].items():
     s = S[k] = Sala(); (x0, x1), (z0, z1), H = r['x'], r['z'], r['h']; pared = 'pared_' + k
-    ori = {'N': (np.array([x0, 0, z0]), X, x1 - x0), 'S': (np.array([x1, 0, z1]), -X, x1 - x0), 'O': (np.array([x0, 0, z1]), -Z, z1 - z0), 'E': (np.array([x1, 0, z0]), Z, z1 - z0)}; s.ori = ori
+    ori = {'N': (np.array([x0, 0, z0]), X, x1 - x0), 'S': (np.array([x1, 0, z1]), -X, x1 - x0), 'O': (np.array([x0, 0, z1]), -Z, z1 - z0), 'E': (np.array([x1, 0, z0]), Z, z1 - z0)}; s.ori = ori = {l: (np.array(o, float), u, L) for l, (o, u, L) in ori.items()}
     hue = {l: [] for l in 'NSOE'}
     for a, b, eje, c, p in P['puertas']:
         if k in (a, b): l = ('E' if c > x1 else 'O') if eje == 'x' else ('S' if c > z1 else 'N'); hue[l].append((p, PW, 0, PH))

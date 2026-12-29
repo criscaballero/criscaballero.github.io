@@ -18,5 +18,5 @@ if not os.path.exists(D + '/hormigon.webp') or '-t' in sys.argv:
     guarda('roble', b)
 Q = {k: np.load(f'{T}/{k}.npy').astype(np.float32) for k in ['nave', 'estudios', 'singapur', 'experiencia', 'hackatones', 'proyectos', 'fuera'] if os.path.exists(f'{T}/{k}.npy')}
 for k, q in Q.items():  # exposición por sala, blanco neutro y hombro suave para no quemar
-    q = q * dict(nave=.66, estudios=.98, singapur=.66, experiencia=1.3, hackatones=.7, proyectos=.68, fuera=1.75)[k]; q = np.where(q < .55, q, .55 + .55 * (1 - np.exp(-(q - .55) / .55))); e = np.clip(q / 1.12, 0, 1); s = np.where(e < .0031308, e * 12.92, 1.055 * np.maximum(e, 1e-6) ** (1 / 2.4) - .055); s += (R.random(s.shape) - .5) / 255
+    q = q * dict(nave=.82, estudios=1.12, singapur=.84, experiencia=1.4, hackatones=.86, proyectos=.84, fuera=1.75)[k]; q = np.where(q < .55, q, .55 + .55 * (1 - np.exp(-(q - .55) / .55))); e = np.clip(q / 1.12, 0, 1); s = np.where(e < .0031308, e * 12.92, 1.055 * np.maximum(e, 1e-6) ** (1 / 2.4) - .055); s += (R.random(s.shape) - .5) / 255
     guarda('luz_' + k, np.flipud(s), 90)

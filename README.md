@@ -70,7 +70,22 @@ Las direcciones `#historia`, `#pasear`, `#conducir` y `#volar` abren cada modo.
 
 ## El museo (prototipo)
 
-`tools/museo/` es una propuesta para cambiar la ciudad por un museo con seis salas, cada una a la manera de un artista. Todavía no forma parte de la web. `obras.js` tiene los textos y la posición de cada cuadro, `museo.js` el edificio y el paseo, y `taller.js` pinta los cuadros. Para volver a pintarlos: `node tools/museo/pintar.cjs [clave…]`.
+`tools/museo/` es una propuesta para cambiar la ciudad por un museo con seis salas, cada una a la manera de un artista. Todavía no forma parte de la web.
+
+| Archivo | Contenido |
+| --- | --- |
+| `plano.json` | Medidas de las salas, puertas, luces y sitio de cada obra. |
+| `obras.js` | Los textos. |
+| `museo.js`, `index.html` | El visor: paseo, fichas, plano e índice. |
+| `edificio.py`, `acabados.py` | Levantan el edificio, calculan la luz con Blender (`bpy` 4.5) y guardan las texturas en `edificio/`. |
+| `taller.js`, `pintar.cjs` | Pintan las obras: `node tools/museo/pintar.cjs [clave…]`. |
+
+Al mover una obra o una pared hay que volver a calcular la luz:
+
+```bash
+python tools/museo/edificio.py trabajo 44 1536 nave estudios singapur experiencia hackatones proyectos fuera
+python tools/museo/acabados.py trabajo
+```
 
 ## Añadir fotos del equipo en los hackatones
 
