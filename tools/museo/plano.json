@@ -1,0 +1,26 @@
+{
+ "grosor": 0.3, "puerta": {"w": 2.0, "h": 3.0},
+ "salas": {
+  "nave":        {"x": [-4.5, 4.5],   "z": [-9, 9],      "h": 6.2, "suelo": "hormigon", "pared": "#efeeeb"},
+  "estudios":    {"x": [-14, -4.8],   "z": [1.3, 9],     "h": 4.6, "suelo": "roble",    "pared": "#a9adab"},
+  "singapur":    {"x": [-14, -4.8],   "z": [-9, 1],      "h": 4.6, "suelo": "roble",    "pared": "#f1f0ec"},
+  "experiencia": {"x": [-10, 4.5],    "z": [-18, -9.3],  "h": 4.6, "suelo": "roble",    "pared": "#7c7a78"},
+  "hackatones":  {"x": [4.8, 15],     "z": [1.3, 9],     "h": 4.6, "suelo": "hormigon", "pared": "#efeeeb"},
+  "proyectos":   {"x": [4.8, 15],     "z": [-9, 1],      "h": 4.6, "suelo": "hormigon", "pared": "#efeeeb"},
+  "fuera":       {"x": [4.8, 15],     "z": [-18, -9.3],  "h": 4.6, "suelo": "hormigon", "pared": "cemento"}
+ },
+ "puertas": [["nave","estudios","x",-4.65,5.2],["nave","singapur","x",-4.65,-4],["nave","hackatones","x",4.65,5.2],["nave","proyectos","x",4.65,-4],["estudios","singapur","z",1.15,-12.4],["singapur","experiencia","z",-9.15,-6.6],["experiencia","fuera","x",4.65,-13.5],["fuera","proyectos","z",-9.15,13.2],["proyectos","hackatones","z",1.15,13.2]],
+ "luz": {"nave": [[0,-4.3,3.4,6.6],[0,4.3,3.4,6.6]], "estudios": [[-9.4,5.15,5,3.6]], "singapur": [[-8.6,-4,3.2,5.6]], "experiencia": [[-7,-13.65,1.1,5.4],[-2.75,-13.65,1.1,5.4],[1.5,-13.65,1.1,5.4]], "hackatones": [[9.9,3.7,7.4,0.5],[9.9,6.6,7.4,0.5]], "proyectos": [[9.9,-4,6,5.4]], "fuera": []},
+ "ventana": {"sala": "singapur", "z": [-7.4, -2.2], "y": [0, 3.6]},
+ "bancos": [[0,2.2,0.5,2.4,"roble"],[-9.4,5.15,1.9,0.5,"roble"],[-2.75,-13.4,2.4,0.8,"cuero"],[9.6,-4,0.8,2.4,"cuero"]],
+ "cuelga": {
+  "retrato": ["nave","N",1.35,3.9,1.75,1.5,"negro"],
+  "noche": ["estudios","O",5.2,2.3,1.6,1.3913,"roble"], "girasoles": ["estudios","S",-9.4,1.2,1.6,0.8,"roble"], "libros": ["estudios","N",-7.2,1.7,1.6,1.3265,"roble"],
+  "paseo": ["singapur","N",-11,2.1,1.6,1.3043,"roble"], "touch": ["singapur","S",-9.5,2.0,1.6,1.4286,"roble"], "curry": ["singapur","S",-6.6,1.4,1.6,1.3,"roble"], "barcas": ["singapur","E",-7.1,1.5,1.6,1,"roble"],
+  "grafo": ["experiencia","N",-7,2.1,1.6,1.25,"negro"], "circulos": ["experiencia","N",-2.75,2.0,1.6,1,"negro"], "llamada": ["experiencia","N",1.5,2.6,1.6,1.4286,"negro"],
+  "telefonos": ["hackatones","E",5.15,2.4,1.65,1,"nada"], "latas": ["hackatones","N",8.4,2.3,1.6,1.2097,"nada"], "trofeos": ["hackatones","S",9.9,2.7,1.6,1.4545,"nada"],
+  "boogie": ["proyectos","E",-4,2.4,1.6,1,"blanco"], "comprobaciones": ["proyectos","N",9.7,2.2,1.6,1.4286,"blanco"], "columnas": ["proyectos","N",6.8,1.1,1.6,0.7692,"blanco"], "circuito": ["proyectos","S",10.4,2.1,1.6,1.4286,"blanco"], "caras": ["proyectos","S",7.9,1.0,1.6,0.8182,"blanco"], "mano": ["proyectos","S",6.1,1.0,1.6,0.8182,"blanco"], "calendario": ["proyectos","O",-7.2,1.6,1.6,1.3333,"blanco"],
+  "tiro": ["fuera","N",9.9,4.5,1.62,1.4167,""], "rata": ["fuera","E",-13.7,2.5,1.27,1,""], "globo": ["fuera","S",8.5,1.15,1.65,0.6923,"roble"]
+ },
+ "textos": {"estudios": ["N",-10], "singapur": ["E",-1.2], "experiencia": ["O",-13.6], "hackatones": ["O",7.9], "proyectos": ["O",-0.9], "fuera": ["O",-16.3], "nave": ["N",-2.6]}
+}
