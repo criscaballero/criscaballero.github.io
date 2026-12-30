@@ -4,7 +4,7 @@ import { SALAS, OBRAS } from './obras.js';
 const $ = s => document.querySelector(s), quieto = matchMedia('(prefers-reduced-motion:reduce)').matches, tactil = matchMedia('(pointer:coarse)').matches;
 const el = (t, p = {}, ...h) => { const e = document.createElement(t); for (const k in p) k in e ? e[k] = p[k] : e.setAttribute(k, p[k]); e.append(...h.filter(x => x)); return e; };
 const { PI, sin, cos, abs, min, max, hypot, atan2 } = Math, lim = (v, a, b) => max(a, min(b, v)), giro = a => atan2(sin(a), cos(a));
-const [P, ED, BIN] = await Promise.all([fetch('plano.json').then(r => r.json()), fetch('edificio/edificio.json').then(r => r.json()), fetch('edificio/edificio.bin').then(r => r.arrayBuffer())]);
+const [P, ED] = await Promise.all(['plano.json', 'edificio/edificio.json'].map(u => fetch(u).then(r => r.json()))), BIN = Uint8Array.from(atob(ED.bin), c => c.charCodeAt(0)).buffer;
 const R = P.salas, sala = k => SALAS.find(s => s.k === k), manera = k => k === 'nave' ? 'Con los seis artistas del museo' : 'A la manera de ' + sala(k).a, PARED = { N: [0, 1], S: [0, -1], O: [1, 0], E: [-1, 0] };
 for (const o of OBRAS) { const [s, l, p, w, y, r, m] = P.cuelga[o.k], q = R[s], n = PARED[l]; Object.assign(o, { s, w, h: w / r, y, m, n, ry: atan2(n[0], n[1]), x3: l === 'O' ? q.x[0] : l === 'E' ? q.x[1] : p, z3: l === 'N' ? q.z[0] : l === 'S' ? q.z[1] : p }); }
 const niña = OBRAS.find(o => o.k === 'globo');

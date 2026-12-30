@@ -1,7 +1,7 @@
 """Levanta el edificio del museo a partir de plano.json, calcula la luz de cada sala con Cycles y lo exporta a edificio/.
 Uso: python edificio.py <trabajo> <muestras> <tamaño> [sala…]     (bpy 4.5). Sin salas, solo exporta la geometría.
 Coordenadas de three.js: x a la derecha, y arriba, z hacia la entrada. Metros."""
-import sys, os, json, math, time
+import sys, os, json, math, time, base64
 import numpy as np
 AQUI = os.path.dirname(os.path.abspath(__file__)); T, SPP, SZ = sys.argv[1], int(sys.argv[2]), int(sys.argv[3]); QUE = sys.argv[4:]
 P = json.load(open(os.path.join(AQUI, 'plano.json'))); G = P['grosor']; PW, PH = P['puerta']['w'], P['puerta']['h']; os.makedirs(T, exist_ok=True)
@@ -87,9 +87,8 @@ for k, s in S.items():
         for mat, c, q, pt, uv in s.quads:
             if mat == m: L = [luz_uv(s, c, *e) for e in q]; A += [[*pt[i], *uv[i], *L[i]] for i in (0, 1, 2, 0, 2, 3)]
         A = np.array(A, np.float32); bin_.append(A); mallas.append([k, m, n, len(A)]); n += len(A)
-np.concatenate(bin_).tofile(os.path.join(AQUI, 'edificio', 'edificio.bin'))
 fo = [[sa, *(c + n_ * (1.75 if H < 5 else 2.3))[[0, 2]].round(3).tolist(), H, *c.round(3).tolist()] for k, sa, c, n_, H, h, w in FOCOS]
-json.dump(dict(mallas=mallas, cristales=EMI, zocalo=[[*np.round(o, 3).tolist(), *u.tolist(), round(l, 3)] for o, u, l in GAP], carriles=CARRIL, focos=fo), open(os.path.join(AQUI, 'edificio', 'edificio.json'), 'w'))
+json.dump(dict(mallas=mallas, cristales=EMI, zocalo=[[*np.round(o, 3).tolist(), *u.tolist(), round(l, 3)] for o, u, l in GAP], carriles=CARRIL, focos=fo, bin=base64.b64encode(np.concatenate(bin_).tobytes()).decode()), open(os.path.join(AQUI, 'edificio', 'edificio.json'), 'w'))
 if not QUE: sys.exit()
 
 # ---------- la luz ----------
